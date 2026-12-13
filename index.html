@@ -103,6 +103,15 @@ nav div a:hover{color:var(--ink)}
 .code{font-size:13px;font-weight:700;border:1px dashed var(--soft);border-radius:8px;padding:4px 10px;letter-spacing:.04em;color:var(--soft)}
 h3.sub{font-size:22px;margin:0}
 
+.about .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.aph{font-size:clamp(32px,4.4vw,54px);margin:12px 0 26px;max-width:16ch}
+.atx{font-size:18px;color:#cfcac3;font-weight:300;max-width:54ch;margin-bottom:14px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.facts b{display:block;font-size:20px;margin-bottom:6px}.facts span{color:var(--soft);font-size:15px}
+.apic{margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 80px rgba(0,0,0,.6);border:1px solid var(--line)}
+.apic img{width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}
+@media(max-width:820px){.about .in{grid-template-columns:1fr}.apic{max-width:420px}}
+@media(max-width:480px){.facts{grid-template-columns:1fr}}
 .contact{text-align:center}
 .cwrap{position:relative;perspective:1200px;padding-block:40px}
 .cta{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);max-width:820px;margin:0 auto;box-shadow:0 50px 100px rgba(0,0,0,.6)}
@@ -123,11 +132,11 @@ h3.sub{font-size:22px;margin:0}
 @media(max-width:900px){.fl{display:none}}
 footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.ring img,.strip div,.bar i,.fade,.cbg,.fl{animation:none}.fade.f1{display:none}.tilt{transform:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.ring img,.strip div,.bar i,.fade,.cbg,.fl,.apic img{animation:none}.fade.f1{display:none}.tilt{transform:none!important}}
 </style>
 </head>
 <body>
-<nav><a class="me" href="#top"><img src="img/avatar.jpg" alt="">nina.instynct</a><div><a href="#reach">Reach</a><a href="#audience">Audience</a><a href="#work">Partnerships</a><a href="#contact">Contact</a></div></nav>
+<nav><a class="me" href="#top"><img src="img/avatar.jpg" alt="">nina.instynct</a><div><a href="#about">About</a><a href="#reach">Reach</a><a href="#audience">Audience</a><a href="#work">Partnerships</a><a href="#contact">Contact</a></div></nav>
 
 <header class="hero" id="top">
  <div class="stage" aria-hidden="true"><div class="ring" id="ring"></div></div>
@@ -139,6 +148,22 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
   <a class="btn" href="#contact">Work with me →</a>
  </div>
 </header>
+
+<section class="band about" id="about" style="padding-top:24px">
+ <div class="in">
+  <div>
+   <p class="lbl">About</p>
+   <h2 class="aph">I don't show who I am, so you can see who you could be.</h2>
+   <p class="atx">My content is faceless and voiceless. No face to recognise, no voice to follow, only a feeling. People don't follow me for who I am. They chase an instinct, and I am the shape it takes.</p>
+   <p class="atx">That makes me a canvas. Your brand paints on it, and every viewer steps into the frame.</p>
+   <div class="facts">
+    <div class="card tilt"><b>Faceless</b><span>No face reveals, no voiceover. The story is the feeling.</span></div>
+    <div class="card tilt"><b>Projection</b><span>Viewers see themselves, and your product, not a personality.</span></div>
+   </div>
+  </div>
+  <figure class="apic tilt"><img src="img/p-openback.jpg" alt="Nina from behind in a black open-back top"></figure>
+ </div>
+</section>
 
 <section class="band" id="reach" style="padding-top:24px">
  <div class="in">
