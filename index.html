@@ -95,11 +95,11 @@ nav div a:hover{color:var(--ink)}
 .brand .ph{position:relative;background:radial-gradient(circle at 30% 20%,#2a2a2a,#141414);display:grid;place-items:center;overflow:hidden}
 .brand .ph::before{content:"";display:block;padding-top:125%}
 .brand .ph i{position:absolute;inset:0;display:grid;place-items:center}
-.brand .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.brand .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.brand .ph>img{position:absolute;inset:0}.brand .tagc{z-index:4}
 .tagc{position:absolute;z-index:2;left:12px;top:12px;background:rgba(18,18,18,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600}
 .fade{animation:xf 10s ease-in-out infinite}.fade.f1{animation-delay:-5s}
 @keyframes xf{0%,40%{opacity:1}50%,90%{opacity:0}100%{opacity:1}}
-.brand:hover .ph img{transform:scale(1.06)}
+.brand:hover .ph>img{transform:scale(1.06)}
 .brand .ph i{font-style:normal;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;color:var(--dim)}
 .brand .bt{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .brand b{font-size:18px}
@@ -113,17 +113,23 @@ h3.sub{font-size:22px;margin:0}
 .facts b{display:block;font-size:20px;margin-bottom:6px}.facts span{color:var(--soft);font-size:15px}
 .apic{margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 80px rgba(0,0,0,.6);border:1px solid var(--line)}
 .apic img{width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}
-@media(max-width:820px){.about .in{grid-template-columns:1fr}.apic{max-width:420px}}
+.awrap{position:relative}.abadge{position:absolute;left:-22px;bottom:-22px;width:clamp(96px,11vw,132px);height:clamp(96px,11vw,132px);border-radius:50%;object-fit:cover;border:4px solid var(--bg);box-shadow:0 0 0 1px var(--line),0 20px 40px rgba(0,0,0,.6);z-index:2}
+@media(max-width:820px){.about .in{grid-template-columns:1fr}.awrap{max-width:420px;margin-left:22px}}
 @media(max-width:480px){.facts{grid-template-columns:1fr}}
 .sportgrid{max-width:1180px;margin:56px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .sport::before{content:"";display:block;padding-top:133%}
-.sport:last-child{grid-column:span 2}.sport:last-child::before{padding-top:66%}.sport:last-child img{object-position:center 62%}
-@media(max-width:900px){.sportgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sport:last-child::before{padding-top:60%}}
-.sport.empty{background:radial-gradient(circle at 30% 20%,#262626,#141414)}
+@media(max-width:900px){.sportgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sport{position:relative;border-radius:var(--r);overflow:hidden;align-self:start;border:1px solid var(--line);background:#000}
-.sport img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}.sport img:first-child,.sport img.on{opacity:1}
-.sport::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,10,10,.9))}
-.sport div{position:absolute;z-index:2;left:18px;right:18px;bottom:16px}
+.sw{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.sw::-webkit-scrollbar{display:none}
+.sw img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always}
+.sport::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,10,10,.9));pointer-events:none}
+.sport .cap{position:absolute;z-index:2;left:18px;right:18px;bottom:16px;pointer-events:none}
+.dots{position:absolute;z-index:3;top:12px;left:0;right:0;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.dots span{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.4);transition:width .3s,background .3s}.dots span.on{background:#fff;width:16px}
+.arr{position:absolute;z-index:3;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,10,10,.55);color:#fff;font:600 18px/1 inherit;cursor:pointer;display:none;place-items:center;opacity:0;transition:opacity .25s}
+.brand .dots{top:auto;bottom:14px}.arr.pv{left:10px}.arr.nx{right:10px}
+@media(hover:hover){.arr{display:grid}.sport:hover .arr,.brand:hover .arr{opacity:1}}
 .sport h3{font-size:clamp(20px,2.2vw,26px);margin-bottom:6px}
 .sport p{font-size:14px;color:#cfcac3;line-height:1.45}
 @media(max-width:480px){nav div{gap:14px}nav div a{font-size:14px}.sport p{font-size:13px}}
@@ -183,24 +189,25 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
  <div class="in">
   <div>
    <p class="lbl">About</p>
-   <h2 class="aph">I don't show who I am, so you can see who you could be.</h2>
+   <h2 class="aph">Less face. More instynct.</h2>
    <p class="atx">I'm Nina, a Swiss creator living between the gym, the muay thai ring, my bike and my studies. Calisthenics, early training sessions and long rides: discipline is the thread through all of it.</p>
-   <p class="atx">My content is faceless by choice. Mood, movement and the moment carry the story, so every viewer can step into the frame. For brands, that makes me a canvas where your product is the centre of the picture.</p>
+   <p class="atx">My content is faceless by choice. Mood, movement and the moment carry the story, so every viewer can step into the frame and follow their own instynct. For brands, that makes me a canvas where your product is the centre of the picture.</p>
    <div class="facts">
     <div class="card tilt"><b>Faceless by choice</b><span>No face, no voiceover. A signature look people recognise instantly.</span></div>
     <div class="card tilt"><b>Relatable</b><span>Viewers picture themselves in the scene, with your product.</span></div>
    </div>
   </div>
-  <figure class="apic tilt"><img src="img/about.jpg" alt="Nina crouching for a mirror photo, camera in front of her face"></figure>
+  <div class="awrap"><figure class="apic tilt"><img src="img/about.jpg" alt="Nina crouching for a mirror photo, camera in front of her face"></figure><img class="abadge" src="img/avatar.jpg" alt="Nina, illustrated profile picture"></div>
  </div>
  <div class="sportgrid">
-  <div class="sport"><img src="img/r7.jpg" alt="Muay Thai" class=on><img src="img/r4.jpg" alt="Muay Thai"><div><h3>Muay Thai</h3><p>Regular training, pad work and sparring.</p></div></div>
-  <div class="sport"><img src="img/p-handstand.jpg" alt="Calisthenics" class=on><img src="img/r9.jpg" alt="Calisthenics"><div><h3>Calisthenics</h3><p>Bodyweight training, handstands and pull-ups.</p></div></div>
-  <div class="sport"><img src="img/p-back.jpg" alt="Gym" class=on><img src="img/p-dumbbell.jpg" alt="Gym"><div><h3>Gym</h3><p>Strength training, several times a week.</p></div></div>
-  <div class="sport"><img src="img/r1.jpg" alt="Bike" class=on><img src="img/p-moto.jpg" alt="Bike"><div><h3>Bike</h3><p>Motorcycle riding and road trips.</p></div></div>
-  <div class="sport"><img src="img/u3.jpg" alt="University" class=on><img src="img/u2.jpg" alt="University"><div><h3>University</h3><p>Full-time student alongside training and content.</p></div></div>
-  <div class="sport"><img src="img/w2.jpg" alt="Winter sports" class=on><img src="img/w4.jpg" alt="Winter sports"><img src="img/w1.jpg" alt="Winter sports"><img src="img/w3.jpg" alt="Winter sports"><div><h3>Winter sports</h3><p>Skiing in the mountains.</p></div></div>
-  <div class="sport"><img src="img/n1.jpg" alt="Nutrition" class=on><img src="img/n2.jpg" alt="Nutrition"><img src="img/n3.jpg" alt="Nutrition"><img src="img/n4.jpg" alt="Nutrition"><img src="img/n5.jpg" alt="Nutrition"><img src="img/n6.jpg" alt="Nutrition"><div><h3>Nutrition</h3><p>Balanced, high-protein meals, cooked at home.</p></div></div>
+  <div class="sport"><div class="sw"><img src="img/r7.jpg" alt="Muay Thai"><img src="img/r4.jpg" alt="Muay Thai"></div><div class="cap"><h3>Muay Thai</h3><p>Regular training, pad work and sparring.</p></div></div>
+  <div class="sport"><div class="sw"><img src="img/p-handstand.jpg" alt="Calisthenics"><img src="img/r9.jpg" alt="Calisthenics"></div><div class="cap"><h3>Calisthenics</h3><p>Bodyweight training, handstands and pull-ups.</p></div></div>
+  <div class="sport"><div class="sw"><img src="img/p-back.jpg" alt="Gym"><img src="img/p-dumbbell.jpg" alt="Gym"></div><div class="cap"><h3>Gym</h3><p>Strength training, several times a week.</p></div></div>
+  <div class="sport"><div class="sw"><img src="img/r1.jpg" alt="Bike"><img src="img/p-moto.jpg" alt="Bike"></div><div class="cap"><h3>Bike</h3><p>Motorcycle riding and road trips.</p></div></div>
+  <div class="sport"><div class="sw"><img src="img/u3.jpg" alt="University"><img src="img/u2.jpg" alt="University"></div><div class="cap"><h3>University</h3><p>Full-time student alongside training and content.</p></div></div>
+  <div class="sport"><div class="sw"><img src="img/w2.jpg" alt="Winter sports"><img src="img/w4.jpg" alt="Winter sports"><img src="img/w1.jpg" alt="Winter sports"><img src="img/w3.jpg" alt="Winter sports"></div><div class="cap"><h3>Winter sports</h3><p>Skiing in the mountains.</p></div></div>
+  <div class="sport"><div class="sw"><img src="img/n1.jpg" alt="Nutrition"><img src="img/n2.jpg" alt="Nutrition"><img src="img/n3.jpg" alt="Nutrition"><img src="img/n4.jpg" alt="Nutrition"><img src="img/n5.jpg" alt="Nutrition"><img src="img/n6.jpg" alt="Nutrition"></div><div class="cap"><h3>Nutrition</h3><p>Balanced, high-protein meals, cooked at home.</p></div></div>
+  <div class="sport"><div class="sw"><img src="img/t1.jpg" alt="Travel"><img src="img/t21.jpg" alt="Travel"><img src="img/t2.jpg" alt="Travel"><img src="img/t7.jpg" alt="Travel"><img src="img/t15.jpg" alt="Travel"><img src="img/t11.jpg" alt="Travel"></div><div class="cap"><h3>Travel</h3><p>Muay thai camp in Thailand, trips across Europe and Asia.</p></div></div>
  </div>
 </section>
 
@@ -287,11 +294,15 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('ring').innerHTML=IMGS.map((s,i)=>`<figure style="--i:${i}"><img src="img/${s}.jpg" alt="" loading="eager"></figure>`).join('');
-if(!RM){let tick=0;setInterval(()=>{tick++;document.querySelectorAll('.sport').forEach((c,j)=>{const im=c.querySelectorAll('img');if(im.length<2||(tick+j)%2)return;const k=[...im].findIndex(x=>x.classList.contains('on'));im[k].classList.remove('on');im[(k+1)%im.length].classList.add('on')})},2600)}
+function swipe(box){const sw=box.querySelector('.sw');if(!sw)return;const n=sw.children.length;if(n<2)return;const d=document.createElement('div');d.className='dots';d.innerHTML='<span></span>'.repeat(n);box.appendChild(d);
+ const go=k=>sw.scrollTo({left:k*sw.clientWidth,behavior:'smooth'});const cur=()=>Math.round(sw.scrollLeft/sw.clientWidth);
+ [['pv','‹',-1],['nx','›',1]].forEach(([c,t,dir])=>{const b=document.createElement('button');b.type='button';b.className='arr '+c;b.textContent=t;b.setAttribute('aria-label',dir<0?'Previous photo':'Next photo');b.onclick=e=>{e.preventDefault();e.stopPropagation();go((cur()+dir+n)%n)};box.appendChild(b)});
+ const upd=()=>{const k=cur();[...d.children].forEach((x,i)=>x.classList.toggle('on',i===k))};sw.addEventListener('scroll',upd,{passive:true});upd()}
 const TR=['t1','t14','t2','t15','t3','t16','t4','t17','t5','t18','t6','t19','t7','t20','t8','t21','t9','t22','t10','t23','t11','t24','t12','t25','t13','t26'];
 $('wall').innerHTML=[...TR,...TR].map(s=>`<img src="img/${s}.jpg" alt="">`).join('');
 const st=['p-back','p-dumbbell','p-gloves','p-openback','p-pushup','p-dress','p-nextgen','p-muaythai'];
-$('brands').innerHTML='<div style="grid-column:1/-1"><h3 class="sub">Brand collaborations</h3><p class="lbl" style="margin-top:8px">Examples of content I created and published for my partners.</p></div>'+BRANDS.map(b=>`<a class="card brand tilt" href="https://www.instagram.com/${b.handle}"><div class="ph">${b.img.length?`<span class="tagc">Content example${b.img.length>1?' · '+b.img.length+' shots':''}</span>`:''}${b.img.length?b.img.map((s,i)=>`<img class="${b.img.length>1?'fade f'+i:''}" src="img/${s}.jpg" alt="${b.name} collaboration">`).join(''):`<i>${b.name}</i>`}</div><div class="bt"><div><b>${b.name}</b><div class="lbl">@${b.handle}</div></div>${b.note?`<span class="code">${b.note}</span>`:''}</div></a>`).join('');
+$('brands').innerHTML='<div style="grid-column:1/-1"><h3 class="sub">Brand collaborations</h3><p class="lbl" style="margin-top:8px">Examples of content I created and published for my partners.</p></div>'+BRANDS.map(b=>`<a class="card brand tilt" href="https://www.instagram.com/${b.handle}"><div class="ph">${b.img.length?`<span class="tagc">Content example${b.img.length>1?' · '+b.img.length+' shots':''}</span>`:''}${b.img.length?(b.img.length>1?'<div class="sw">'+b.img.map(s=>`<img src="img/${s}.jpg" alt="${b.name} collaboration">`).join('')+'</div>':`<img src="img/${b.img[0]}.jpg" alt="${b.name} collaboration">`):`<i>${b.name}</i>`}</div><div class="bt"><div><b>${b.name}</b><div class="lbl">@${b.handle}</div></div>${b.note?`<span class="code">${b.note}</span>`:''}</div></a>`).join('');
+document.querySelectorAll('.sport,.brand .ph').forEach(swipe);
 $('strip').innerHTML=[...st,...st].map(s=>`<img src="img/${s}.jpg" alt="">`).join('');
 
 const k=n=>{if(n==null||isNaN(n))return'–';n=+n;if(n>=1e6)return(Math.round(n/1e5)/10)+'M';if(n>=1e4)return Math.floor(n/1000)+'k';if(n>=1000)return(Math.floor(n/100)/10)+'k';return String(Math.round(n))};
