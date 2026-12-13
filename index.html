@@ -40,7 +40,7 @@ nav div a:hover{color:var(--ink)}
 @keyframes spin{from{transform:rotateX(-6deg) rotateY(0)}to{transform:rotateX(-6deg) rotateY(-360deg)}}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,var(--bg) 70%);pointer-events:none}
 .id{position:relative;z-index:2}
-.avw{position:relative;display:block;width:clamp(180px,24vw,300px);height:clamp(180px,24vw,300px);margin:0 auto 18px}.avw .ava{margin:0;width:100%;height:100%}.avw .wk{position:absolute;inset:0}
+.avw{position:relative;display:block;width:clamp(180px,24vw,300px);height:clamp(180px,24vw,300px);margin:0 auto 18px}.avw .ava{margin:0;width:100%;height:100%}.avw .wk{position:absolute;inset:0}.avw .avf{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}.avw .avf.on{opacity:1}
 .ava{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line);display:block;margin:0 auto 18px}
 .hero h1{font-size:clamp(46px,8.5vw,104px)}
 .bio{font-size:clamp(18px,2vw,22px);color:#cfcac3;font-weight:300;margin:16px auto 22px;max-width:none}.bio span{white-space:nowrap}@media(max-width:420px){.bio span{white-space:normal}}
@@ -204,7 +204,7 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
 <header class="hero" id="top">
  <div class="stage" aria-hidden="true"><div class="ring" id="ring"></div></div>
  <div class="id">
-  <span class="avw"><img class="ava" src="img/avatar2.jpg" alt="Illustrated portrait of Nina in a black hood"></span>
+  <span class="avw"><img class="ava avbase" src="img/avatar2.jpg" alt="Illustrated portrait of Nina in a black hood"><img class="ava avf" src="img/avatar2-front.jpg" alt=""></span>
   <h1>nina.instynct</h1>
   <p class="bio"><span>closing the gap between who I am</span><br><span>and who I could be</span></p>
   <div class="tags" id="tags"><span>muay thai</span><span>calisthenics</span><span>gym</span><span>bike</span><span>studying</span><span>Switzerland</span></div>
@@ -392,7 +392,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>{
 <script>
 /* Zwinkern: alle Profilbilder tauschen kurz auf das Bild mit geschlossenem Auge (läuft auch bei "Bewegung reduzieren") */
 (()=>{const W='img/avatar2-wink.jpg',O='img/avatar2.jpg',pre=new Image();pre.src=W;
-const wink=()=>{const a=[...document.querySelectorAll('img[src="'+O+'"]')];a.forEach(i=>i.src=W);setTimeout(()=>a.forEach(i=>i.src=O),550)};
+const wink=()=>{const a=[...document.querySelectorAll('img[src="'+O+'"]:not(.avbase)')];a.forEach(i=>i.src=W);setTimeout(()=>a.forEach(i=>i.src=O),550)};
 pre.decode?pre.decode().then(()=>{setTimeout(wink,1500);setInterval(wink,4500)}).catch(()=>setInterval(wink,4500)):setInterval(wink,4500)})();
 </script>
 <script>
@@ -400,6 +400,12 @@ pre.decode?pre.decode().then(()=>{setTimeout(wink,1500);setInterval(wink,4500)})
 (()=>{if(!('IntersectionObserver' in window))return;const els=[...document.querySelectorAll('section.band > .in, .strip')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:0.06});
 els.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*0.92)return;el.classList.add('fr');io.observe(el)})})();
+</script>
+<script>
+/* Hero-Profilbild: Seite -> in die Kamera schauen -> zwinkern -> zurück zur Seite, in Schleife */
+(()=>{const f=document.querySelector('.avw .avf');if(!f)return;const F='img/avatar2-front.jpg',FW='img/avatar2-front-wink.jpg';const pre=new Image();pre.src=FW;
+const w=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{await w(1800);for(;;){f.classList.add('on');await w(1500);f.src=FW;await w(550);f.src=F;await w(1100);f.classList.remove('on');await w(3400)}})()})();
 </script>
 </body>
 </html>
