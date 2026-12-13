@@ -157,11 +157,11 @@ h3.sub{font-size:22px;margin:0}
 .sw img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always}
 .sport::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,10,10,.9));pointer-events:none}
 .sport .cap{position:absolute;z-index:2;left:18px;right:18px;bottom:16px;pointer-events:none}
-.dots{position:absolute;z-index:3;top:12px;left:14px;right:14px;display:flex;justify-content:center;gap:4px;pointer-events:none}.dots span{flex:0 1 auto;min-width:3px}
-.dots span{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.4);transition:width .3s,background .3s}.dots span.on{background:#fff;width:16px}
-.arr{position:absolute;z-index:3;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,10,10,.55);color:#fff;font:600 18px/1 inherit;cursor:pointer;display:none;place-items:center;opacity:0;transition:opacity .25s}
-.brand .dots{top:auto;bottom:14px}.arr.pv{left:10px}.arr.nx{right:10px}
-@media(hover:hover){.arr{display:grid}.sport:hover .arr,.brand:hover .arr{opacity:1}}
+.arr{position:absolute;z-index:3;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,10,10,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:500 20px/1 inherit;padding:0 0 2px;cursor:pointer;display:grid;place-items:center;opacity:.85;transition:opacity .25s}
+.first .arr.pv,.last .arr.nx{opacity:0;pointer-events:none}
+.arr.nx{animation:nudge 2.4s ease-in-out infinite}@keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateX(4px)}90%{transform:translateX(-1px)}}
+.arr.pv{left:10px}.arr.nx{right:10px}
+@media(hover:hover){.sport:hover .arr,.brand:hover .arr{opacity:1}.first .arr.pv,.last .arr.nx{opacity:0!important}}
 .sport h3{font-size:clamp(20px,2.2vw,26px);margin-bottom:6px}
 .sport p{font-size:14px;color:#cfcac3;line-height:1.45}
 @media(max-width:480px){nav div{gap:14px}nav div a{font-size:14px}.sport p{font-size:13px}}
@@ -190,7 +190,7 @@ h3.sub{font-size:22px;margin:0}
 @media(max-width:900px){.fl{display:none}}
 footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.ring img,.strip div,.bar i,.fade,.cbg,.fl,.apic img,.wk{animation:none}.fade.f1{display:none}.tilt{transform:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.ring img,.strip div,.bar i,.fade,.cbg,.fl,.apic img,.wk,.arr{animation:none}.fade.f1{display:none}.tilt{transform:none!important}}
 </style>
 </head>
 <body>
@@ -327,10 +327,10 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('ring').innerHTML=IMGS.map((s,i)=>`<figure style="--i:${i}"><img src="img/${s}.jpg" alt="" loading="eager"></figure>`).join('');
-function swipe(box){const sw=box.querySelector('.sw');if(!sw)return;const n=sw.children.length;if(n<2)return;const d=document.createElement('div');d.className='dots';d.innerHTML='<span></span>'.repeat(n);box.appendChild(d);
+function swipe(box){const sw=box.querySelector('.sw');if(!sw)return;const n=sw.children.length;if(n<2)return;
  const go=k=>sw.scrollTo({left:k*sw.clientWidth,behavior:'smooth'});const cur=()=>Math.round(sw.scrollLeft/sw.clientWidth);
  [['pv','‹',-1],['nx','›',1]].forEach(([c,t,dir])=>{const b=document.createElement('button');b.type='button';b.className='arr '+c;b.textContent=t;b.setAttribute('aria-label',dir<0?'Previous photo':'Next photo');b.onclick=e=>{e.preventDefault();e.stopPropagation();go((cur()+dir+n)%n)};box.appendChild(b)});
- const upd=()=>{const k=cur();[...d.children].forEach((x,i)=>x.classList.toggle('on',i===k))};sw.addEventListener('scroll',upd,{passive:true});upd()}
+ const upd=()=>{const k=cur();box.classList.toggle('first',k===0);box.classList.toggle('last',k===n-1)};sw.addEventListener('scroll',upd,{passive:true});upd()}
 const st=['p-back','p-dumbbell','p-gloves','p-openback','p-pushup','p-dress-s','p-nextgen','p-muaythai'];
 $('brands').innerHTML='<div style="grid-column:1/-1"><h3 class="sub">Brand collaborations</h3><p class="lbl" style="margin-top:8px">Examples of content I created and published for my partners.</p></div>'+BRANDS.map(b=>`<a class="card brand tilt" href="https://www.instagram.com/${b.handle}"><div class="ph">${b.img.length?`<span class="tagc">Content example${b.img.length>1?' · '+b.img.length+' shots':''}</span>`:''}${b.img.length?(b.img.length>1?'<div class="sw">'+b.img.map(s=>`<img src="img/${s}.jpg" alt="${b.name} collaboration">`).join('')+'</div>':`<img src="img/${b.img[0]}.jpg" alt="${b.name} collaboration">`):`<i>${b.name}</i>`}</div><div class="bt"><div><b>${b.name}</b><div class="lbl">@${b.handle}</div></div>${b.note?`<span class="code">${b.note}</span>`:''}</div></a>`).join('');
 document.querySelectorAll('.sport,.brand .ph').forEach(swipe);
