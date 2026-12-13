@@ -70,6 +70,45 @@ const a = await safe(() => demo('age')); if (a) data.age = a.sort((x, y) => x[0]
 const c = await safe(() => demo('country')); if (c) data.countries = c.slice(0, 5);
 const ci = await safe(() => demo('city')); if (ci) data.cities = ci.slice(0, 5);
 
+
+// Ausgewählte Beispiel-Beiträge (Links in content.json) mit aktuellen Zahlen
+const pick = JSON.parse(await readFile('content.json', 'utf8').catch(() => '{}'));
+const code = u => String(u || '').match(/(?:\/(?:p|reel|reels|tv)\/)?([A-Za-z0-9_-]{5,})\/?(?:\?.*)?$/)?.[1];
+const wanted = [...(pick.reels || []).map(u => ['reel', code(u)]), ...(pick.posts || []).map(u => ['post', code(u)])].filter(x => x[1]);
+if (wanted.length) {
+  const F = 'id,shortcode,permalink,media_type,media_product_type,thumbnail_url,media_url,like_count,comments_count,timestamp';
+  const found = {};
+  let next = null, pages = 0;
+  do {
+    const j = await safe(() => next ? fetch(next).then(r => r.json()) : get('/' + ME + '/media', { fields: F, limit: 50 }));
+    for (const m of j?.data || []) if (m.shortcode) found[m.shortcode] = m;
+    next = j?.paging?.next || null;
+  } while (next && ++pages < 30 && wanted.some(w => !found[w[1]]));
+  const { mkdir } = await import('node:fs/promises');
+  await mkdir('img/content', { recursive: true });
+  const out = [];
+  for (const [type, sc] of wanted) {
+    const m = found[sc];
+    if (!m) { console.warn('Nicht gefunden:', sc); continue; }
+    const isReel = m.media_product_type === 'REELS';
+    const album = m.media_type === 'CAROUSEL_ALBUM';
+    const st = { likes: m.like_count ?? null, comments: m.comments_count ?? null };
+    if (!album) {
+      const metrics = isReel ? ['views', 'reach', 'likes', 'comments', 'shares', 'saved', 'reposts'] : ['views', 'reach', 'likes', 'comments', 'shares', 'saved', 'reposts'];
+      let j = await safe(() => get('/' + m.id + '/insights', { metric: metrics.join(',') }));
+      if (!j) { j = { data: [] }; for (const x of metrics) { const r = await safe(() => get('/' + m.id + '/insights', { metric: x })); if (r?.data) j.data.push(...r.data); } }
+      for (const d of j.data || []) st[d.name === 'saved' ? 'saves' : d.name] = d.values?.[0]?.value ?? d.total_value?.value ?? null;
+    }
+    let src = m.thumbnail_url || m.media_url;
+    if (album && !src) { const ch = await safe(() => get('/' + m.id + '/children', { fields: 'media_url,thumbnail_url' })); src = ch?.data?.[0]?.thumbnail_url || ch?.data?.[0]?.media_url; }
+    let thumb = null;
+    if (src) { const r = await fetch(src).catch(() => null); if (r?.ok) { await writeFile(`img/content/${sc}.jpg`, Buffer.from(await r.arrayBuffer())); thumb = `img/content/${sc}.jpg`; } }
+    out.push({ type, url: m.permalink, thumb, date: m.timestamp?.slice(0, 10), album, ...st });
+  }
+  data.content = out;
+  console.log('Beispiel-Content:', out.length, 'von', wanted.length);
+} else data.content = [];
+
 data.updated = new Date().toISOString().slice(0, 10);
 data.source = 'instagram';
 await writeFile('data.json', JSON.stringify(data, null, 2) + '\n');
