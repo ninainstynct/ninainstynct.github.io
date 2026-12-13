@@ -91,8 +91,10 @@ nav div a:hover{color:var(--ink)}
 .fmt p{color:var(--soft)}
 .brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:56px}
 .brand{padding:0;overflow:hidden;text-decoration:none;color:var(--ink)}
-.brand .ph{aspect-ratio:4/3;background:radial-gradient(circle at 30% 20%,#2a2a2a,#141414);display:grid;place-items:center;overflow:hidden}
-.brand .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.brand .ph{aspect-ratio:4/5;position:relative;background:radial-gradient(circle at 30% 20%,#2a2a2a,#141414);display:grid;place-items:center;overflow:hidden}
+.brand .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.fade{animation:xf 10s ease-in-out infinite}.fade.f1{animation-delay:-5s}
+@keyframes xf{0%,40%{opacity:1}50%,90%{opacity:0}100%{opacity:1}}
 .brand:hover .ph img{transform:scale(1.06)}
 .brand .ph i{font-style:normal;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;color:var(--dim)}
 .brand .bt{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -105,7 +107,7 @@ h3.sub{font-size:22px;margin:0}
 .mail{display:inline-block;font-size:clamp(28px,5vw,58px);font-weight:800;letter-spacing:-.03em;color:var(--ink);text-decoration:none;overflow-wrap:anywhere;background:linear-gradient(var(--ink),var(--ink)) 0 100%/100% 2px no-repeat;padding-bottom:4px}
 footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.ring img,.strip div,.bar i{animation:none}.tilt{transform:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.ring img,.strip div,.bar i,.fade{animation:none}.fade.f1{display:none}.tilt{transform:none!important}}
 </style>
 </head>
 <body>
@@ -175,15 +177,15 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
 {
 const IMGS=['p-moto','p-muaythai','p-handstand','p-track','p-mountain','p-kick','p-mirror','p-sike'];
 const BRANDS=[
- {name:'Allgoal',handle:'allgoalbrand',img:'',note:'Current · code NINAR7'},
- {name:'By Distinct Designs',handle:'bydistinctdesigns',img:'',note:''},
- {name:'NextGen Racing',handle:'nextgen.racing',img:'',note:''}];
+ {name:'Allgoal',handle:'allgoalbrand',img:['b-allgoal1','b-allgoal2'],note:'Current · code NINAR7'},
+ {name:'By Distinct Designs',handle:'bydistinctdesigns',img:['b-distinct'],note:''},
+ {name:'NextGen Racing',handle:'nextgen.racing',img:['b-nextgen1','b-nextgen2'],note:''}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('ring').innerHTML=IMGS.map((s,i)=>`<figure style="--i:${i}"><img src="img/${s}.jpg" alt="" loading="eager"></figure>`).join('');
 const st=['p-back','p-dumbbell','p-gloves','p-openback','p-pushup','p-dress','p-nextgen','p-muaythai'];
-$('brands').innerHTML='<h3 class="sub" style="grid-column:1/-1">Brands I have worked with</h3>'+BRANDS.map(b=>`<a class="card brand tilt" href="https://www.instagram.com/${b.handle}"><div class="ph">${b.img?`<img src="img/${b.img}.jpg" alt="${b.name} collaboration">`:`<i>${b.name}</i>`}</div><div class="bt"><div><b>${b.name}</b><div class="lbl">@${b.handle}</div></div>${b.note?`<span class="code">${b.note}</span>`:''}</div></a>`).join('');
+$('brands').innerHTML='<h3 class="sub" style="grid-column:1/-1">Brands I have worked with</h3>'+BRANDS.map(b=>`<a class="card brand tilt" href="https://www.instagram.com/${b.handle}"><div class="ph">${b.img.length?b.img.map((s,i)=>`<img class="${b.img.length>1?'fade f'+i:''}" src="img/${s}.jpg" alt="${b.name} collaboration">`).join(''):`<i>${b.name}</i>`}</div><div class="bt"><div><b>${b.name}</b><div class="lbl">@${b.handle}</div></div>${b.note?`<span class="code">${b.note}</span>`:''}</div></a>`).join('');
 $('strip').innerHTML=[...st,...st].map(s=>`<img src="img/${s}.jpg" alt="">`).join('');
 
 const k=n=>{if(n==null||isNaN(n))return'–';n=+n;if(n>=1e6)return(Math.round(n/1e5)/10)+'M';if(n>=1e4)return Math.floor(n/1000)+'k';if(n>=1000)return(Math.floor(n/100)/10)+'k';return String(Math.round(n))};
