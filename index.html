@@ -216,7 +216,7 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
 <div id="intro" aria-label="Intro"><button class="skip" type="button">Skip intro</button><div class="iw"><div class="word" aria-label="INSTYNCT"></div><button class="ent" type="button">Enter</button></div></div>
 <script>
 /* Intro: INSTYNCT erscheint, Enter, Fotoblitze, Auflösung von innen nach aussen. Innerhalb derselben Sitzung nur einmal. */
-(()=>{const el=document.getElementById('intro');if(!el)return;
+(()=>{const el=document.getElementById('intro');if(!el)return;const bail=()=>{try{el.remove()}catch(e){}document.documentElement.classList.remove('intro-lock')};window.addEventListener('error',bail,{once:true});setTimeout(()=>{if(document.body.contains(el)&&!el.querySelector('.word span.in'))bail()},4000);try{
 let seen=false;try{seen=sessionStorage.getItem('intro')==='1'}catch(e){}
 if(seen){el.remove();return}
 document.documentElement.classList.add('intro-lock');
@@ -235,7 +235,7 @@ const go=async()=>{if(busy)return;busy=true;const iw=el.querySelector('.iw');iw.
  last.classList.add('last');await reveal()};
 ent.addEventListener('click',go);
 el.querySelector('.skip').addEventListener('click',()=>{busy=true;reveal()});
-})();
+}catch(e){bail()}})();
 </script>
 <nav><a class="me" href="#top"><img src="img/avatar2.jpg" alt="">nina.instynct</a><div><a href="#about">About</a><a href="#reach">Reach</a><a href="#audience">Audience</a><a href="#content">Content</a><a href="#work">Partnerships</a><a href="#brands">Brands</a><a href="#contact">Contact</a><a href="Collaboration-request-with-nina.instynct.pdf" target="_blank" rel="noopener">Request form</a></div></nav>
 
