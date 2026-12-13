@@ -40,7 +40,7 @@ nav div a:hover{color:var(--ink)}
 @keyframes spin{from{transform:rotateX(-6deg) rotateY(0)}to{transform:rotateX(-6deg) rotateY(-360deg)}}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,var(--bg) 70%);pointer-events:none}
 .id{position:relative;z-index:2}
-.avw{position:relative;display:block;width:160px;height:160px;margin:0 auto 18px}.avw .ava{margin:0;width:160px;height:160px}.avw .wk{position:absolute;inset:0}
+.avw{position:relative;display:block;width:clamp(180px,24vw,300px);height:clamp(180px,24vw,300px);margin:0 auto 18px}.avw .ava{margin:0;width:100%;height:100%}.avw .wk{position:absolute;inset:0}
 .ava{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line);display:block;margin:0 auto 18px}
 .hero h1{font-size:clamp(46px,8.5vw,104px)}
 .bio{font-size:clamp(18px,2vw,22px);color:#cfcac3;font-weight:300;margin:16px auto 22px;max-width:none}.bio span{white-space:nowrap}@media(max-width:420px){.bio span{white-space:normal}}
