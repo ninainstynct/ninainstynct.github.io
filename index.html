@@ -250,10 +250,10 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('ring').innerHTML=IMGS.map((s,i)=>`<figure style="--i:${i}"><img src="img/${s}.jpg" alt="" loading="eager"></figure>`).join('');
 const SPORTS=[
- ['Muay Thai','The art of eight limbs. Pads, bag work, hard rounds.',['r7','r4']],
- ['Calisthenics','Bodyweight strength, from handstands to weighted pulls.',['p-handstand','r9']],
- ['Gym','Strength training and the routine behind it.',['p-back','p-dumbbell']],
- ['Bike','Black on black. Where the mind goes quiet.',['r1','p-moto']]];
+ ['Muay Thai','Every strike starts as instinct and ends as discipline.',['r7','r4']],
+ ['Calisthenics','No machines. Just gravity, and the will to outgrow it.',['p-handstand','r9']],
+ ['Gym','The mirror shows the progress. The routine builds it.',['p-back','p-dumbbell']],
+ ['Bike','Speed outside, stillness inside.',['r1','p-moto']]];
 $('sports').innerHTML=SPORTS.map((s,j)=>`<div class="sport tilt">${s[2].map((p,i)=>`<img class="fade f${i}" style="animation-delay:${i?-5-j:-j}s" src="img/${p}.jpg" alt="${s[0]}">`).join('')}<div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join('');
 const st=['p-back','p-dumbbell','p-gloves','p-openback','p-pushup','p-dress','p-nextgen','p-muaythai'];
 $('brands').innerHTML='<div style="grid-column:1/-1"><h3 class="sub">Brand collaborations</h3><p class="lbl" style="margin-top:8px">Examples of content I created and published for my partners.</p></div>'+BRANDS.map(b=>`<a class="card brand tilt" href="https://www.instagram.com/${b.handle}"><div class="ph">${b.img.length?`<span class="tagc">Content example${b.img.length>1?' · '+b.img.length+' shots':''}</span>`:''}${b.img.length?b.img.map((s,i)=>`<img class="${b.img.length>1?'fade f'+i:''}" src="img/${s}.jpg" alt="${b.name} collaboration">`).join(''):`<i>${b.name}</i>`}</div><div class="bt"><div><b>${b.name}</b><div class="lbl">@${b.handle}</div></div>${b.note?`<span class="code">${b.note}</span>`:''}</div></a>`).join('');
