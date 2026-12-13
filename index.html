@@ -250,7 +250,7 @@ let busy=false;
 const reveal=async()=>{const mk=(img,sz,op)=>{const d=document.createElement('div');d.style.cssText=`position:absolute;inset:-15%;z-index:4;pointer-events:none;opacity:0;background-image:url(${img}),url(${img});background-repeat:repeat;background-size:auto ${sz}%;background-position:0 0,40% 55%;will-change:opacity,transform`;d.dataset.op=op;el.appendChild(d);return d};
  const base=document.createElement('div');base.style.cssText='position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(120% 90% at 50% 50%,#3b3b3b,#222 60%,#151515)';el.appendChild(base);
  const L=[mk('img/fog1.webp',55,1),mk('img/fog2.webp',42,.85),mk('img/fog1.webp',80,.7)],fg=[...el.querySelectorAll('.fog')];
- const t0=performance.now(),A=1300,B=1500,sm=x=>x*x*(3-2*x);
+ const t0=performance.now(),A=950,B=1100,sm=x=>x*x*(3-2*x);
  await new Promise(res=>{const f=now=>{const t=now-t0,ta=Math.min(1,t/A),tb=Math.max(0,Math.min(1,(t-A)/B)),a=sm(ta),b=sm(tb);
   base.style.opacity=String(a*(1-b));
   L.forEach((d,i)=>{const dir=i%2?1:-1,sc=1+.06*a+(.5+i*.15)*b,x=dir*(t/1000)*(18+i*8);d.style.opacity=String(+d.dataset.op*a*(1-b));d.style.transform=`translate(${x+dir*b*120}px,${-b*30*(i-1)}px) scale(${sc})`});
