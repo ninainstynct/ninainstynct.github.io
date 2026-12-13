@@ -3,7 +3,7 @@
   "source": "instagram",
   "instagram": {
     "username": "nina.instynct",
-    "followers": 27607,
+    "followers": 27608,
     "reach30": 3087236,
     "views30": 5824164,
     "engaged30": 421159,
@@ -126,6 +126,34 @@
       "shares": 1326,
       "saves": 4315,
       "reposts": 1037
+    },
+    {
+      "type": "reel",
+      "url": "https://www.instagram.com/reel/DYrBBkjN4EJ/",
+      "thumb": "img/content/DYrBBkjN4EJ.jpg",
+      "date": "2026-05-23",
+      "album": false,
+      "likes": 46278,
+      "comments": 84,
+      "views": 612946,
+      "reach": 381537,
+      "shares": 5410,
+      "saves": 10887,
+      "reposts": 3098
+    },
+    {
+      "type": "reel",
+      "url": "https://www.instagram.com/reel/DeY2KKDtBvw/",
+      "thumb": "img/content/DeY2KKDtBvw.jpg",
+      "date": "2026-10-12",
+      "album": false,
+      "likes": 13772,
+      "comments": 38,
+      "views": 169841,
+      "reach": 106153,
+      "shares": 1386,
+      "saves": 3192,
+      "reposts": 1500
     }
   ]
 }
