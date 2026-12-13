@@ -29,11 +29,10 @@ if (!ME) {
   ME = (sc.find(s => s.scope === 'instagram_manage_insights' && s.target_ids) || sc.find(s => s.scope === 'instagram_basic' && s.target_ids))?.target_ids?.[0] || '';
 }
 if (!ME) {
-  for (const path of ['/me/assigned_instagram_accounts', '/me/instagram_accounts', '/me/assigned_business_assets']) {
+  for (const path of ['/me/assigned_instagram_accounts']) {
     const j = await safe(() => get(path, { fields: 'id,username' }));
-    if (j) console.log(path, JSON.stringify(j).slice(0, 300));
     const hit = j?.data?.find?.(x => x.username) || j?.data?.[0];
-    if (hit?.id && !ME && path !== '/me/assigned_business_assets') ME = hit.id;
+    if (hit?.id && !ME) ME = hit.id;
   }
 }
 if (!ME) { API = 'https://graph.instagram.com/v23.0'; ME = 'me'; }
