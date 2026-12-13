@@ -106,6 +106,17 @@ nav div a:hover{color:var(--ink)}
 .brand b{font-size:18px}
 .code{font-size:13px;font-weight:700;border:1px dashed var(--soft);border-radius:8px;padding:4px 10px;letter-spacing:.04em;color:var(--soft)}
 h3.sub{font-size:22px;margin:0}
+.cgroup{margin-top:10px}.cgroup+.cgroup{margin-top:44px}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(max-width:700px){.cgrid{grid-template-columns:1fr 1fr}}
+.cpost{position:relative;display:block;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#000;color:var(--ink);text-decoration:none}
+.cpost::before{content:"";display:block;padding-top:125%}.cpost.reel::before{padding-top:160%}
+.cpost img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}.cpost:hover img{transform:scale(1.05)}
+.cpost::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,10,10,.92));pointer-events:none}
+.cpost .kind{position:absolute;z-index:2;top:12px;left:12px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(10,10,10,.6);border:1px solid rgba(255,255,255,.15)}
+.cpost .st{position:absolute;z-index:2;left:14px;right:14px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;font-weight:600}
+.cpost .st span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.cpost .st svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+
 
 .about .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .aph{font-size:clamp(32px,4.4vw,54px);margin:12px 0 26px;max-width:16ch}
@@ -163,7 +174,7 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
 </style>
 </head>
 <body>
-<nav><a class="me" href="#top"><img src="img/avatar.jpg" alt="">nina.instynct</a><div><a href="#about">About</a><a href="#reach">Reach</a><a href="#audience">Audience</a><a href="#work">Partnerships</a><a href="#contact">Contact</a></div></nav>
+<nav><a class="me" href="#top"><img src="img/avatar.jpg" alt="">nina.instynct</a><div><a href="#about">About</a><a href="#reach">Reach</a><a href="#audience">Audience</a><a href="#content">Content</a><a href="#work">Partnerships</a><a href="#contact">Contact</a></div></nav>
 
 <header class="hero" id="top">
  <div class="stage" aria-hidden="true"><div class="ring" id="ring"></div></div>
@@ -236,6 +247,14 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
 <div class="strip" aria-hidden="true"><div id="strip"></div></div>
 
 
+<section class="band" id="content" hidden>
+ <div class="in">
+  <h2>Content</h2>
+  <p class="lbl" style="margin-top:-28px;margin-bottom:28px">Selected reels and posts. Numbers update daily from Instagram.</p>
+  <div id="cposts"></div>
+ </div>
+</section>
+
 <section class="band" id="work">
  <div class="in">
   <h2>Partnerships</h2>
@@ -298,6 +317,11 @@ const TT='<svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><
 
 function render(D){
  const ig=D.instagram||{},tt=D.tiktok||[];
+ const C=D.content||[];if(C.length){const I={views:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',likes:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',comments:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',shares:'<path d="M22 3 11 14"/><path d="M22 3 15 21l-4-7-7-4z"/>',reposts:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',saves:'<path d="M6 3h12v18l-6-4-6 4z"/>'};
+  const card=c=>`<a class="cpost ${c.type}" href="${esc(c.url)}" target="_blank" rel="noopener">${c.thumb?`<img src="${esc(c.thumb)}" alt="" loading="lazy">`:''}<span class="kind">${c.type==='reel'?'Reel':'Post'} ↗</span><div class="st">${Object.keys(I).filter(x=>c[x]!=null).map(x=>`<span title="${x}"><svg viewBox="0 0 24 24">${I[x]}</svg>${k(c[x])}</span>`).join('')}</div></a>`;
+  const grp=(t,l)=>l.length?`<div class="cgroup"><h3 class="sub">${t}</h3><div class="cgrid">${l.map(card).join('')}</div></div>`:'';
+  $('cposts').innerHTML=grp('Reels',C.filter(c=>c.type==='reel'))+grp('Posts',C.filter(c=>c.type==='post'));$('content').hidden=false}
+
  if(ig.bio){const first=ig.bio.split('\n')[0].replace(/[\u{1F1E6}-\u{1F1FF}]/gu,'').split(/[•·|]/).map(s=>s.trim()).filter(Boolean);if(first.length)$('tags').innerHTML=[...first,'Switzerland'].map(t=>`<span>${esc(t)}</span>`).join('')}
  const P=[{name:'Instagram',handle:ig.username||'nina.instynct',url:'https://www.instagram.com/',f:ig.followers,ic:IG},...tt.map(t=>({name:'TikTok · '+String(t.name).replace(/^TikTok\s*·\s*/,''),handle:t.handle,url:'https://www.tiktok.com/@',f:t.followers,ic:TT}))];
  $('plats').innerHTML=P.map(p=>`<a class="card plat tilt" target="_blank" rel="noopener" href="${p.url}${encodeURIComponent(p.handle||'')}"><div class="ic">${p.ic}</div><div><b>${k(p.f)}${p.name==='Instagram'?'':'+'}</b><small>${esc(p.name)} · @${esc(p.handle)}</small><small class="go">View profile ↗</small></div></a>`).join('');
