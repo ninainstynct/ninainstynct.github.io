@@ -256,7 +256,7 @@ const SPORTS=[
  ['Calisthenics','Bodyweight training, handstands and pull-ups.',['p-handstand','r9']],
  ['Gym','Strength training, several times a week.',['p-back','p-dumbbell']],
  ['Bike','Motorcycle riding and road trips.',['r1','p-moto']],
- ['University','Full-time student alongside training and content.',[]]];
+ ['University','Full-time student alongside training and content.',['u3','u2']]];
 $('sports').innerHTML=SPORTS.map((s,j)=>`<div class="sport tilt${s[2].length?'':' empty'}">${s[2].map((p,i)=>`<img class="fade f${i}" style="animation-delay:${i?-5-j:-j}s" src="img/${p}.jpg" alt="${s[0]}">`).join('')}<div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join('');
 const st=['p-back','p-dumbbell','p-gloves','p-openback','p-pushup','p-dress','p-nextgen','p-muaythai'];
 $('brands').innerHTML='<div style="grid-column:1/-1"><h3 class="sub">Brand collaborations</h3><p class="lbl" style="margin-top:8px">Examples of content I created and published for my partners.</p></div>'+BRANDS.map(b=>`<a class="card brand tilt" href="https://www.instagram.com/${b.handle}"><div class="ph">${b.img.length?`<span class="tagc">Content example${b.img.length>1?' · '+b.img.length+' shots':''}</span>`:''}${b.img.length?b.img.map((s,i)=>`<img class="${b.img.length>1?'fade f'+i:''}" src="img/${s}.jpg" alt="${b.name} collaboration">`).join(''):`<i>${b.name}</i>`}</div><div class="bt"><div><b>${b.name}</b><div class="lbl">@${b.handle}</div></div>${b.note?`<span class="code">${b.note}</span>`:''}</div></a>`).join('');
