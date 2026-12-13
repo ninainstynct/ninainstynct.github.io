@@ -29,7 +29,7 @@ nav div a{color:var(--soft);text-decoration:none;font-weight:500;font-size:15px;
 nav div a:hover{color:var(--ink)}
 
 /* hero: rotating 3D ring of photos */
-.hero{position:relative;overflow:hidden;padding-block:clamp(40px,6vw,80px) clamp(40px,6vw,72px);text-align:center}
+.hero{position:relative;overflow:hidden;isolation:isolate;padding-block:clamp(40px,6vw,80px) clamp(40px,6vw,72px);text-align:center}
 .stage{height:clamp(300px,40vw,440px);perspective:1400px;display:grid;place-items:center;margin-bottom:-40px}
 .ring{position:relative;width:var(--w);height:calc(var(--w)*1.3);transform-style:preserve-3d;transform:rotateX(-6deg);will-change:transform;--w:clamp(110px,13vw,170px);--n:18;--z:3}
 .ring figure{position:absolute;inset:0;margin:0;border-radius:14px;overflow:hidden;transform:rotateY(calc(var(--i)*360deg/var(--n))) translateZ(calc(var(--w)*var(--z)));backface-visibility:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55);background:#000}
@@ -37,6 +37,7 @@ nav div a:hover{color:var(--ink)}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.14)}}
 
 @keyframes spin{from{transform:rotateX(-6deg) rotateY(0)}to{transform:rotateX(-6deg) rotateY(-360deg)}}
+.hfog{position:absolute;left:0;right:0;z-index:-1;pointer-events:none;background-repeat:repeat-x}.hfog.a{top:22%;height:70%;background-image:url(img/fog1.webp);background-size:auto 100%;opacity:.3}.hfog.b{top:38%;height:52%;background-image:url(img/fog2.webp);background-size:auto 100%;opacity:.2}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,var(--bg) 70%);pointer-events:none}
 .id{position:relative;z-index:2}
 .avw{position:relative;display:block;width:clamp(180px,24vw,300px);height:clamp(180px,24vw,300px);margin:0 auto 18px}.avw .ava{margin:0;width:100%;height:100%}.avw .wk{position:absolute;inset:0}.avw .avf{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}.avw .avf.on{opacity:1}
@@ -246,6 +247,7 @@ el.querySelector('.skip').addEventListener('click',()=>{busy=true;reveal()});
 <nav><a class="me" href="#top"><img src="img/avatar2.jpg" alt="">nina.instynct</a><div><a href="#about">About</a><a href="#reach">Reach</a><a href="#audience">Audience</a><a href="#content">Content</a><a href="#work">Partnerships</a><a href="#brands">Brands</a><a href="#contact">Contact</a><a href="Collaboration-request-with-nina.instynct.pdf" target="_blank" rel="noopener">Request form</a></div></nav>
 
 <header class="hero" id="top">
+ <div class="hfog a" aria-hidden="true"></div><div class="hfog b" aria-hidden="true"></div>
  <div class="stage" aria-hidden="true"><div class="ring" id="ring"></div></div>
  <div class="id">
   <span class="avw"><img class="ava avbase" src="img/avatar2.jpg" alt="Illustrated portrait of Nina in a black hood"></span>
@@ -376,6 +378,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('ring').innerHTML=IMGS.map((s,i)=>`<figure style="--i:${i}"><img src="img/${s}.jpg" alt="" loading="eager"></figure>`).join('');
+/* Hero-Nebel driftet per JS (läuft auch bei 'Bewegung reduzieren') */
+{const fa=document.querySelector('.hfog.a'),fb=document.querySelector('.hfog.b'),t0=performance.now();const f=now=>{const t=(now-t0)/1000;if(fa){const w=fa.offsetHeight*2;fa.style.backgroundPosition=`${-(t*w/60)%w}px 0`}if(fb){const w=fb.offsetHeight*2;fb.style.backgroundPosition=`${(t*w/42)%w}px 0`}requestAnimationFrame(f)};requestAnimationFrame(f)}
 /* Ring dreht sich per JS stetig weiter (72 s pro Runde), unabhängig von Hover, Tippen oder 'Bewegung reduzieren' */
 {const r=$('ring'),t0=performance.now();const f=now=>{r.style.transform=`rotateX(-6deg) rotateY(${-((now-t0)/72000*360)%360}deg)`;requestAnimationFrame(f)};requestAnimationFrame(f)}
 function swipe(box){const sw=box.querySelector('.sw');if(!sw)return;const n=sw.children.length;if(n<2)return;
