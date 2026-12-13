@@ -150,13 +150,13 @@
       "thumb": "img/content/DeY2KKDtBvw.jpg",
       "date": "2026-10-12",
       "album": false,
-      "likes": 13894,
+      "likes": 13896,
       "comments": 38,
-      "views": 170955,
+      "views": 170963,
       "reach": 107399,
-      "shares": 1396,
+      "shares": 1399,
       "saves": 3221,
-      "reposts": 1509
+      "reposts": 1510
     },
     {
       "type": "reel",
@@ -176,15 +176,45 @@
     {
       "type": "reel",
       "mediaType": "VIDEO",
+      "url": "https://www.instagram.com/reel/DgPFhg0Npi5/",
+      "thumb": "img/content/DgPFhg0Npi5.jpg",
+      "date": "2026-11-27",
+      "album": false,
+      "likes": 6643,
+      "comments": 25,
+      "views": 126363,
+      "reach": 73068,
+      "shares": 859,
+      "saves": 2317,
+      "reposts": 377
+    },
+    {
+      "type": "reel",
+      "mediaType": "VIDEO",
+      "url": "https://www.instagram.com/reel/DctenxONIpG/",
+      "thumb": "img/content/DctenxONIpG.jpg",
+      "date": "2026-08-31",
+      "album": false,
+      "likes": 9184,
+      "comments": 31,
+      "views": 248648,
+      "reach": 150289,
+      "shares": 1578,
+      "saves": 4041,
+      "reposts": 421
+    },
+    {
+      "type": "reel",
+      "mediaType": "VIDEO",
       "url": "https://www.instagram.com/reel/DghMtjQtPpb/",
       "thumb": "img/content/DghMtjQtPpb.jpg",
       "date": "2026-12-04",
       "album": false,
-      "likes": 57050,
+      "likes": 57060,
       "comments": 49,
-      "views": 571659,
+      "views": 571710,
       "reach": 371727,
-      "shares": 3899,
+      "shares": 3903,
       "saves": 6939,
       "reposts": 5489
     },
@@ -195,11 +225,11 @@
       "thumb": "img/content/DgXLctBDRJl.jpg",
       "date": "2026-11-30",
       "album": true,
-      "likes": 59268,
+      "likes": 59269,
       "comments": 65,
-      "views": 1107039,
-      "reach": 985366,
-      "shares": 5304,
+      "views": 1107104,
+      "reach": 985993,
+      "shares": 5302,
       "saves": 8653,
       "reposts": 4087
     },
@@ -314,11 +344,11 @@
     "count": 54,
     "reels": 44,
     "posts": 10,
-    "reelViews": 100599,
-    "postViews": 149352,
-    "views": 109627,
-    "likes": 7737,
-    "interactions": 10112,
+    "reelViews": 100606,
+    "postViews": 149362,
+    "views": 109635,
+    "likes": 7738,
+    "interactions": 10113,
     "er": 36.6
   },
   "ageGender": [
@@ -426,5 +456,5 @@
       ]
     ]
   },
-  "generated": "2026-12-13T17:23:33.380Z"
+  "generated": "2026-12-13T17:26:19.499Z"
 }
