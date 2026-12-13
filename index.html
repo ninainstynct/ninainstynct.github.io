@@ -58,7 +58,7 @@ nav div a:hover{color:var(--ink)}
 @media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kpi b{display:block;font-size:clamp(44px,5.6vw,68px);font-weight:800;letter-spacing:-.04em;line-height:1;transform:translateZ(30px)}
 .kpi span{display:block;margin-top:10px;color:var(--soft);font-size:15px}
-.kpi.big{grid-column:span 2;grid-row:span 3;display:flex;flex-direction:column;justify-content:space-between;min-height:200px;overflow:hidden}
+.kpi.big{grid-column:span 2;grid-row:span 3;display:flex;flex-direction:column;justify-content:flex-start;gap:6px;min-height:200px;overflow:hidden}
 @media(max-width:860px){.kpi.big{grid-row:auto}}
 @media(max-width:480px){.kpi b{font-size:38px}}
 .kpi.big img{position:absolute;right:0;top:0;width:auto;height:100%;max-width:62%;object-fit:cover;object-position:center bottom;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
