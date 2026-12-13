@@ -99,10 +99,9 @@ nav div a:hover{color:var(--ink)}
 #intro .ent.in{opacity:1;transform:none}#intro .ent:hover{background:var(--ink);color:#0a0a0a}
 #intro .fog{position:absolute;left:0;right:0;z-index:1;pointer-events:none;background-repeat:repeat-x;opacity:0;transition:opacity 1.8s ease}
 #intro .fog.in{opacity:1}
-#intro .fog.a{top:12vh;height:76vh;background-image:url(img/fog1.webp);background-size:152vh 100%;animation:fogA 50s linear infinite}
-#intro .fog.b{top:22vh;height:56vh;background-image:url(img/fog2.webp);background-size:112vh 100%;animation:fogB 34s linear infinite;z-index:3}
+#intro .fog.a{top:12vh;height:76vh;background-image:url(img/fog1.webp);background-size:152vh 100%}
+#intro .fog.b{top:22vh;height:56vh;background-image:url(img/fog2.webp);background-size:112vh 100%;z-index:3}
 #intro .fog.a.in{opacity:.38}#intro .fog.b.in{opacity:.2}
-@keyframes fogA{to{background-position-x:-152vh}}@keyframes fogB{from{background-position-x:-112vh}to{background-position-x:0}}
 #intro .skip{position:absolute;top:22px;right:26px;z-index:3;background:none;border:0;color:var(--soft);font:500 13px inherit;letter-spacing:.08em;cursor:pointer;opacity:.75}
 #intro .ifl{position:absolute;inset:0;z-index:1;background-size:cover;background-position:center;opacity:0;transform:scale(1.12);filter:grayscale(.3) brightness(.75)}
 #intro .ifl.on{opacity:1;transform:scale(1);transition:opacity .09s,transform .5s ease-out}
@@ -232,7 +231,7 @@ if(seen){el.remove();return}
 document.documentElement.classList.add('intro-lock');
 const w=el.querySelector('.word');[...'INSTYNCT'].forEach(ch=>{const s=document.createElement('span');s.textContent=ch;w.appendChild(s)});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-el.querySelectorAll('.fog').forEach(f=>requestAnimationFrame(()=>f.classList.add('in')));const sp=[...w.children];requestAnimationFrame(()=>sp.forEach((s,i)=>setTimeout(()=>s.classList.add('in'),200+i*100)));
+const fg=[...el.querySelectorAll('.fog')];fg.forEach(f=>requestAnimationFrame(()=>f.classList.add('in')));{const ft0=performance.now();const fl=now=>{if(!document.body.contains(el))return;const t=(now-ft0)/1000,h=innerHeight/100;if(fg[0])fg[0].style.backgroundPosition=`${-(t/50*152*h)%(152*h)}px 0`;if(fg[1])fg[1].style.backgroundPosition=`${(t/34*112*h)%(112*h)}px 0`;requestAnimationFrame(fl)};requestAnimationFrame(fl)}const sp=[...w.children];requestAnimationFrame(()=>sp.forEach((s,i)=>setTimeout(()=>s.classList.add('in'),200+i*100)));
 const ent=el.querySelector('.ent'),sub=el.querySelector('.isub');setTimeout(()=>sub.classList.add('in'),200+sp.length*100+200);setTimeout(()=>ent.classList.add('in'),200+sp.length*100+700);
 let busy=false;
 const reveal=async()=>{el.style.setProperty('--r','-18%');el.classList.add('out');const t0=performance.now(),D=1000;
