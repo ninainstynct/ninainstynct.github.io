@@ -107,8 +107,9 @@ nav div a:hover{color:var(--ink)}
 .code{font-size:13px;font-weight:700;border:1px dashed var(--soft);border-radius:8px;padding:4px 10px;letter-spacing:.04em;color:var(--soft)}
 h3.sub{font-size:22px;margin:0}
 .cgroup{margin-top:10px}.cgroup+.cgroup{margin-top:44px}
-.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
-@media(max-width:700px){.cgrid{grid-template-columns:1fr 1fr}}
+.cgrid{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(200px,26vw,300px);gap:14px;margin-top:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.cgrid::-webkit-scrollbar{display:none}.cgrid .cpost{scroll-snap-align:start}
+@media(max-width:700px){.cgrid{grid-auto-columns:62%}}
 .cpost{position:relative;display:block;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#000;color:var(--ink);text-decoration:none}
 .cpost::before{content:"";display:block;padding-top:125%}.cpost.reel::before{padding-top:160%}
 .cpost img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}.cpost:hover img{transform:scale(1.05)}
@@ -250,7 +251,7 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
 <section class="band" id="content" hidden>
  <div class="in">
   <h2>Content</h2>
-  <p class="lbl" style="margin-top:-28px;margin-bottom:28px">Selected reels and posts. Numbers update daily from Instagram.</p>
+  <p class="lbl" style="margin-top:-28px;margin-bottom:28px">Selected reels and posts, swipe to see more. Numbers update daily from Instagram.</p>
   <div id="cposts"></div>
  </div>
 </section>
