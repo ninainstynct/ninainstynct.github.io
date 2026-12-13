@@ -57,7 +57,7 @@ nav div a:hover{color:var(--ink)}
 @media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kpi b{display:block;font-size:clamp(44px,5.6vw,68px);font-weight:800;letter-spacing:-.04em;line-height:1;transform:translateZ(30px)}
 .kpi span{display:block;margin-top:10px;color:var(--soft);font-size:15px}
-.kpi.big{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;min-height:200px;overflow:hidden}
+.kpi.big{grid-column:span 2;grid-row:span 3;display:flex;flex-direction:column;justify-content:space-between;min-height:200px;overflow:hidden}
 @media(max-width:860px){.kpi.big{grid-row:auto}}
 @media(max-width:480px){.kpi b{font-size:38px}}
 .kpi.big img{position:absolute;right:0;top:0;width:auto;height:100%;max-width:62%;object-fit:cover;object-position:center bottom;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
@@ -88,6 +88,14 @@ nav div a:hover{color:var(--ink)}
 .strip img{height:clamp(180px,22vw,260px);aspect-ratio:4/5;object-fit:cover;border-radius:12px}
 @keyframes slide{to{transform:translateX(-50%)}}
 
+.lg{display:flex;gap:16px;font-size:13px;color:var(--soft);margin:-4px 0 14px}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.lg .f,.bar2 .f{background:var(--ink)}.lg .m,.bar2 .m{background:#6f6a64}
+.bar2{height:8px;background:var(--line);border-radius:9px;overflow:hidden;display:flex}.bar2 i{display:block;height:100%;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+.core{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}.core b{display:block;font-size:26px;letter-spacing:-.02em;margin-top:6px}
+.pk{display:flex;flex-direction:column}.pk .tagp{font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.pk ul{margin:14px 0 0;padding:0;list-style:none;color:var(--soft);font-size:14px}.pk li{padding:6px 0;border-top:1px solid var(--line)}
+.extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:14px}
+.extra h3{font-size:18px;margin-bottom:10px}.extra ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}.extra li{margin:5px 0}
 .fmts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
 .fmt h3{font-size:20px;margin-bottom:8px}
 .fmt p{color:var(--soft)}
@@ -231,6 +239,8 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
    <div class="card kpi tilt"><b data-n id="k-reach">–</b><span>Accounts reached, last 30 days</span></div>
    <div class="card kpi tilt"><b data-n id="k-eng">–</b><span>Accounts engaged, last 30 days</span></div>
    <div class="card kpi tilt"><b id="k-age">–</b><span>of followers aged 18 to 34</span></div>
+   <div class="card kpi tilt"><b data-n id="k-avg">–</b><span id="k-avg-l">Average views per reel, last 30 days</span></div>
+   <div class="card kpi tilt"><b id="k-er">–</b><span>Engagement rate: average interactions per post ÷ followers, last 30 days</span></div>
   </div>
   <div class="plats" id="plats"></div>
   <p class="note" id="stand"></p>
@@ -241,8 +251,9 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
  <div class="in">
   <h2>Audience</h2>
   <div class="grid">
-   <div class="card tilt"><h3>Gender</h3><div class="donut" id="gender"></div><h3 style="margin-top:34px">Age</h3><div id="age"></div></div>
-   <div class="card tilt"><h3>Top countries</h3><div id="geo"></div></div>
+   <div class="card tilt"><h3>Gender</h3><div class="donut" id="gender"></div><h3 style="margin-top:34px">Age and gender</h3><div class="lg"><span><i class="f"></i>Women</span><span><i class="m"></i>Men</span></div><div id="age"></div></div>
+   <div class="card tilt"><h3>Top countries</h3><div id="geo"></div><div id="core"></div></div>
+   <div class="card tilt" id="engc" hidden><h3>Who engages</h3><p class="lbl" style="margin:-6px 0 18px">Accounts that liked, commented, shared or saved this month.</p><div id="eng"></div></div>
   </div>
   <p class="note">Instagram followers, from Instagram Insights. Gender excludes undisclosed.</p>
  </div>
@@ -262,13 +273,20 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
 <section class="band" id="work">
  <div class="in">
   <h2>Partnerships</h2>
+  <p class="atx" style="margin:-20px 0 28px">What you can book. Every package is tailored to your brief, rates on request.</p>
   <div class="fmts">
-   <div class="card fmt tilt"><h3>Reels</h3><p>Short-form video in my own dark, cinematic look.</p></div>
-   <div class="card fmt tilt"><h3>Stories</h3><p>Story sets with link sticker straight to your shop.</p></div>
-   <div class="card fmt tilt"><h3>TikTok</h3><p>Native videos on my muay thai or bike &amp; gym account.</p></div>
-   <div class="card fmt tilt"><h3>UGC</h3><p>Photo and video content for your own channels and ads.</p></div>
+   <div class="card fmt pk tilt"><span class="tagp">Instagram</span><h3>Reel</h3><p>One Reel in my dark, cinematic, faceless style, built around your product.</p><ul><li>Concept and script by me</li><li>Cover and caption included</li><li>TikTok crosspost on request</li></ul></div>
+   <div class="card fmt pk tilt"><span class="tagp">Instagram</span><h3>Reel + Stories</h3><p>One Reel plus a set of three Stories that drive traffic.</p><ul><li>Link sticker or discount code</li><li>Stories within 7 days of the Reel</li><li>Story stats shared afterwards</li></ul></div>
+   <div class="card fmt pk tilt"><span class="tagp">Instagram</span><h3>Carousel post</h3><p>A styled photo carousel that keeps your product in focus.</p><ul><li>4 to 10 images</li><li>Product and lifestyle shots</li><li>Caption with brand mention</li></ul></div>
+   <div class="card fmt pk tilt"><span class="tagp">TikTok</span><h3>TikTok video</h3><p>A native video on the account that fits your brand best.</p><ul><li>@nina.muaythai · 30k+</li><li>@nina.instynct · 8k+</li><li>Trend or storytelling format</li></ul></div>
+   <div class="card fmt pk tilt"><span class="tagp">Content only</span><h3>UGC</h3><p>Photos and videos for your own channels and ads, without posting.</p><ul><li>Vertical video and stills</li><li>Raw footage on request</li><li>Usage rights by agreement</li></ul></div>
+   <div class="card fmt pk tilt"><span class="tagp">Long term</span><h3>Ambassador</h3><p>A recurring partnership with content every month.</p><ul><li>Personal discount code</li><li>Fixed monthly content plan</li><li>Regular performance reports</li></ul></div>
   </div>
-  <p class="note">Rates and packages on request.</p>
+  <div class="extra">
+   <div class="card tilt"><h3>Add-ons</h3><ul><li>Paid usage rights for ads and whitelisting</li><li>Category exclusivity</li><li>Raw footage</li><li>Express delivery</li></ul></div>
+   <div class="card tilt"><h3>How it works</h3><ul><li>Your brief and goals</li><li>Concept from me for your approval</li><li>Content with one round of revisions</li><li>Posting and stats report after 7 days</li></ul></div>
+  </div>
+  <p class="note">Rates on request: nina@instynct.ch</p>
   <div class="brands" id="brands"></div>
  </div>
 </section>
@@ -333,7 +351,14 @@ function render(D){
  const ag=D.age||[],y=ag.filter(a=>a[0]==='18-24'||a[0]==='25-34').reduce((s,a)=>s+a[1],0);$('k-age').textContent=y?Math.round(y)+'%':'–';
  const gk=(D.gender||[]).filter(g=>g[0]!=='U'),gs=gk.reduce((a,g)=>a+g[1],0)||1,f=(gk.find(g=>g[0]==='F')||[0,0])[1]/gs*100;
  $('gender').innerHTML=gk.length?`<svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--ink)" stroke-width="5" stroke-dasharray="${f} ${100-f}" stroke-linecap="round"/></svg><div><b>${Math.round(f)}%</b><div class="lbl">women · ${Math.round(100-f)}% men</div></div>`:'<p class="note">Coming soon.</p>';
- $('age').innerHTML=rows(ag.filter(a=>a[1]>=2));
+ const AG=(D.ageGender||[]).filter(a=>a[1]+a[2]>=1);
+ if(AG.length){const mx=Math.max(...AG.map(a=>a[1]+a[2]),1);$('age').innerHTML=AG.map((a,i)=>`<div class="row"><span>${esc(a[0])}</span><div class="bar2"><i class="f" style="width:${a[1]/mx*100}%;animation-delay:${i*.08}s" title="Women ${a[1]}%"></i><i class="m" style="width:${a[2]/mx*100}%;animation-delay:${i*.08}s" title="Men ${a[2]}%"></i></div><b>${Math.round(a[1]+a[2])}%</b></div>`).join('');
+  const top=[];AG.forEach(a=>{top.push(['Women '+a[0],a[1]]);top.push(['Men '+a[0],a[2]])});top.sort((x,y)=>y[1]-x[1]);
+  $('core').innerHTML=`<div class="core"><span class="lbl">Largest follower group</span><b>${esc(top[0][0])} · ${Math.round(top[0][1])}%</b></div>`}
+ else $('age').innerHTML=rows(ag.filter(a=>a[1]>=2));
+ const E=D.engaged;if(E&&(E.age?.length||E.gender?.length)){const eg=(E.gender||[]).filter(g=>g[0]!=='U'),es=eg.reduce((a,g)=>a+g[1],0)||1,ef=(eg.find(g=>g[0]==='F')||[0,0])[1]/es*100;
+  $('eng').innerHTML=(eg.length?`<p style="margin-bottom:16px"><b style="font-size:26px">${Math.round(ef)}%</b> <span class="lbl">women · ${Math.round(100-ef)}% men</span></p>`:'')+rows((E.age||[]).slice().sort((a,b)=>a[0].localeCompare(b[0])).filter(a=>a[1]>=2))+(E.countries?.length?`<h3 style="margin-top:26px">Top countries</h3>`+rows(E.countries.map(c=>[land(c[0]),c[1]])):'');$('engc').hidden=false}
+ const A=D.avg||{};count($('k-avg'),A.reelViews??A.views);if(A.reelViews==null&&A.views!=null)$('k-avg-l').textContent='Average views per post, last 30 days';$('k-er').textContent=A.er!=null?A.er+'%':'–';
  $('geo').innerHTML=rows((D.countries||[]).map(c=>[land(c[0]),c[1]]));
   const d=D.updated?new Date(D.updated+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
  $('stand').textContent=(D.source==='instagram'?'Instagram data updates automatically every day. ':'')+'Last update '+d+'.';
