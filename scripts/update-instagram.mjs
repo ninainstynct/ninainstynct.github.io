@@ -39,9 +39,13 @@ if (!ME) { API = 'https://graph.instagram.com/v23.0'; ME = 'me'; }
 console.log('Verwende', API.includes('instagram') ? 'Instagram-Login' : 'Systemnutzer-Token');
 
 const data = JSON.parse(await readFile('data.json', 'utf8'));
-const me = await get('/' + ME, { fields: 'username,followers_count,media_count' });
+const me = await get('/' + ME, { fields: 'username,name,biography,website,followers_count,media_count' });
 data.instagram.username = me.username;
 data.instagram.followers = me.followers_count;
+data.instagram.name = me.name ?? null;
+data.instagram.bio = me.biography ?? null;
+data.instagram.website = me.website ?? null;
+data.instagram.posts = me.media_count ?? null;
 
 // Summen der letzten 30 Tage
 const until = Math.floor(Date.now() / 1000), since = until - 29 * 86400;
