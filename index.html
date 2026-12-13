@@ -31,12 +31,11 @@ nav div a:hover{color:var(--ink)}
 /* hero: rotating 3D ring of photos */
 .hero{position:relative;overflow:hidden;padding-block:clamp(40px,6vw,80px) clamp(40px,6vw,72px);text-align:center}
 .stage{height:clamp(300px,40vw,440px);perspective:1400px;display:grid;place-items:center;margin-bottom:-40px}
-.ring{position:relative;width:var(--w);height:calc(var(--w)*1.3);transform-style:preserve-3d;animation:spin 72s linear infinite;--w:clamp(110px,13vw,170px);--n:18;--z:3}
+.ring{position:relative;width:var(--w);height:calc(var(--w)*1.3);transform-style:preserve-3d;transform:rotateX(-6deg);will-change:transform;--w:clamp(110px,13vw,170px);--n:18;--z:3}
 .ring figure{position:absolute;inset:0;margin:0;border-radius:14px;overflow:hidden;transform:rotateY(calc(var(--i)*360deg/var(--n))) translateZ(calc(var(--w)*var(--z)));backface-visibility:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55);background:#000}
 .ring img,.ring video{width:100%;height:100%;object-fit:cover;display:block;animation:kb 16s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-2s)}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.14)}}
 
-.stage:hover .ring{animation-play-state:paused}
 @keyframes spin{from{transform:rotateX(-6deg) rotateY(0)}to{transform:rotateX(-6deg) rotateY(-360deg)}}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,var(--bg) 70%);pointer-events:none}
 .id{position:relative;z-index:2}
@@ -220,7 +219,7 @@ h3.sub{font-size:22px;margin:0}
 @media(max-width:900px){.fl{display:none}}
 footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.ring img,.strip div,.bar i,.fade,.cbg,.fl,.apic img,.arr{animation:none}.fade.f1{display:none}.tilt{transform:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring img,.strip div,.bar i,.fade,.cbg,.fl,.apic img,.arr{animation:none}.fade.f1{display:none}.tilt{transform:none!important}}
 </style>
 </head>
 <body>
@@ -377,6 +376,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('ring').innerHTML=IMGS.map((s,i)=>`<figure style="--i:${i}"><img src="img/${s}.jpg" alt="" loading="eager"></figure>`).join('');
+/* Ring dreht sich per JS stetig weiter (72 s pro Runde), unabhängig von Hover, Tippen oder 'Bewegung reduzieren' */
+{const r=$('ring'),t0=performance.now();const f=now=>{r.style.transform=`rotateX(-6deg) rotateY(${-((now-t0)/72000*360)%360}deg)`;requestAnimationFrame(f)};requestAnimationFrame(f)}
 function swipe(box){const sw=box.querySelector('.sw');if(!sw)return;const n=sw.children.length;if(n<2)return;
  const go=k=>sw.scrollTo({left:k*sw.clientWidth,behavior:'smooth'});const cur=()=>Math.round(sw.scrollLeft/sw.clientWidth);
  [['pv','‹',-1],['nx','›',1]].forEach(([c,t,dir])=>{const b=document.createElement('button');b.type='button';b.className='arr '+c;b.textContent=t;b.setAttribute('aria-label',dir<0?'Previous photo':'Next photo');b.onclick=e=>{e.preventDefault();e.stopPropagation();go((cur()+dir+n)%n)};box.appendChild(b)});
