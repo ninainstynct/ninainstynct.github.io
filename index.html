@@ -98,6 +98,12 @@ nav div a:hover{color:var(--ink)}
 #intro .isub{margin-top:-14px;font-weight:400;font-size:clamp(16px,2.2vw,26px);letter-spacing:.32em;text-transform:uppercase;color:var(--soft);opacity:0;filter:blur(8px);transition:opacity 1s,filter 1s}#intro .isub.in{opacity:1;filter:none}
 #intro .ent{font:600 15px/1 inherit;letter-spacing:.32em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:16px 34px 16px 40px;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s,background .3s,color .3s}
 #intro .ent.in{opacity:1;transform:none}#intro .ent:hover{background:var(--ink);color:#0a0a0a}
+#intro .fog{position:absolute;left:0;right:0;z-index:1;pointer-events:none;background-repeat:repeat-x;opacity:0;transition:opacity 2.5s ease}
+#intro .fog.in{opacity:1}
+#intro .fog.a{top:12vh;height:76vh;background-image:url(img/fog1.webp);background-size:152vh 100%;animation:fogA 70s linear infinite}
+#intro .fog.b{top:22vh;height:56vh;background-image:url(img/fog2.webp);background-size:112vh 100%;animation:fogB 48s linear infinite;z-index:3}
+#intro .fog.a.in{opacity:.38}#intro .fog.b.in{opacity:.2}
+@keyframes fogA{to{background-position-x:-152vh}}@keyframes fogB{from{background-position-x:-112vh}to{background-position-x:0}}
 #intro .skip{position:absolute;top:22px;right:26px;z-index:3;background:none;border:0;color:var(--soft);font:500 13px inherit;letter-spacing:.08em;cursor:pointer;opacity:.75}
 #intro .ifl{position:absolute;inset:0;z-index:1;background-size:cover;background-position:center;opacity:0;transform:scale(1.12);filter:grayscale(.3) brightness(.75)}
 #intro .ifl.on{opacity:1;transform:scale(1);transition:opacity .09s,transform .5s ease-out}
@@ -218,7 +224,7 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
 </style>
 </head>
 <body>
-<div id="intro" aria-label="Intro"><button class="skip" type="button">Skip intro</button><div class="iw"><div class="word" aria-label="INSTYNCT"></div><div class="isub">Nina’s Media Kit</div><button class="ent" type="button">Enter</button></div></div>
+<div id="intro" aria-label="Intro"><div class="fog a"></div><div class="fog b"></div><button class="skip" type="button">Skip intro</button><div class="iw"><div class="word" aria-label="INSTYNCT"></div><div class="isub">Nina’s Media Kit</div><button class="ent" type="button">Enter</button></div></div>
 <script>
 /* Intro: INSTYNCT erscheint, Enter, Fotoblitze, Auflösung von innen nach aussen. Innerhalb derselben Sitzung nur einmal. */
 (()=>{const el=document.getElementById('intro');if(!el)return;const bail=()=>{try{el.remove()}catch(e){}document.documentElement.classList.remove('intro-lock')};window.addEventListener('error',bail,{once:true});setTimeout(()=>{if(document.body.contains(el)&&!el.querySelector('.word span.in'))bail()},4000);try{
@@ -227,7 +233,7 @@ if(seen){el.remove();return}
 document.documentElement.classList.add('intro-lock');
 const w=el.querySelector('.word');[...'INSTYNCT'].forEach(ch=>{const s=document.createElement('span');s.textContent=ch;w.appendChild(s)});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const sp=[...w.children];requestAnimationFrame(()=>sp.forEach((s,i)=>setTimeout(()=>s.classList.add('in'),250+i*140)));
+el.querySelectorAll('.fog').forEach(f=>requestAnimationFrame(()=>f.classList.add('in')));const sp=[...w.children];requestAnimationFrame(()=>sp.forEach((s,i)=>setTimeout(()=>s.classList.add('in'),250+i*140)));
 const ent=el.querySelector('.ent'),sub=el.querySelector('.isub');setTimeout(()=>sub.classList.add('in'),250+sp.length*140+300);setTimeout(()=>ent.classList.add('in'),250+sp.length*140+1000);
 let busy=false;
 const reveal=async()=>{el.style.setProperty('--r','-18%');el.classList.add('out');const t0=performance.now(),D=1300;
