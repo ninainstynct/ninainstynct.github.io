@@ -32,7 +32,7 @@
  <label for="f-brand">Brand name</label><input id="f-brand" placeholder="e.g. Gymshark" autocomplete="off">
  <label for="f-name">Contact person (first name)</label><input id="f-name" placeholder="e.g. Sarah" autocomplete="off">
  <label for="f-product">Product</label><input id="f-product" placeholder="e.g. new training gloves" autocomplete="off">
- <label for="f-idea">Your idea</label><textarea id="f-idea" placeholder="e.g. a Muay Thai training reel where the gloves are part of the session"></textarea>
+ <label for="f-idea">Your idea</label><textarea id="f-idea" placeholder="e.g. I'd love to create a Muay Thai training reel where your gloves are part of the session."></textarea>
  <label>Subject</label><div class="subj" id="subject"></div>
  <div class="row"><button class="main" id="copyMail" type="button">Copy mail</button><button id="copySubj" type="button">Copy subject</button></div>
  <div id="msg" aria-live="polite"></div>
@@ -72,7 +72,7 @@
 
  <tr><td style="padding:22px 30px 0 30px;background-color:#121212;font-size:16px;line-height:26px;color:#ece8e2;" bgcolor="#121212">
   <p style="margin:0 0 18px 0;">My content works like a mirror. Nobody watches me, they watch who they could become. That pull is the <i>instynct</i> we share.</p>
-  <p style="margin:0 0 26px 0;">That's where I see <span data-f="brand">[Brand Name]</span>. Your <span data-f="product">[product]</span> would fit naturally into that journey, for example <span data-f="idea">[idea]</span>.</p>
+  <p style="margin:0 0 26px 0;">Every mirror needs light to show what's possible. That's where I see <span data-f="brand">[Brand Name]</span>. Your <span data-f="product">[product]</span> could light up the version my audience is chasing. <span data-f="idea">[Your idea]</span></p>
  </td></tr>
 
  <tr><td style="padding:0 30px;background-color:#121212;" bgcolor="#121212">
@@ -118,8 +118,8 @@
 <script>
 (function(){
  var $=function(s){return document.querySelector(s)};
- var F={brand:'[Brand Name]',name:'[Name]',product:'[product]',idea:'[idea]'};
- function val(k){var e=$('#f-'+k);var v=e.value.trim();if(k==='idea')v=v.replace(/[.\s]+$/,'');return v}
+ var F={brand:'[Brand Name]',name:'[Name]',product:'[product]',idea:'[Your idea]'};
+ function val(k){var e=$('#f-'+k);var v=e.value.trim();return v}
  function render(){
   Object.keys(F).forEach(function(k){
    var v=val(k);document.querySelectorAll('[data-f="'+k+'"]').forEach(function(s){s.textContent=v||F[k];s.className=v?'':'ph'});
