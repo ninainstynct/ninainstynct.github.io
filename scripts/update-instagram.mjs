@@ -111,9 +111,9 @@ if (wanted.length) {
 } else data.content = [];
 
 
-// Durchschnittswerte der letzten 90 Tage (echte Instagram-Daten)
+// Durchschnittswerte der letzten 30 Tage (echte Instagram-Daten)
 {
-  const since90 = Date.now() - 90 * 86400e3;
+  const since90 = Date.now() - 30 * 86400e3;
   const recent = [];
   let next = null, pages = 0;
   do {
@@ -123,7 +123,7 @@ if (wanted.length) {
     next = (list.length && Date.parse(list[list.length - 1].timestamp) >= since90) ? j?.paging?.next : null;
   } while (next && ++pages < 6);
   const rows = [];
-  for (const m of recent.slice(0, 60)) {
+  for (const m of recent.slice(0, 120)) {
     const j = await safe(() => get('/' + m.id + '/insights', { metric: 'views,total_interactions' }));
     const v = n => j?.data?.find(d => d.name === n)?.values?.[0]?.value ?? null;
     rows.push({ reel: m.media_product_type === 'REELS', views: v('views'), inter: v('total_interactions'), likes: m.like_count ?? null });
@@ -131,11 +131,11 @@ if (wanted.length) {
   const avg = a => { const b = a.filter(x => x != null); return b.length ? Math.round(b.reduce((s, x) => s + x, 0) / b.length) : null; };
   const reels = rows.filter(r => r.reel), posts = rows.filter(r => !r.reel);
   const ai = avg(rows.map(r => r.inter));
-  data.avg = { days: 90, count: rows.length, reels: reels.length, posts: posts.length,
+  data.avg = { days: 30, count: rows.length, reels: reels.length, posts: posts.length,
     reelViews: avg(reels.map(r => r.views)), postViews: avg(posts.map(r => r.views)), views: avg(rows.map(r => r.views)),
     likes: avg(rows.map(r => r.likes)), interactions: ai,
     er: ai != null && data.instagram.followers ? Math.round(ai / data.instagram.followers * 1000) / 10 : null };
-  console.log('Durchschnitt 90 Tage:', JSON.stringify(data.avg));
+  console.log('Durchschnitt 30 Tage:', JSON.stringify(data.avg));
 }
 
 // Alter nach Geschlecht (Follower) und Zielgruppe, die interagiert
