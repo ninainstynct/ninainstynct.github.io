@@ -358,7 +358,7 @@ function render(D){
 
  if(ig.bio){const first=ig.bio.split('\n')[0].replace(/[\u{1F1E6}-\u{1F1FF}]/gu,'').split(/[•·|]/).map(s=>s.trim()).filter(Boolean);if(first.length)$('tags').innerHTML=[...first,'Switzerland'].map(t=>`<span>${esc(t)}</span>`).join('')}
  const P=[{name:'Instagram',handle:ig.username||'nina.instynct',url:'https://www.instagram.com/',f:ig.followers,ic:IG},...tt.map(t=>({name:'TikTok · '+String(t.name).replace(/^TikTok\s*·\s*/,''),handle:t.handle,url:'https://www.tiktok.com/@',f:t.followers,ic:TT}))];
- $('plats').innerHTML=P.map(p=>`<a class="card plat tilt" target="_blank" rel="noopener" href="${p.url}${encodeURIComponent(p.handle||'')}"><div class="ic">${p.ic}</div><div><b>${k(p.f)}${p.name==='Instagram'?'':'+'}</b><small>${esc(p.name)} · @${esc(p.handle)}</small><small class="go">View profile ↗</small></div></a>`).join('');
+ $('plats').innerHTML=P.map(p=>`<a class="card plat tilt" target="_blank" rel="noopener" href="${p.url}${encodeURIComponent(p.handle||'')}"><div class="ic">${p.ic}</div><div><b>${k(p.f)}+</b><small>${esc(p.name)} · @${esc(p.handle)}</small><small class="go">View profile ↗</small></div></a>`).join('');
  count($('k-total'),P.reduce((s,p)=>s+(+p.f||0),0));count($('k-reach'),ig.reach30);count($('k-views'),ig.views30);count($('k-eng'),ig.engaged30);
  const ag=D.age||[],y=ag.filter(a=>a[0]==='18-24'||a[0]==='25-34').reduce((s,a)=>s+a[1],0);$('k-age').textContent=y?Math.round(y)+'%':'–';
  const gk=(D.gender||[]).filter(g=>g[0]!=='U'),gs=gk.reduce((a,g)=>a+g[1],0)||1,f=(gk.find(g=>g[0]==='F')||[0,0])[1]/gs*100;
