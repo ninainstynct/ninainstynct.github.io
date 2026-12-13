@@ -3,9 +3,9 @@
   "source": "instagram",
   "instagram": {
     "username": "nina.instynct",
-    "followers": 27627,
+    "followers": 27628,
     "reach30": 3100568,
-    "views30": 5868800,
+    "views30": 5870290,
     "engaged30": 423521,
     "name": "Nina",
     "bio": "muay thai • calisthenics • gym • bike • studying 🇨🇭\ndiscount: NINAR7 | @allgoalbrand\n📨 nina@instynct.ch",
@@ -150,12 +150,12 @@
       "thumb": "img/content/DeY2KKDtBvw.jpg",
       "date": "2026-10-12",
       "album": false,
-      "likes": 13896,
+      "likes": 13897,
       "comments": 38,
-      "views": 170963,
+      "views": 170970,
       "reach": 107399,
-      "shares": 1399,
-      "saves": 3221,
+      "shares": 1396,
+      "saves": 3222,
       "reposts": 1510
     },
     {
@@ -182,7 +182,7 @@
       "album": false,
       "likes": 6643,
       "comments": 25,
-      "views": 126363,
+      "views": 126365,
       "reach": 73068,
       "shares": 859,
       "saves": 2317,
@@ -206,17 +206,47 @@
     {
       "type": "reel",
       "mediaType": "VIDEO",
+      "url": "https://www.instagram.com/reel/DXH4vuEjUcC/",
+      "thumb": "img/content/DXH4vuEjUcC.jpg",
+      "date": "2026-04-14",
+      "album": false,
+      "likes": 56185,
+      "comments": 155,
+      "views": 477358,
+      "reach": 355880,
+      "shares": 5491,
+      "saves": 5288,
+      "reposts": 5390
+    },
+    {
+      "type": "reel",
+      "mediaType": "VIDEO",
+      "url": "https://www.instagram.com/reel/DHjUcSIIGNG/",
+      "thumb": "img/content/DHjUcSIIGNG.jpg",
+      "date": "2025-03-23",
+      "album": false,
+      "likes": 59174,
+      "comments": 210,
+      "views": 814827,
+      "reach": 557133,
+      "shares": 5201,
+      "saves": 8508,
+      "reposts": 76
+    },
+    {
+      "type": "reel",
+      "mediaType": "VIDEO",
       "url": "https://www.instagram.com/reel/DghMtjQtPpb/",
       "thumb": "img/content/DghMtjQtPpb.jpg",
       "date": "2026-12-04",
       "album": false,
-      "likes": 57060,
+      "likes": 57064,
       "comments": 49,
-      "views": 571710,
+      "views": 571714,
       "reach": 371727,
-      "shares": 3903,
+      "shares": 3905,
       "saves": 6939,
-      "reposts": 5489
+      "reposts": 5490
     },
     {
       "type": "post",
@@ -227,9 +257,9 @@
       "album": true,
       "likes": 59269,
       "comments": 65,
-      "views": 1107104,
+      "views": 1107122,
       "reach": 985993,
-      "shares": 5302,
+      "shares": 5301,
       "saves": 8653,
       "reposts": 4087
     },
@@ -344,11 +374,11 @@
     "count": 54,
     "reels": 44,
     "posts": 10,
-    "reelViews": 100606,
-    "postViews": 149362,
-    "views": 109635,
+    "reelViews": 100611,
+    "postViews": 149366,
+    "views": 109640,
     "likes": 7738,
-    "interactions": 10113,
+    "interactions": 10112,
     "er": 36.6
   },
   "ageGender": [
@@ -456,5 +486,5 @@
       ]
     ]
   },
-  "generated": "2026-12-13T17:26:19.499Z"
+  "generated": "2026-12-13T17:27:47.753Z"
 }
