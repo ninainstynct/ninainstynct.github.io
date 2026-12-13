@@ -62,8 +62,10 @@ section.band{position:relative;isolation:isolate}.sfog{position:absolute;left:0;
 .kpi.big{grid-column:span 2;grid-row:span 3;display:flex;flex-direction:column;justify-content:flex-start;gap:6px;min-height:200px;overflow:hidden}
 @media(max-width:860px){.kpi.big{grid-row:auto}}
 @media(max-width:480px){.kpi b{font-size:38px}}
-.kpi.big img{position:absolute;right:0;top:0;width:auto;height:100%;max-width:62%;object-fit:cover;object-position:center bottom;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+.kpi.big img{position:absolute;right:0;top:0;width:auto;height:100%;max-width:62%;object-fit:cover;object-position:center bottom;-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.5) 35%,#000 70%);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.5) 35%,#000 70%)}
 .kpi.big>*:not(img){position:relative;z-index:1}
+.kpi.big>.kfog{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:url(img/fog1.webp),linear-gradient(90deg,rgba(110,110,110,0) 0%,rgba(125,125,125,.18) 30%,rgba(140,140,140,.4) 55%,rgba(140,140,140,.5) 70%),linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(14,14,14,.55));background-repeat:repeat-x,no-repeat,no-repeat;background-size:auto 120%,100% 100%,100% 100%;background-position:0 30%,0 0,0 0;opacity:.75}.kpi.big>.kfog.k2{background-image:url(img/fog2.webp);background-size:auto 90%;background-position:0 80%;opacity:.5}
+
 .plats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:14px}
 .plat{display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--ink)}
 .ic{flex:none;width:52px;height:52px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;transform:translateZ(24px)}
@@ -296,7 +298,7 @@ el.querySelector('.skip').addEventListener('click',()=>{busy=true;reveal()});
  <div class="in">
   <h2>Reach</h2>
   <div class="kpis">
-   <div class="card kpi big tilt"><span class="lbl">Total followers</span><b data-n id="k-total">–</b><img src="img/fog.jpg" alt="Nina on her bike in the fog"></div>
+   <div class="card kpi big tilt"><span class="lbl">Total followers</span><b data-n id="k-total">–</b><i class="kfog" aria-hidden="true"></i><i class="kfog k2" aria-hidden="true"></i><img src="img/fog.jpg" alt="Nina on her bike in the fog"></div>
    <div class="card kpi tilt"><b data-n id="k-views">–</b><span>Instagram views, last 30 days</span></div>
    <div class="card kpi tilt"><b data-n id="k-reach">–</b><span>Accounts reached, last 30 days</span></div>
    <div class="card kpi tilt"><b data-n id="k-eng">–</b><span>Accounts engaged, last 30 days</span></div>
@@ -387,6 +389,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('ring').innerHTML=IMGS.map((s,i)=>`<figure style="--i:${i}"><img src="img/${s}.jpg" alt="" loading="eager"></figure>`).join('');
+/* Nebel in der grossen Follower-Karte, per JS bewegt */
+{const K=[...document.querySelectorAll('.kfog')],t0=performance.now();const f=now=>{const t=(now-t0)/1000;K.forEach((d,i)=>{const w=d.offsetHeight*(i?1.8:2.4);if(!w)return;const x=((i?1:-1)*t*w/(i?40:55))%w;d.style.backgroundPosition=i?`${x}px 80%`:`${x}px 30%, 0 0, 0 0`});requestAnimationFrame(f)};requestAnimationFrame(f)}
 /* Dezenter Nebel in allen Abschnitten, per JS bewegt (iPad-tauglich) */
 {const F=[...document.querySelectorAll('section.band')].map((sec,i)=>{const d=document.createElement('div');d.className='sfog '+(i%2?'b':'a');d.setAttribute('aria-hidden','true');sec.prepend(d);return [d,i%2?1:-1,60+i*7]});const t0=performance.now();const f=now=>{const t=(now-t0)/1000;for(const [d,dir,sp] of F){const w=d.offsetHeight*2;if(w)d.style.backgroundPosition=`${(dir*t*w/sp/2)%w}px 0`}requestAnimationFrame(f)};requestAnimationFrame(f)}
 /* Hero-Nebel driftet per JS (läuft auch bei 'Bewegung reduzieren') */
