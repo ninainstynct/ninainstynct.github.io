@@ -5,7 +5,10 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 const T = process.env.IG_TOKEN;
 if (!T) { console.error('IG_TOKEN fehlt'); process.exit(1); }
-const API = 'https://graph.instagram.com/v23.0';
+// Zwei mögliche Token-Arten: Systemnutzer-Token aus Metas Business-Portfolio
+// (graph.facebook.com, braucht die Instagram-Konto-ID) oder Instagram-Login-Token (graph.instagram.com).
+let API = 'https://graph.facebook.com/v23.0';
+let ME = process.env.IG_USER_ID || '';
 
 async function get(path, params = {}) {
   const u = new URL(API + path);
@@ -18,15 +21,24 @@ async function get(path, params = {}) {
 }
 const safe = async (f) => { try { return await f(); } catch (e) { console.warn('Übersprungen:', e.message); return null; } };
 
+if (!ME) {
+  // Instagram-Konto-ID aus dem Token selbst herauslesen
+  const dbg = await safe(() => get('/debug_token', { input_token: T }));
+  const sc = dbg?.data?.granular_scopes || [];
+  ME = (sc.find(s => s.scope === 'instagram_manage_insights') || sc.find(s => s.scope === 'instagram_basic'))?.target_ids?.[0] || '';
+}
+if (!ME) { API = 'https://graph.instagram.com/v23.0'; ME = 'me'; }
+console.log('Verwende', API.includes('instagram') ? 'Instagram-Login' : 'Systemnutzer-Token');
+
 const data = JSON.parse(await readFile('data.json', 'utf8'));
-const me = await get('/me', { fields: 'user_id,username,followers_count,media_count' });
+const me = await get('/' + ME, { fields: 'username,followers_count,media_count' });
 data.instagram.username = me.username;
 data.instagram.followers = me.followers_count;
 
 // Summen der letzten 30 Tage
 const until = Math.floor(Date.now() / 1000), since = until - 29 * 86400;
 const total = async (metric) => {
-  const j = await get('/me/insights', { metric, period: 'day', metric_type: 'total_value', since, until });
+  const j = await get('/' + ME + '/insights', { metric, period: 'day', metric_type: 'total_value', since, until });
   return j.data?.[0]?.total_value?.value ?? null;
 };
 data.instagram.reach30 = await safe(() => total('reach'));
@@ -35,7 +47,7 @@ data.instagram.engaged30 = await safe(() => total('accounts_engaged'));
 
 // Zielgruppe (Instagram liefert sie erst ab 100 Followern)
 const demo = async (breakdown) => {
-  const j = await get('/me/insights', { metric: 'follower_demographics', period: 'lifetime', metric_type: 'total_value', breakdown });
+  const j = await get('/' + ME + '/insights', { metric: 'follower_demographics', period: 'lifetime', metric_type: 'total_value', breakdown });
   const res = j.data?.[0]?.total_value?.breakdowns?.[0]?.results || [];
   const rows = res.map(r => [r.dimension_values[0], r.value]);
   const sum = rows.reduce((a, r) => a + r[1], 0) || 1;
