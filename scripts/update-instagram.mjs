@@ -158,6 +158,7 @@ if (wanted.length) {
 }
 
 data.updated = new Date().toISOString().slice(0, 10);
+data.generated = new Date().toISOString();
 data.source = 'instagram';
 await writeFile('data.json', JSON.stringify(data, null, 2) + '\n');
 console.log('Aktualisiert:', data.instagram.followers, 'Follower');
