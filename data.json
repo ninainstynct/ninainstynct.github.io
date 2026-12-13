@@ -3,10 +3,10 @@
   "source": "instagram",
   "instagram": {
     "username": "nina.instynct",
-    "followers": 27606,
-    "reach30": 3084161,
-    "views30": 5816916,
-    "engaged30": 420473,
+    "followers": 27607,
+    "reach30": 3087236,
+    "views30": 5824164,
+    "engaged30": 421159,
     "name": "Nina",
     "bio": "muay thai • calisthenics • gym • bike • studying 🇨🇭\ndiscount: NINAR7 | @allgoalbrand\n📨 nina@instynct.ch",
     "website": "https://nina-instynct.netlify.app",
@@ -111,5 +111,21 @@
       "Sirjan, Kerman Province",
       4.1
     ]
+  ],
+  "content": [
+    {
+      "type": "reel",
+      "url": "https://www.instagram.com/reel/DXcqPMXDY6O/",
+      "thumb": "img/content/DXcqPMXDY6O.jpg",
+      "date": "2026-04-22",
+      "album": false,
+      "likes": 15031,
+      "comments": 35,
+      "views": 176727,
+      "reach": 107052,
+      "shares": 1326,
+      "saves": 4315,
+      "reposts": 1037
+    }
   ]
 }
