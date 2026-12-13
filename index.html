@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nina Media Kit</title>
+<meta name="claude:search" content="Ein Media Kit als Webseite für eine Content-Creatorin mit Gym-, Uni- und Lifestyle-Themen. Zeigt Reichweite auf Instagram und TikTok, Zielgruppe nach Alter, Geschlecht und Ländern, Kooperationsformate und Kontakt. Warmes Schokobraun mit Rosé und Kirschrot, groß gesetzte Zahlen, wie eine Creator-Visitenkarte oder Rate Card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf3ef,#1a120e);--ink:light-dark(#2b1d17,#f6e7e0);--soft:light-dark(#6e5a51,#c9b3a9);
+--deep:#2b1d17;--blush:light-dark(#f3d9d0,#3a2620);--acc:light-dark(#c2184f,#ff5d8a);--line:light-dark(#e6cfc6,#4a332b);--card:light-dark(#fff,#24170f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,8vw,88px)}h2{font-size:clamp(32px,4.5vw,48px);margin-bottom:24px}
+p{margin:0 0 12px;max-width:62ch}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px max(5vw,16px);background:var(--deep);color:#f6e7e0}
+nav b{font-family:"DM Serif Display",serif;font-weight:400;font-size:24px}
+nav div{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#f6e7e0;text-decoration:none;font-weight:600;padding:10px 0}
+nav a:hover,nav a:focus-visible{color:#ff8fb0}
+.hero{background:var(--deep);color:#f6e7e0;padding-top:24px}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero p{color:#e2cbc1;font-size:18px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 28px}
+.tags span{border:1px solid #6b4a3e;border-radius:99px;padding:6px 14px;font-weight:600}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:99px;background:#ff5d8a;color:#2b1d17;font-weight:800;text-decoration:none}
+.btn:focus-visible,a:focus-visible{outline:3px solid #ff8fb0;outline-offset:3px}
+.total{margin-top:28px;font-size:15px;color:#e2cbc1}.total strong{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(52px,7vw,80px);line-height:1;color:#fff}
+svg.art{width:100%;height:auto;display:block}
+.stats{background:var(--blush)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.plat{background:var(--card);border-radius:20px;padding:24px}
+.plat h3{margin:0;font-size:16px;color:var(--soft);font-weight:600}
+.plat .n{font-family:"DM Serif Display",serif;font-size:clamp(48px,6vw,64px);line-height:1.05;margin:6px 0}
+.plat dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:12px 0 0;font-size:15px}
+.plat dt{color:var(--soft)}.plat dd{margin:0;font-weight:800}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.flag{display:inline-block;background:var(--acc);color:#fff;font-size:13px;font-weight:800;border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.aud .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px}
+.aud h3{font-size:20px;margin:0 0 16px}
+.gender{display:flex;height:56px;border-radius:14px;overflow:hidden;font-weight:800}
+.gender div{display:flex;align-items:center;padding:0 14px;white-space:nowrap}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin-bottom:10px;font-size:15px}
+.bar{height:14px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.row b{text-align:right}
+.demo .bar i,.demo .gender div:first-child{opacity:.45}
+.formats{background:var(--deep);color:#f6e7e0}
+.formats .plat{background:#3a2620;color:#f6e7e0}.formats .plat h3{color:#ff8fb0;font-size:18px}
+.formats .plat p{color:#e2cbc1;margin:8px 0 0}
+.contact .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.mail{font-family:"DM Serif Display",serif;font-size:clamp(28px,4vw,44px);color:var(--acc);text-decoration:none;overflow-wrap:anywhere}
+footer{padding:20px max(5vw,16px);font-size:13px;color:var(--soft);border-top:1px solid var(--line)}
+@media(max-width:760px){.hero .in,.contact .in{grid-template-columns:1fr}.hero svg.art{max-width:420px;margin:0 auto}}
+</style>
+</head>
+<body>
+<nav><b>Nina</b><div><a href="#reichweite">Reichweite</a><a href="#zielgruppe">Zielgruppe</a><a href="#formate">Formate</a><a href="#kontakt">Kontakt</a></div></nav>
+
+<header class="hero band">
+ <div class="in">
+  <div>
+   <h1>Nina</h1>
+   <p>Gym, Uni und ein ästhetischer Alltag. Ich zeige, wie Training, Studium und Lifestyle zusammenpassen, ehrlich und mit viel Liebe fürs Detail.</p>
+   <div class="tags"><span>Gym &amp; Fitness</span><span>Uni-Life</span><span>Aesthetic Lifestyle</span><span>Schweiz</span></div>
+   <a class="btn" href="#kontakt">Zusammenarbeit anfragen</a>
+   <div class="total">Gesamtreichweite über alle Kanäle<strong id="total">65k+</strong></div>
+  </div>
+  <svg class="art" viewBox="0 0 400 400" role="img" aria-label="Illustration: Kurzhantel, Notizbuch und Kaffeebecher">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2f26"/><stop offset="1" stop-color="#2b1d17"/></linearGradient>
+    <linearGradient id="cup" x1="0" x2="1"><stop offset="0" stop-color="#ffd6e0"/><stop offset="1" stop-color="#f3b3c4"/></linearGradient>
+   </defs>
+   <circle cx="200" cy="200" r="190" fill="url(#sky)"/>
+   <circle cx="200" cy="200" r="150" fill="#ff5d8a" opacity=".16"/>
+   <ellipse cx="200" cy="318" rx="150" ry="18" fill="#140c09" opacity=".55"/>
+   <!-- Notizbuch -->
+   <g transform="rotate(-8 160 250)">
+    <rect x="70" y="190" width="170" height="120" rx="8" fill="#f6e7e0"/>
+    <rect x="70" y="190" width="170" height="120" rx="8" fill="none" stroke="#c9b3a9" stroke-width="2"/>
+    <rect x="70" y="190" width="18" height="120" rx="4" fill="#c2184f"/>
+    <g stroke="#d9c3b9" stroke-width="3" stroke-linecap="round"><line x1="104" y1="220" x2="220" y2="220"/><line x1="104" y1="242" x2="210" y2="242"/><line x1="104" y1="264" x2="190" y2="264"/><line x1="104" y1="286" x2="205" y2="286"/></g>
+   </g>
+   <!-- Kurzhantel -->
+   <g>
+    <rect x="150" y="128" width="120" height="16" rx="8" fill="#a08a80"/>
+    <rect x="150" y="128" width="120" height="6" rx="3" fill="#d7c6bd"/>
+    <rect x="118" y="100" width="40" height="72" rx="12" fill="#1a120e"/>
+    <rect x="124" y="104" width="10" height="64" rx="5" fill="#5a4138"/>
+    <rect x="262" y="100" width="40" height="72" rx="12" fill="#1a120e"/>
+    <rect x="268" y="104" width="10" height="64" rx="5" fill="#5a4138"/>
+   </g>
+   <!-- Kaffeebecher -->
+   <g>
+    <path d="M262 214 h76 l-8 98 a10 10 0 0 1 -10 9 h-40 a10 10 0 0 1 -10 -9z" fill="url(#cup)"/>
+    <path d="M262 214 h76 l-1 12 h-74z" fill="#c2184f"/>
+    <rect x="256" y="200" width="88" height="16" rx="6" fill="#f6e7e0"/>
+    <path d="M300 236 c-10 14 10 20 0 34" stroke="#fff" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<section class="stats band" id="reichweite">
+ <div class="in">
+  <h2>Reichweite</h2>
+  <div class="grid3" id="plats"></div>
+  <p class="note" id="stand"></p>
+ </div>
+</section>
+
+<section class="aud band" id="zielgruppe">
+ <div class="in" id="audin">
+  <div>
+   <h3>Geschlecht</h3>
+   <div class="gender" id="gender"></div>
+  </div>
+  <div>
+   <h3>Alter</h3>
+   <div id="age"></div>
+  </div>
+  <div>
+   <h3>Top-Länder</h3>
+   <div id="geo"></div>
+   <h3 style="margin-top:24px">Top-Städte</h3>
+   <div id="city"></div>
+  </div>
+ </div>
+ <div class="in"><p class="note" id="audnote">Zielgruppe laut Instagram-Statistik.</p></div>
+</section>
+
+<section class="formats band" id="formate">
+ <div class="in">
+  <h2>Zusammenarbeit</h2>
+  <div class="grid3" id="fmt"></div>
+  <p class="note" style="color:#c9b3a9">Preise und Pakete auf Anfrage, abgestimmt auf Umfang, Nutzungsrechte und Laufzeit.</p>
+ </div>
+</section>
+
+<section class="contact band" id="kontakt">
+ <div class="in">
+  <div>
+   <h2>Lass uns zusammenarbeiten</h2>
+   <p>Für Kooperationen, Kampagnen und UGC schreib mir direkt an meine Geschäftsadresse.</p>
+  </div>
+  <div><a class="mail" href="mailto:nina@instynct.ch">nina@instynct.ch</a></div>
+ </div>
+</section>
+
+<footer>Zahlen zuletzt aktualisiert: <span id="upd"></span></footer>
+
+<script>
+{
+const FORMATS=[
+ ["Instagram Reel","Kurzvideo mit Produkt im Alltag, im Gym oder an der Uni."],
+ ["Instagram Story","Story-Sequenz mit Link-Sticker zum Shop."],
+ ["TikTok Video","Natives TikTok im eigenen Stil, auf Wunsch auf beiden Accounts."],
+ ["UGC","Videos und Fotos für deine eigenen Kanäle und Ads."],
+ ["Paket","Kombination aus Reel, Stories und TikTok zum Paketpreis."],
+ ["Event und Launch","Begleitung von Events, Eröffnungen und Produkt-Launches."]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const k=n=>n==null?'–':n>=10000?(Math.floor(n/1000))+'k'+(n%1000?'+':''):n>=1000?(Math.floor(n/100)/10).toLocaleString('de-CH')+'k':String(n);
+const land=c=>{try{return new Intl.DisplayNames(['de'],{type:'region'}).of(c)}catch(e){return c}};
+const G={F:'Weiblich',M:'Männlich',U:'Divers/k. A.'};
+const rows=a=>a.length?a.map(r=>`<div class="row"><span>${esc(r[0])}</span><div class="bar"><i style="width:${Math.min(100,+r[1]||0)}%"></i></div><b>${esc(Math.round(r[1]))} %</b></div>`).join(''):'<p class="note">Folgt mit der Instagram-Verknüpfung.</p>';
+$('fmt').innerHTML=FORMATS.map(f=>`<div class="plat"><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+function render(D){
+ const ig=D.instagram||{},tt=D.tiktok||[];
+ const P=[{name:'Instagram',handle:'@'+(ig.username||'nina.instynct'),f:ig.followers,kpis:[['Reichweite 30 Tage',k(ig.reach30)],['Aufrufe 30 Tage',k(ig.views30)],['Interagierende Konten',k(ig.engaged30)]]},
+  ...tt.map(t=>({name:t.name,handle:t.handle?'@'+t.handle:'',f:t.followers,kpis:[]}))];
+ $('plats').innerHTML=P.map(p=>`<div class="plat"><h3>${esc(p.name)}${p.handle?' · '+esc(p.handle):''}</h3><div class="n">${k(p.f)}</div><div>Follower</div>${p.kpis.length?`<dl>${p.kpis.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:''}</div>`).join('');
+ const tot=P.reduce((s,p)=>s+(+p.f||0),0);$('total').textContent=k(tot);
+ const gd=(D.gender||[]).filter(g=>g[0]!=='U');
+ $('gender').innerHTML=gd.length?gd.map((g,i)=>`<div style="width:${g[1]}%;background:${i?'var(--line)':'var(--acc)'};color:${i?'var(--ink)':'#fff'}">${esc(G[g[0]]||g[0])} ${Math.round(g[1])} %</div>`).join(''):'';
+ if(!gd.length)$('gender').outerHTML='<p class="note">Folgt mit der Instagram-Verknüpfung.</p>';
+ $('age').innerHTML=rows(D.age||[]);
+ $('geo').innerHTML=rows((D.countries||[]).map(c=>[land(c[0]),c[1]]));
+ $('city').innerHTML=rows((D.cities||[]).map(c=>[String(c[0]).split(',')[0],c[1]]));
+ const d=D.updated?new Date(D.updated+'T12:00:00').toLocaleDateString('de-CH'):'';
+ $('stand').textContent='Stand '+d+(D.source==='instagram'?', automatisch aus Instagram.':'.');
+ $('upd').textContent=d;
+}
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>{$('stand').textContent='Zahlen konnten nicht geladen werden.'});
+}
+</script>
+</body>
+</html>
