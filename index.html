@@ -41,8 +41,6 @@ nav div a:hover{color:var(--ink)}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,var(--bg) 70%);pointer-events:none}
 .id{position:relative;z-index:2}
 .avw{position:relative;display:block;width:88px;height:88px;margin:0 auto 18px}.avw .ava{margin:0}.avw .wk{position:absolute;inset:0}
-.wk{opacity:0;animation:wink 6s ease-in-out infinite 2s}.abadge.wk{animation-delay:3.5s}
-@keyframes wink{0%,84%,100%{opacity:0}86%,95%{opacity:1}}
 .ava{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line);display:block;margin:0 auto 18px}
 .hero h1{font-size:clamp(46px,8.5vw,104px)}
 .bio{font-size:clamp(18px,2vw,22px);color:#cfcac3;font-weight:300;margin:16px auto 22px;max-width:none}.bio span{white-space:nowrap}@media(max-width:420px){.bio span{white-space:normal}}
@@ -190,7 +188,7 @@ h3.sub{font-size:22px;margin:0}
 @media(max-width:900px){.fl{display:none}}
 footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.ring img,.strip div,.bar i,.fade,.cbg,.fl,.apic img,.wk,.arr{animation:none}.fade.f1{display:none}.tilt{transform:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.ring img,.strip div,.bar i,.fade,.cbg,.fl,.apic img,.arr{animation:none}.fade.f1{display:none}.tilt{transform:none!important}}
 </style>
 </head>
 <body>
@@ -199,7 +197,7 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
 <header class="hero" id="top">
  <div class="stage" aria-hidden="true"><div class="ring" id="ring"></div></div>
  <div class="id">
-  <span class="avw"><img class="ava" src="img/avatar.jpg" alt="Illustrated portrait of Nina in a black hood"><img class="ava wk" src="img/avatar-wink.jpg" alt=""></span>
+  <span class="avw"><img class="ava" src="img/avatar.jpg" alt="Illustrated portrait of Nina in a black hood"></span>
   <h1>nina.instynct</h1>
   <p class="bio"><span>closing the gap between who I am</span><br><span>and who I could be</span></p>
   <div class="tags" id="tags"><span>muay thai</span><span>calisthenics</span><span>gym</span><span>bike</span><span>studying</span><span>Switzerland</span></div>
@@ -224,7 +222,7 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
     <div class="card tilt"><b>Relatable</b><span>Viewers picture themselves in the scene, with your product.</span></div>
    </div>
   </div>
-  <div class="awrap"><figure class="apic"><img src="img/about.jpg" alt="Nina crouching for a mirror photo, camera in front of her face"></figure><img class="abadge" src="img/avatar.jpg" alt="Nina, illustrated profile picture"><img class="abadge wk" src="img/avatar-wink.jpg" alt=""></div>
+  <div class="awrap"><figure class="apic"><img src="img/about.jpg" alt="Nina crouching for a mirror photo, camera in front of her face"></figure><img class="abadge" src="img/avatar.jpg" alt="Nina, illustrated profile picture"></div>
  </div>
  <div class="sportgrid">
   <div class="sport"><div class="sw"><img src="img/r7.jpg" alt="Muay Thai"><img src="img/m1.jpg" alt="Muay Thai"><img src="img/mx1.jpg" alt="Muay Thai"><img src="img/m3.jpg" alt="Muay Thai"><img src="img/r4.jpg" alt="Muay Thai"><img src="img/m2.jpg" alt="Muay Thai"><img src="img/m4.jpg" alt="Muay Thai"><img src="img/m6.jpg" alt="Muay Thai"><img src="img/m5.jpg" alt="Muay Thai"><img src="img/m7.jpg" alt="Muay Thai"></div><div class="cap"><h3>Muay Thai</h3><p>Regular training, pad work and sparring.</p></div></div>
@@ -383,6 +381,12 @@ function bindTilt(){
 bindTilt();
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>{$('stand').textContent='Data could not be loaded.'});
 }
+</script>
+<script>
+/* Zwinkern: alle Profilbilder tauschen kurz auf das Bild mit geschlossenem Auge (läuft auch bei "Bewegung reduzieren") */
+(()=>{const W='img/avatar-wink.jpg',O='img/avatar.jpg',pre=new Image();pre.src=W;
+const wink=()=>{const a=[...document.querySelectorAll('img[src="'+O+'"]')];a.forEach(i=>i.src=W);setTimeout(()=>a.forEach(i=>i.src=O),550)};
+pre.decode?pre.decode().then(()=>{setTimeout(wink,1500);setInterval(wink,4500)}).catch(()=>setInterval(wink,4500)):setInterval(wink,4500)})();
 </script>
 </body>
 </html>
