@@ -1,13 +1,111 @@
 {
   "updated": "2026-12-13",
-  "source": "manuell",
-  "instagram": { "username": "nina.instynct", "followers": 27000, "reach30": null, "views30": null, "engaged30": null },
+  "source": "instagram",
+  "instagram": {
+    "username": "nina.instynct",
+    "followers": 27604,
+    "reach30": 3084161,
+    "views30": 5809359,
+    "engaged30": 419164
+  },
   "tiktok": [
-    { "name": "TikTok", "handle": "", "followers": 30000 },
-    { "name": "TikTok, zweiter Account", "handle": "", "followers": 8000 }
+    {
+      "name": "TikTok",
+      "handle": "",
+      "followers": 30000
+    },
+    {
+      "name": "TikTok, zweiter Account",
+      "handle": "",
+      "followers": 8000
+    }
   ],
-  "gender": [],
-  "age": [],
-  "countries": [],
-  "cities": []
+  "gender": [
+    [
+      "F",
+      46.4
+    ],
+    [
+      "U",
+      28.3
+    ],
+    [
+      "M",
+      25.3
+    ]
+  ],
+  "age": [
+    [
+      "13-17",
+      10.6
+    ],
+    [
+      "18-24",
+      37
+    ],
+    [
+      "25-34",
+      40.6
+    ],
+    [
+      "35-44",
+      8.5
+    ],
+    [
+      "45-54",
+      2.1
+    ],
+    [
+      "55-64",
+      0.6
+    ],
+    [
+      "65+",
+      0.5
+    ]
+  ],
+  "countries": [
+    [
+      "US",
+      16.3
+    ],
+    [
+      "IN",
+      11.7
+    ],
+    [
+      "DE",
+      7.2
+    ],
+    [
+      "GB",
+      4.5
+    ],
+    [
+      "DZ",
+      4
+    ]
+  ],
+  "cities": [
+    [
+      "Algiers, Algiers Province",
+      5.6
+    ],
+    [
+      "Bengaluru, Karnataka",
+      5.5
+    ],
+    [
+      "Delhi, Delhi",
+      4.2
+    ],
+    [
+      "Tehran, Tehran Province",
+      4.2
+    ],
+    [
+      "Sirjan, Kerman Province",
+      4.1
+    ]
+  ]
 }
