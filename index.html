@@ -88,6 +88,20 @@ nav div a:hover{color:var(--ink)}
 .cform{display:inline-block;margin-top:16px;color:var(--soft);font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.25)}.cform:hover{color:var(--ink)}
 .awrap{padding:7% 10% 9% 10%}.asat{position:absolute;width:29%;height:auto;border-radius:16px;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line),0 24px 50px rgba(0,0,0,.65);z-index:2}.asat.s1{left:0;top:0}.asat.s2{right:0;top:28%}.asat.s3{left:1%;bottom:0;width:26%}
 .aquote{position:absolute;right:4%;bottom:1%;z-index:3;font-weight:800;font-size:clamp(18px,2vw,26px);letter-spacing:-.01em;background:rgba(18,18,18,.82);border:1px solid var(--line);padding:10px 18px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* Intro */
+#intro{position:fixed;inset:0;z-index:1000;background:#0a0a0a;display:grid;place-items:center;overflow:hidden}
+#intro.out{-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--r,0%),#000 calc(var(--r,0%) + 18%));mask-image:radial-gradient(circle at 50% 50%,transparent var(--r,0%),#000 calc(var(--r,0%) + 18%))}
+#intro .iw{display:flex;flex-direction:column;align-items:center;gap:38px;position:relative;z-index:2;transition:opacity .4s,filter .4s}
+#intro .word{font-weight:800;font-size:clamp(46px,11vw,170px);letter-spacing:.14em;margin-right:-.14em;line-height:1;display:flex}
+#intro .word span{display:inline-block;opacity:0;filter:blur(18px);transform:translateY(18px) scale(1.08);transition:opacity 1s cubic-bezier(.2,.7,.2,1),filter 1.2s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
+#intro .word span.in{opacity:1;filter:blur(0);transform:none}
+#intro .ent{font:600 15px/1 inherit;letter-spacing:.32em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:16px 34px 16px 40px;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s,background .3s,color .3s}
+#intro .ent.in{opacity:1;transform:none}#intro .ent:hover{background:var(--ink);color:#0a0a0a}
+#intro .skip{position:absolute;top:22px;right:26px;z-index:3;background:none;border:0;color:var(--soft);font:500 13px inherit;letter-spacing:.08em;cursor:pointer;opacity:.75}
+#intro .ifl{position:absolute;inset:0;z-index:1;background-size:cover;background-position:center;opacity:0;transform:scale(1.12);filter:grayscale(.3) brightness(.75)}
+#intro .ifl.on{opacity:1;transform:scale(1);transition:opacity .09s,transform .5s ease-out}
+#intro.out .ifl.last{transition:transform 1.4s ease-out,filter 1.4s ease-out;transform:scale(1.25);filter:grayscale(.3) brightness(.75) blur(14px)}
+html.intro-lock,html.intro-lock body{overflow:hidden}
 /* filmstrip */
 .strip{overflow:hidden;padding-block:8px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .strip div{display:flex;gap:12px;width:max-content;animation:slide 60s linear infinite}
@@ -199,6 +213,30 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
 </style>
 </head>
 <body>
+<div id="intro" aria-label="Intro"><button class="skip" type="button">Skip intro</button><div class="iw"><div class="word" aria-label="INSTYNCT"></div><button class="ent" type="button">Enter</button></div></div>
+<script>
+/* Intro: INSTYNCT erscheint, Enter, Fotoblitze, Auflösung von innen nach aussen. Innerhalb derselben Sitzung nur einmal. */
+(()=>{const el=document.getElementById('intro');if(!el)return;
+let seen=false;try{seen=sessionStorage.getItem('intro')==='1'}catch(e){}
+if(seen){el.remove();return}
+document.documentElement.classList.add('intro-lock');
+const IM=['fog','p-kick','c-hs','p-back','wx2z','t15'];IM.forEach(n=>{const i=new Image();i.src='img/'+n+'.jpg'});
+const w=el.querySelector('.word');[...'INSTYNCT'].forEach(ch=>{const s=document.createElement('span');s.textContent=ch;w.appendChild(s)});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const sp=[...w.children];requestAnimationFrame(()=>sp.forEach((s,i)=>setTimeout(()=>s.classList.add('in'),250+i*140)));
+const ent=el.querySelector('.ent');setTimeout(()=>ent.classList.add('in'),250+sp.length*140+500);
+let busy=false;
+const reveal=async()=>{el.style.setProperty('--r','-18%');el.classList.add('out');const t0=performance.now(),D=1300;
+ await new Promise(res=>{const f=now=>{const p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3);el.style.setProperty('--r',(-18+e*113)+'%');el.style.opacity=String(1-Math.max(0,p-.6)/.4);p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
+ el.remove();document.documentElement.classList.remove('intro-lock');try{sessionStorage.setItem('intro','1')}catch(e){}};
+const go=async()=>{if(busy)return;busy=true;const iw=el.querySelector('.iw');iw.style.opacity='0';iw.style.filter='blur(10px)';await wait(350);
+ let last;for(let i=0;i<IM.length;i++){const d=document.createElement('div');d.className='ifl';d.style.backgroundImage="url('img/"+IM[i]+".jpg')";el.appendChild(d);
+  await wait(20);d.classList.add('on');if(last)setTimeout((x=>()=>x.remove())(last),200);last=d;await wait(i<IM.length-1?330:800)}
+ last.classList.add('last');await reveal()};
+ent.addEventListener('click',go);
+el.querySelector('.skip').addEventListener('click',()=>{busy=true;reveal()});
+})();
+</script>
 <nav><a class="me" href="#top"><img src="img/avatar2.jpg" alt="">nina.instynct</a><div><a href="#about">About</a><a href="#reach">Reach</a><a href="#audience">Audience</a><a href="#content">Content</a><a href="#work">Partnerships</a><a href="#brands">Brands</a><a href="#contact">Contact</a><a href="Collaboration-request-with-nina.instynct.pdf" target="_blank" rel="noopener">Request form</a></div></nav>
 
 <header class="hero" id="top">
