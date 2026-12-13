@@ -84,6 +84,7 @@ nav div a:hover{color:var(--ink)}
 .row b{text-align:right}
 
 .csoc{display:flex;justify-content:center;gap:26px;margin-top:26px;flex-wrap:wrap}.csoc a{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--soft);text-decoration:none;font-size:12.5px;transition:color .2s}.csoc a:hover{color:var(--ink)}.csoc i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);background:rgba(10,10,10,.35)}.csoc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fr{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1)}.fr.on{opacity:1;transform:none}
 /* filmstrip */
 .strip{overflow:hidden;padding-block:8px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .strip div{display:flex;gap:12px;width:max-content;animation:slide 60s linear infinite}
@@ -389,6 +390,12 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>{
 (()=>{const W='img/avatar2-wink.jpg',O='img/avatar2.jpg',pre=new Image();pre.src=W;
 const wink=()=>{const a=[...document.querySelectorAll('img[src="'+O+'"]')];a.forEach(i=>i.src=W);setTimeout(()=>a.forEach(i=>i.src=O),550)};
 pre.decode?pre.decode().then(()=>{setTimeout(wink,1500);setInterval(wink,4500)}).catch(()=>setInterval(wink,4500)):setInterval(wink,4500)})();
+</script>
+<script>
+/* Fade & Rise: jeder Abschnitt gleitet beim ersten Sichtbarwerden sanft hoch (absichtlich auch bei "Bewegung reduzieren") */
+(()=>{if(!('IntersectionObserver' in window))return;const els=[...document.querySelectorAll('section.band > .in, .strip')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:0.06});
+els.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*0.92)return;el.classList.add('fr');io.observe(el)})})();
 </script>
 </body>
 </html>
