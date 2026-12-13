@@ -93,10 +93,11 @@ if (wanted.length) {
     const isReel = m.media_product_type === 'REELS';
     const album = m.media_type === 'CAROUSEL_ALBUM';
     const st = { likes: m.like_count ?? null, comments: m.comments_count ?? null };
-    if (!album) {
+    {
       const metrics = isReel ? ['views', 'reach', 'likes', 'comments', 'shares', 'saved', 'reposts'] : ['views', 'reach', 'likes', 'comments', 'shares', 'saved', 'reposts'];
       let j = await safe(() => get('/' + m.id + '/insights', { metric: metrics.join(',') }));
-      if (!j) { j = { data: [] }; for (const x of metrics) { const r = await safe(() => get('/' + m.id + '/insights', { metric: x })); if (r?.data) j.data.push(...r.data); } }
+      if (!j) { j = { data: [] }; for (const x of [...metrics, 'total_interactions']) { const r = await safe(() => get('/' + m.id + '/insights', { metric: x })); if (r?.data) j.data.push(...r.data); } }
+      if (album) console.log('Karussell', sc, 'Insights:', (j.data || []).map(d => d.name).join(',') || 'keine');
       for (const d of j.data || []) st[d.name === 'saved' ? 'saves' : d.name] = d.values?.[0]?.value ?? d.total_value?.value ?? null;
     }
     let src = m.thumbnail_url || m.media_url;
