@@ -133,11 +133,6 @@ h3.sub{font-size:22px;margin:0}
 .sport h3{font-size:clamp(20px,2.2vw,26px);margin-bottom:6px}
 .sport p{font-size:14px;color:#cfcac3;line-height:1.45}
 @media(max-width:480px){nav div{gap:14px}nav div a{font-size:14px}.sport p{font-size:13px}}
-.wall{perspective:1000px;margin-top:40px;overflow:hidden;padding-block:30px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.wtrack{width:100%;transform:rotateY(-14deg) rotateX(4deg);transform-style:preserve-3d}
-#wall{display:flex;gap:16px;width:max-content;animation:slide 150s linear infinite}
-.wtrack img{height:clamp(220px,24vw,340px);aspect-ratio:3/4;object-fit:cover;border-radius:14px;box-shadow:0 24px 48px rgba(0,0,0,.6)}
-.wtrack img:nth-child(3n+2){aspect-ratio:4/3}
 .socials{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
 .socials a{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 18px 8px 12px;border:1px solid var(--line);background:var(--panel);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:700;text-align:left;transition:transform .2s,border-color .2s}
 .socials a:hover{transform:translateY(-2px);border-color:var(--soft)}
@@ -163,11 +158,11 @@ h3.sub{font-size:22px;margin:0}
 @media(max-width:900px){.fl{display:none}}
 footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.ring img,.strip div,#wall,.bar i,.fade,.cbg,.fl,.apic img{animation:none}.fade.f1{display:none}.tilt{transform:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.ring img,.strip div,.bar i,.fade,.cbg,.fl,.apic img{animation:none}.fade.f1{display:none}.tilt{transform:none!important}}
 </style>
 </head>
 <body>
-<nav><a class="me" href="#top"><img src="img/avatar.jpg" alt="">nina.instynct</a><div><a href="#about">About</a><a href="#reach">Reach</a><a href="#audience">Audience</a><a href="#travel">Travel</a><a href="#work">Partnerships</a><a href="#contact">Contact</a></div></nav>
+<nav><a class="me" href="#top"><img src="img/avatar.jpg" alt="">nina.instynct</a><div><a href="#about">About</a><a href="#reach">Reach</a><a href="#audience">Audience</a><a href="#work">Partnerships</a><a href="#contact">Contact</a></div></nav>
 
 <header class="hero" id="top">
  <div class="stage" aria-hidden="true"><div class="ring" id="ring"></div></div>
@@ -207,7 +202,7 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
   <div class="sport"><div class="sw"><img src="img/u3.jpg" alt="University"><img src="img/u2.jpg" alt="University"></div><div class="cap"><h3>University</h3><p>Full-time student alongside training and content.</p></div></div>
   <div class="sport"><div class="sw"><img src="img/w2.jpg" alt="Winter sports"><img src="img/w4.jpg" alt="Winter sports"><img src="img/w1.jpg" alt="Winter sports"><img src="img/w3.jpg" alt="Winter sports"></div><div class="cap"><h3>Winter sports</h3><p>Skiing in the mountains.</p></div></div>
   <div class="sport"><div class="sw"><img src="img/n1.jpg" alt="Nutrition"><img src="img/n2.jpg" alt="Nutrition"><img src="img/n3.jpg" alt="Nutrition"><img src="img/n4.jpg" alt="Nutrition"><img src="img/n5.jpg" alt="Nutrition"><img src="img/n6.jpg" alt="Nutrition"></div><div class="cap"><h3>Nutrition</h3><p>Balanced, high-protein meals, cooked at home.</p></div></div>
-  <div class="sport"><div class="sw"><img src="img/t1.jpg" alt="Travel"><img src="img/t21.jpg" alt="Travel"><img src="img/t2.jpg" alt="Travel"><img src="img/t7.jpg" alt="Travel"><img src="img/t15.jpg" alt="Travel"><img src="img/t11.jpg" alt="Travel"></div><div class="cap"><h3>Travel</h3><p>Muay thai camp in Thailand, trips across Europe and Asia.</p></div></div>
+  <div class="sport"><div class="sw"><img src="img/t1.jpg" alt="Travel"><img src="img/t21.jpg" alt="Travel"><img src="img/t2.jpg" alt="Travel"><img src="img/t7.jpg" alt="Travel"><img src="img/t15.jpg" alt="Travel"><img src="img/t11.jpg" alt="Travel"><img src="img/t3.jpg" alt="Travel"><img src="img/t20.jpg" alt="Travel"><img src="img/t5.jpg" alt="Travel"><img src="img/t24.jpg" alt="Travel"></div><div class="cap"><h3>Travel</h3><p>Muay thai camp in Thailand, trips across Europe and Asia.</p></div></div>
  </div>
 </section>
 
@@ -239,14 +234,6 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
 
 <div class="strip" aria-hidden="true"><div id="strip"></div></div>
 
-<section class="band travel" id="travel" style="padding-top:24px">
- <div class="in">
-  <h2>Travel</h2>
-  <p class="atx">Content from the road: a muay thai camp in Thailand and trips across Europe and Asia.</p>
-  <div class="tags" style="justify-content:flex-start;margin-top:18px"><span>Thailand</span><span>India</span><span>Spain</span><span>Italy</span><span>Portugal</span><span>Tunisia</span><span>Finland</span><span>and more</span></div>
- </div>
- <div class="wall" aria-hidden="true"><div class="wtrack"><div id="wall"></div></div></div>
-</section>
 
 <section class="band" id="work">
  <div class="in">
@@ -298,8 +285,6 @@ function swipe(box){const sw=box.querySelector('.sw');if(!sw)return;const n=sw.c
  const go=k=>sw.scrollTo({left:k*sw.clientWidth,behavior:'smooth'});const cur=()=>Math.round(sw.scrollLeft/sw.clientWidth);
  [['pv','‹',-1],['nx','›',1]].forEach(([c,t,dir])=>{const b=document.createElement('button');b.type='button';b.className='arr '+c;b.textContent=t;b.setAttribute('aria-label',dir<0?'Previous photo':'Next photo');b.onclick=e=>{e.preventDefault();e.stopPropagation();go((cur()+dir+n)%n)};box.appendChild(b)});
  const upd=()=>{const k=cur();[...d.children].forEach((x,i)=>x.classList.toggle('on',i===k))};sw.addEventListener('scroll',upd,{passive:true});upd()}
-const TR=['t1','t14','t2','t15','t3','t16','t4','t17','t5','t18','t6','t19','t7','t20','t8','t21','t9','t22','t10','t23','t11','t24','t12','t25','t13','t26'];
-$('wall').innerHTML=[...TR,...TR].map(s=>`<img src="img/${s}.jpg" alt="">`).join('');
 const st=['p-back','p-dumbbell','p-gloves','p-openback','p-pushup','p-dress','p-nextgen','p-muaythai'];
 $('brands').innerHTML='<div style="grid-column:1/-1"><h3 class="sub">Brand collaborations</h3><p class="lbl" style="margin-top:8px">Examples of content I created and published for my partners.</p></div>'+BRANDS.map(b=>`<a class="card brand tilt" href="https://www.instagram.com/${b.handle}"><div class="ph">${b.img.length?`<span class="tagc">Content example${b.img.length>1?' · '+b.img.length+' shots':''}</span>`:''}${b.img.length?(b.img.length>1?'<div class="sw">'+b.img.map(s=>`<img src="img/${s}.jpg" alt="${b.name} collaboration">`).join('')+'</div>':`<img src="img/${b.img[0]}.jpg" alt="${b.name} collaboration">`):`<i>${b.name}</i>`}</div><div class="bt"><div><b>${b.name}</b><div class="lbl">@${b.handle}</div></div>${b.note?`<span class="code">${b.note}</span>`:''}</div></a>`).join('');
 document.querySelectorAll('.sport,.brand .ph').forEach(swipe);
