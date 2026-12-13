@@ -16,11 +16,8 @@ jobs:
       - name: Zahlen holen
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: node scripts/update-instagram.mjs
-      - name: Token verlängern (gilt sonst nur 60 Tage)
-        env:
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
-        run: curl -s -o /dev/null "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$IG_TOKEN" || true
       - name: Speichern
         run: |
           git config user.name "mediakit-bot"
