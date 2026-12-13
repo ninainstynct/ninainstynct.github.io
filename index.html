@@ -35,16 +35,6 @@ nav div a:hover{color:var(--ink)}
 .ring figure{position:absolute;inset:0;margin:0;border-radius:14px;overflow:hidden;transform:rotateY(calc(var(--i)*360deg/var(--n))) translateZ(calc(var(--w)*var(--z)));backface-visibility:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55);background:#000}
 .ring img,.ring video{width:100%;height:100%;object-fit:cover;display:block;animation:kb 16s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-2s)}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.14)}}
-.iword{padding:clamp(40px,8vw,110px) 16px;perspective:900px;overflow:hidden;display:flex;justify-content:center}
-.iw{position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,10deg)) rotateY(var(--ry,-8deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);animation:sway 9s ease-in-out infinite alternate}
-.iw.live{animation:none}
-@keyframes sway{from{transform:rotateX(12deg) rotateY(-12deg)}to{transform:rotateX(6deg) rotateY(12deg)}}
-.iw span{display:block;font-weight:900;font-size:clamp(58px,16.5vw,250px);line-height:.9;letter-spacing:-.045em;white-space:nowrap;padding:0 .04em}
-.iw .ext{color:#1b1b1b;text-shadow:0 1px 0 #191919,0 2px 0 #171717,0 3px 0 #151515,0 4px 0 #131313,0 5px 0 #111,0 6px 0 #0f0f0f,0 8px 0 #0c0c0c,0 18px 30px rgba(0,0,0,.8);transform:translateZ(-30px)}
-.iw .im{position:absolute;inset:0;background-size:cover;background-position:center;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;opacity:0;transition:opacity .45s ease;animation:pan 14s ease-in-out infinite alternate;transform:translateZ(20px)}
-.iw .im.on{opacity:1}
-.iw .gl{position:absolute;inset:0;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.18);transform:translateZ(34px);pointer-events:none}
-@keyframes pan{from{background-position:30% 40%}to{background-position:70% 60%}}
 
 .stage:hover .ring{animation-play-state:paused}
 @keyframes spin{from{transform:rotateX(-6deg) rotateY(0)}to{transform:rotateX(-6deg) rotateY(-360deg)}}
@@ -169,7 +159,7 @@ h3.sub{font-size:22px;margin:0}
 @media(max-width:900px){.fl{display:none}}
 footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.ring img,.strip div,.bar i,.fade,.cbg,.fl,.apic img,.iw,.iw .im{animation:none}.fade.f1{display:none}.tilt{transform:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.ring img,.strip div,.bar i,.fade,.cbg,.fl,.apic img{animation:none}.fade.f1{display:none}.tilt{transform:none!important}}
 </style>
 </head>
 <body>
@@ -191,8 +181,6 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
  </div>
 </header>
 
-<section class="iword" aria-label="instynct"><div class="iw" id="iw"><span class="ext" aria-hidden="true">INSTYNCT</span><span class="im on" aria-hidden="true" style="background-image:url(img/r7.jpg)">INSTYNCT</span><span class="im" aria-hidden="true" style="background-image:url(img/k13.jpg)">INSTYNCT</span><span class="im" aria-hidden="true" style="background-image:url(img/p-handstand.jpg)">INSTYNCT</span><span class="im" aria-hidden="true" style="background-image:url(img/w2.jpg)">INSTYNCT</span><span class="im" aria-hidden="true" style="background-image:url(img/k6.jpg)">INSTYNCT</span><span class="im" aria-hidden="true" style="background-image:url(img/m7.jpg)">INSTYNCT</span><span class="im" aria-hidden="true" style="background-image:url(img/c1.jpg)">INSTYNCT</span><span class="im" aria-hidden="true" style="background-image:url(img/t1.jpg)">INSTYNCT</span><span class="im" aria-hidden="true" style="background-image:url(img/gx3.jpg)">INSTYNCT</span><span class="im" aria-hidden="true" style="background-image:url(img/k12.jpg)">INSTYNCT</span><span class="gl" aria-hidden="true">INSTYNCT</span></div></section>
-
 <section class="band about" id="about" style="padding-top:24px">
  <div class="in">
   <div>
@@ -210,7 +198,7 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
  <div class="sportgrid">
   <div class="sport"><div class="sw"><img src="img/r7.jpg" alt="Muay Thai"><img src="img/m1.jpg" alt="Muay Thai"><img src="img/m3.jpg" alt="Muay Thai"><img src="img/r4.jpg" alt="Muay Thai"><img src="img/m2.jpg" alt="Muay Thai"><img src="img/m4.jpg" alt="Muay Thai"><img src="img/m6.jpg" alt="Muay Thai"><img src="img/m5.jpg" alt="Muay Thai"><img src="img/m7.jpg" alt="Muay Thai"></div><div class="cap"><h3>Muay Thai</h3><p>Regular training, pad work and sparring.</p></div></div>
   <div class="sport"><div class="sw"><img src="img/p-handstand.jpg" alt="Calisthenics"><img src="img/c1.jpg" alt="Calisthenics"><img src="img/c5.jpg" alt="Calisthenics"><img src="img/r9.jpg" alt="Calisthenics"><img src="img/c4.jpg" alt="Calisthenics"><img src="img/c7.jpg" alt="Calisthenics"><img src="img/c3.jpg" alt="Calisthenics"><img src="img/c6.jpg" alt="Calisthenics"><img src="img/c8.jpg" alt="Calisthenics"><img src="img/c9.jpg" alt="Calisthenics"></div><div class="cap"><h3>Calisthenics</h3><p>Bodyweight training, handstands and pull-ups.</p></div></div>
-  <div class="sport"><div class="sw"><img src="img/p-back.jpg" alt="Gym"><img src="img/p-dumbbell.jpg" alt="Gym"><img src="img/g1.jpg" alt="Gym"><img src="img/g2.jpg" alt="Gym"><img src="img/gx3.jpg" alt="Gym"><img src="img/gx7.jpg" alt="Gym"><img src="img/gx1.jpg" alt="Gym"><img src="img/gx4.jpg" alt="Gym"><img src="img/gx8.jpg" alt="Gym"><img src="img/gx2.jpg" alt="Gym"><img src="img/gx6.jpg" alt="Gym"><img src="img/gx5.jpg" alt="Gym"></div><div class="cap"><h3>Gym</h3><p>Strength training, several times a week.</p></div></div>
+  <div class="sport"><div class="sw"><img src="img/p-back.jpg" alt="Gym"><img src="img/p-dumbbell.jpg" alt="Gym"><img src="img/g1.jpg" alt="Gym"><img src="img/g2.jpg" alt="Gym"><img src="img/gx3.jpg" alt="Gym"><img src="img/gx7.jpg" alt="Gym"><img src="img/gx1.jpg" alt="Gym"><img src="img/gx4.jpg" alt="Gym"><img src="img/gx2.jpg" alt="Gym"><img src="img/gx6.jpg" alt="Gym"><img src="img/gx5.jpg" alt="Gym"></div><div class="cap"><h3>Gym</h3><p>Strength training, several times a week.</p></div></div>
   <div class="sport"><div class="sw"><img src="img/r1.jpg" alt="Bike"><img src="img/k13.jpg" alt="Bike"><img src="img/k10.jpg" alt="Bike"><img src="img/k6.jpg" alt="Bike"><img src="img/k1.jpg" alt="Bike"><img src="img/k12.jpg" alt="Bike"><img src="img/k8.jpg" alt="Bike"><img src="img/p-moto.jpg" alt="Bike"><img src="img/k2.jpg" alt="Bike"><img src="img/k5.jpg" alt="Bike"><img src="img/k4.jpg" alt="Bike"><img src="img/k7.jpg" alt="Bike"><img src="img/k9.jpg" alt="Bike"><img src="img/k11.jpg" alt="Bike"><img src="img/k14.jpg" alt="Bike"></div><div class="cap"><h3>Bike</h3><p>Motorcycle riding and road trips.</p></div></div>
   <div class="sport"><div class="sw"><img src="img/ux1.jpg" alt="University"><img src="img/u2.jpg" alt="University"><img src="img/uy2.jpg" alt="University"><img src="img/uy4.jpg" alt="University"><img src="img/uy1.jpg" alt="University"><img src="img/uy3.jpg" alt="University"><img src="img/uy5.jpg" alt="University"></div><div class="cap"><h3>University</h3><p>Full-time student alongside training and content.</p></div></div>
   <div class="sport"><div class="sw"><img src="img/w2.jpg" alt="Winter sports"><img src="img/w4.jpg" alt="Winter sports"><img src="img/w1.jpg" alt="Winter sports"><img src="img/w3.jpg" alt="Winter sports"><img src="img/wx2.jpg" alt="Winter sports"><img src="img/wx8.jpg" alt="Winter sports"><img src="img/wx5.jpg" alt="Winter sports"><img src="img/wx10.jpg" alt="Winter sports"><img src="img/wx4.jpg" alt="Winter sports"><img src="img/wx11.jpg" alt="Winter sports"><img src="img/wx7.jpg" alt="Winter sports"><img src="img/wx15.jpg" alt="Winter sports"><img src="img/wx3.jpg" alt="Winter sports"><img src="img/wx9.jpg" alt="Winter sports"><img src="img/wx16.jpg" alt="Winter sports"><img src="img/wx6.jpg" alt="Winter sports"><img src="img/wx1.jpg" alt="Winter sports"><img src="img/wx13.jpg" alt="Winter sports"></div><div class="cap"><h3>Winter sports</h3><p>Skiing in the mountains.</p></div></div>
@@ -300,8 +288,6 @@ function swipe(box){const sw=box.querySelector('.sw');if(!sw)return;const n=sw.c
 const st=['p-back','p-dumbbell','p-gloves','p-openback','p-pushup','p-dress','p-nextgen','p-muaythai'];
 $('brands').innerHTML='<div style="grid-column:1/-1"><h3 class="sub">Brand collaborations</h3><p class="lbl" style="margin-top:8px">Examples of content I created and published for my partners.</p></div>'+BRANDS.map(b=>`<a class="card brand tilt" href="https://www.instagram.com/${b.handle}"><div class="ph">${b.img.length?`<span class="tagc">Content example${b.img.length>1?' · '+b.img.length+' shots':''}</span>`:''}${b.img.length?(b.img.length>1?'<div class="sw">'+b.img.map(s=>`<img src="img/${s}.jpg" alt="${b.name} collaboration">`).join('')+'</div>':`<img src="img/${b.img[0]}.jpg" alt="${b.name} collaboration">`):`<i>${b.name}</i>`}</div><div class="bt"><div><b>${b.name}</b><div class="lbl">@${b.handle}</div></div>${b.note?`<span class="code">${b.note}</span>`:''}</div></a>`).join('');
 document.querySelectorAll('.sport,.brand .ph').forEach(swipe);
-{const iw=$('iw'),L=iw.querySelectorAll('.im');let k=0;if(!RM)setInterval(()=>{L[k].classList.remove('on');k=(k+1)%L.length;L[k].classList.add('on')},1100);
- if(!RM&&matchMedia('(hover:hover)').matches){const sec=iw.parentElement;sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect();iw.classList.add('live');iw.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*30+'deg');iw.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*24+'deg')});sec.addEventListener('pointerleave',()=>{iw.classList.remove('live');iw.style.removeProperty('--rx');iw.style.removeProperty('--ry')})}}
 
 $('strip').innerHTML=[...st,...st].map(s=>`<img src="img/${s}.jpg" alt="">`).join('');
 
