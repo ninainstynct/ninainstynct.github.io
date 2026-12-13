@@ -30,9 +30,9 @@ nav div a:hover{color:var(--ink)}
 
 /* hero: rotating 3D ring of photos */
 .hero{position:relative;overflow:hidden;padding-block:clamp(40px,6vw,80px) clamp(40px,6vw,72px);text-align:center}
-.stage{height:clamp(300px,42vw,460px);perspective:1100px;display:grid;place-items:center;margin-bottom:-40px}
-.ring{position:relative;width:var(--w);height:calc(var(--w)*1.3);transform-style:preserve-3d;animation:spin 48s linear infinite;--w:clamp(130px,17vw,210px)}
-.ring figure{position:absolute;inset:0;margin:0;border-radius:14px;overflow:hidden;transform:rotateY(calc(var(--i)*45deg)) translateZ(calc(var(--w)*1.28));backface-visibility:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55);background:#000}
+.stage{height:clamp(300px,40vw,440px);perspective:1400px;display:grid;place-items:center;margin-bottom:-40px}
+.ring{position:relative;width:var(--w);height:calc(var(--w)*1.3);transform-style:preserve-3d;animation:spin 48s linear infinite;--w:clamp(110px,13vw,170px);--n:17;--z:2.85}
+.ring figure{position:absolute;inset:0;margin:0;border-radius:14px;overflow:hidden;transform:rotateY(calc(var(--i)*360deg/var(--n))) translateZ(calc(var(--w)*var(--z)));backface-visibility:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55);background:#000}
 .ring img,.ring video{width:100%;height:100%;object-fit:cover;display:block;animation:kb 16s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-2s)}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.14)}}
 .stage:hover .ring{animation-play-state:paused}
@@ -112,6 +112,15 @@ h3.sub{font-size:22px;margin:0}
 .apic img{width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}
 @media(max-width:820px){.about .in{grid-template-columns:1fr}.apic{max-width:420px}}
 @media(max-width:480px){.facts{grid-template-columns:1fr}}
+.sports{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important;margin-top:56px!important;align-items:stretch!important}
+@media(max-width:900px){.sports{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.sport{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;border:1px solid var(--line);background:#000}
+.sport img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sport::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,10,10,.9))}
+.sport div{position:absolute;z-index:2;left:18px;right:18px;bottom:16px}
+.sport h3{font-size:clamp(20px,2.2vw,26px);margin-bottom:6px}
+.sport p{font-size:14px;color:#cfcac3;line-height:1.45}
+@media(max-width:480px){nav div{gap:14px}nav div a{font-size:14px}.sport p{font-size:13px}}
 .contact{text-align:center}
 .cwrap{position:relative;perspective:1200px;padding-block:40px}
 .cta{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);max-width:820px;margin:0 auto;box-shadow:0 50px 100px rgba(0,0,0,.6)}
@@ -161,8 +170,9 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
     <div class="card tilt"><b>Relatable</b><span>Viewers picture themselves in the scene, with your product.</span></div>
    </div>
   </div>
-  <figure class="apic tilt"><img src="img/p-openback.jpg" alt="Nina from behind in a black open-back top"></figure>
+  <figure class="apic tilt"><img src="img/about.jpg" alt="Nina crouching for a mirror photo, camera in front of her face"></figure>
  </div>
+ <div class="in sports" id="sports"></div>
 </section>
 
 <section class="band" id="reach" style="padding-top:24px">
@@ -230,7 +240,7 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
 
 <script>
 {
-const IMGS=['p-moto','p-muaythai','p-handstand','p-track','p-mountain','p-kick','p-mirror','p-sike'];
+const IMGS=['p-moto','r5','p-muaythai','r1','p-handstand','r2','p-track','r3','p-mountain','r4','p-kick','r6','p-mirror','r7','p-sike','r8','r9'];
 const BRANDS=[
  {name:'Allgoal',handle:'allgoalbrand',img:['b-allgoal1','b-allgoal2'],note:'Current · code NINAR7'},
  {name:'By Distinct Designs',handle:'bydistinctdesigns',img:['b-distinct'],note:''},
@@ -239,6 +249,12 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('ring').innerHTML=IMGS.map((s,i)=>`<figure style="--i:${i}"><img src="img/${s}.jpg" alt="" loading="eager"></figure>`).join('');
+const SPORTS=[
+ ['Muay Thai','The art of eight limbs. Pads, bag work, hard rounds.',['r7','r4']],
+ ['Calisthenics','Bodyweight strength, from handstands to weighted pulls.',['p-handstand','r9']],
+ ['Gym','Strength training and the routine behind it.',['p-back','p-dumbbell']],
+ ['Bike','Black on black. Where the mind goes quiet.',['r1','p-moto']]];
+$('sports').innerHTML=SPORTS.map((s,j)=>`<div class="sport tilt">${s[2].map((p,i)=>`<img class="fade f${i}" style="animation-delay:${i?-5-j:-j}s" src="img/${p}.jpg" alt="${s[0]}">`).join('')}<div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join('');
 const st=['p-back','p-dumbbell','p-gloves','p-openback','p-pushup','p-dress','p-nextgen','p-muaythai'];
 $('brands').innerHTML='<div style="grid-column:1/-1"><h3 class="sub">Brand collaborations</h3><p class="lbl" style="margin-top:8px">Examples of content I created and published for my partners.</p></div>'+BRANDS.map(b=>`<a class="card brand tilt" href="https://www.instagram.com/${b.handle}"><div class="ph">${b.img.length?`<span class="tagc">Content example${b.img.length>1?' · '+b.img.length+' shots':''}</span>`:''}${b.img.length?b.img.map((s,i)=>`<img class="${b.img.length>1?'fade f'+i:''}" src="img/${s}.jpg" alt="${b.name} collaboration">`).join(''):`<i>${b.name}</i>`}</div><div class="bt"><div><b>${b.name}</b><div class="lbl">@${b.handle}</div></div>${b.note?`<span class="code">${b.note}</span>`:''}</div></a>`).join('');
 $('strip').innerHTML=[...st,...st].map(s=>`<img src="img/${s}.jpg" alt="">`).join('');
