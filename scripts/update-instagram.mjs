@@ -1,7 +1,9 @@
 // Holt Ninas Instagram-Zahlen über die offizielle "Instagram API with Instagram Login"
 // und schreibt sie in data.json. Der Token kommt aus dem GitHub-Secret IG_TOKEN
 // und wird nirgends gespeichert oder ausgegeben.
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 
 const T = process.env.IG_TOKEN;
 if (!T) { console.error('IG_TOKEN fehlt'); process.exit(1); }
@@ -104,7 +106,27 @@ if (wanted.length) {
     if (album && !src) { const ch = await safe(() => get('/' + m.id + '/children', { fields: 'media_url,thumbnail_url' })); src = ch?.data?.[0]?.thumbnail_url || ch?.data?.[0]?.media_url; }
     let thumb = null;
     if (src) { const r = await fetch(src).catch(() => null); if (r?.ok) { await writeFile(`img/content/${sc}.jpg`, Buffer.from(await r.arrayBuffer())); thumb = `img/content/${sc}.jpg`; } }
-    out.push({ type: isReel ? 'reel' : 'post', mediaType: m.media_type, url: m.permalink, thumb, date: m.timestamp?.slice(0, 10), album, ...st });
+    // Reel-Video einmalig herunterladen und verkleinern (media_url läuft ab, darum Kopie im Repo)
+    let video = null;
+    if (isReel && m.media_type === 'VIDEO') {
+      const out_ = `video/${sc}.mp4`;
+      if (existsSync(out_)) video = out_;
+      else if (m.media_url) {
+        const r = await fetch(m.media_url).catch(() => null);
+        if (r?.ok) {
+          await mkdir('video', { recursive: true });
+          const raw = `/tmp/${sc}.raw.mp4`;
+          await writeFile(raw, Buffer.from(await r.arrayBuffer()));
+          try {
+            execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, '-vf', "scale='min(720,iw)':-2", '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', out_]);
+          } catch (e) { console.log('ffmpeg fehlgeschlagen, nutze Original für', sc); await writeFile(out_, await readFile(raw)); }
+          await rm(raw, { force: true });
+          video = out_;
+          console.log('Video gespeichert', sc);
+        }
+      }
+    }
+    out.push({ type: isReel ? 'reel' : 'post', mediaType: m.media_type, url: m.permalink, thumb, video, date: m.timestamp?.slice(0, 10), album, ...st });
   }
   data.content = out;
   console.log('Beispiel-Content:', out.length, 'von', wanted.length);
