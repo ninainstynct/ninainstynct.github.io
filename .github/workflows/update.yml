@@ -18,6 +18,8 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: node scripts/update-instagram.mjs
+      - name: Vorschaubilder verkleinern
+        run: pip install -q pillow && python3 scripts/shrink.py
       - name: Speichern
         run: |
           git config user.name "mediakit-bot"
