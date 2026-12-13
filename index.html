@@ -176,7 +176,7 @@ function render(D){
   ...tt.map(t=>({name:t.name,handle:t.handle?'@'+t.handle:'',f:t.followers,kpis:[]}))];
  $('plats').innerHTML=P.map(p=>`<div class="plat"><h3>${esc(p.name)}${p.handle?' · '+esc(p.handle):''}</h3><div class="n">${k(p.f)}</div><div>Follower</div>${p.kpis.length?`<dl>${p.kpis.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:''}</div>`).join('');
  const tot=P.reduce((s,p)=>s+(+p.f||0),0);$('total').textContent=k(tot);
- const gd=(D.gender||[]).filter(g=>g[0]!=='U');
+ const gk=(D.gender||[]).filter(g=>g[0]!=='U'),gs=gk.reduce((a,g)=>a+g[1],0)||1,gd=gk.map(g=>[g[0],g[1]/gs*100]);
  $('gender').innerHTML=gd.length?gd.map((g,i)=>`<div style="width:${g[1]}%;background:${i?'var(--line)':'var(--acc)'};color:${i?'var(--ink)':'#fff'}">${esc(G[g[0]]||g[0])} ${Math.round(g[1])} %</div>`).join(''):'';
  if(!gd.length)$('gender').outerHTML='<p class="note">Folgt mit der Instagram-Verknüpfung.</p>';
  $('age').innerHTML=rows(D.age||[]);
