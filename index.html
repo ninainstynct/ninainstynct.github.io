@@ -261,7 +261,6 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
   <div class="grid">
    <div class="card tilt"><h3>Gender</h3><div class="donut" id="gender"></div><h3 style="margin-top:34px">Age and gender</h3><div class="lg"><span><i class="f"></i>Women</span><span><i class="m"></i>Men</span></div><div id="age"></div></div>
    <div class="card tilt"><h3>Top countries</h3><div id="geo"></div><div id="core"></div></div>
-   <div class="card tilt" id="engc" hidden><h3>Who engages</h3><p class="lbl" style="margin:-6px 0 18px">Accounts that liked, commented, shared or saved this month.</p><div id="eng"></div></div>
   </div>
   <p class="note">Instagram followers, from Instagram Insights. Gender excludes undisclosed.</p>
  </div>
@@ -358,15 +357,14 @@ function render(D){
  count($('k-total'),P.reduce((s,p)=>s+(+p.f||0),0));count($('k-reach'),ig.reach30);count($('k-views'),ig.views30);count($('k-eng'),ig.engaged30);
  const ag=D.age||[],y=ag.filter(a=>a[0]==='18-24'||a[0]==='25-34').reduce((s,a)=>s+a[1],0);$('k-age').textContent=y?Math.round(y)+'%':'–';
  const gk=(D.gender||[]).filter(g=>g[0]!=='U'),gs=gk.reduce((a,g)=>a+g[1],0)||1,f=(gk.find(g=>g[0]==='F')||[0,0])[1]/gs*100;
- $('gender').innerHTML=gk.length?`<svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#7f9bb8" stroke-width="5"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--ink)" stroke-width="5" stroke-dasharray="${f} ${100-f}" stroke-linecap="round"/></svg><div><b>${Math.round(f)}%</b><div class="lbl">women</div><div style="margin-top:8px;color:#9fb3c8"><b style="font-size:26px;color:#9fb3c8">${Math.round(100-f)}%</b> <span class="lbl" style="color:#9fb3c8">men</span></div></div>`:'<p class="note">Coming soon.</p>';
+ $('gender').innerHTML=gk.length?`<svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#7f9bb8" stroke-width="5"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--ink)" stroke-width="5" stroke-dasharray="${f} ${100-f}" stroke-linecap="round"/></svg><div><div><b>${Math.round(f)}%</b> <span class="lbl">women</span></div><div style="margin-top:8px;color:#9fb3c8"><b style="font-size:26px;color:#9fb3c8">${Math.round(100-f)}%</b> <span class="lbl" style="color:#9fb3c8">men</span></div></div>`:'<p class="note">Coming soon.</p>';
  const AG=(D.ageGender||[]).filter(a=>a[1]+a[2]>=1);
  if(AG.length){const mx=Math.max(...AG.flatMap(a=>[a[1],a[2]]),1);const br=(c,l,v,i)=>`<div class="gr ${c}"><span>${l}</span><div class="gb"><i style="width:${v/mx*100}%;animation-delay:${i*.06}s"></i></div><b>${v.toFixed(1)}%</b></div>`;
   $('age').innerHTML=AG.map((a,i)=>`<div class="ag"><div class="agl">${esc(a[0])}</div>${br('f','Women',a[1],i)}${br('m','Men',a[2],i)}</div>`).join('');
   const top=[];AG.forEach(a=>{top.push(['Women',a[0],a[1]]);top.push(['Men',a[0],a[2]])});top.sort((x,y)=>y[2]-x[2]);
   $('core').innerHTML=`<div class="core"><h3>Largest follower groups</h3>${top.slice(0,5).map((t,i)=>`<div class="tg"><span class="n">${i+1}</span><span class="dot ${t[0]==='Women'?'f':'m'}"></span><span>${t[0]} ${esc(t[1])}</span><b>${t[2].toFixed(1)}%</b></div>`).join('')}</div>`}
  else $('age').innerHTML=rows(ag.filter(a=>a[1]>=2));
- const E=D.engaged;if(E&&(E.age?.length||E.gender?.length)){const eg=(E.gender||[]).filter(g=>g[0]!=='U'),es=eg.reduce((a,g)=>a+g[1],0)||1,ef=(eg.find(g=>g[0]==='F')||[0,0])[1]/es*100;
-  $('eng').innerHTML=(eg.length?`<p style="margin-bottom:16px"><b style="font-size:26px">${Math.round(ef)}%</b> <span class="lbl">women · ${Math.round(100-ef)}% men</span></p>`:'')+rows((E.age||[]).slice().sort((a,b)=>a[0].localeCompare(b[0])).filter(a=>a[1]>=2))+(E.countries?.length?`<h3 style="margin-top:26px">Top countries</h3>`+rows(E.countries.map(c=>[land(c[0]),c[1]])):'');$('engc').hidden=false}
+
  const A=D.avg||{};count($('k-avg'),A.reelViews??A.views);if(A.reelViews==null&&A.views!=null)$('k-avg-l').textContent='Average views per post, last 30 days';$('k-er').textContent=A.er!=null?A.er+'%':'–';
  $('geo').innerHTML=rows((D.countries||[]).map(c=>[land(c[0]),c[1]]));
   const d=D.updated?new Date(D.updated+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
