@@ -83,6 +83,7 @@ nav div a:hover{color:var(--ink)}
 @keyframes grow{from{transform:scaleX(0)}}
 .row b{text-align:right}
 
+.csoc{display:flex;justify-content:center;gap:26px;margin-top:26px;flex-wrap:wrap}.csoc a{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--soft);text-decoration:none;font-size:12.5px;transition:color .2s}.csoc a:hover{color:var(--ink)}.csoc i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);background:rgba(10,10,10,.35)}.csoc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 /* filmstrip */
 .strip{overflow:hidden;padding-block:8px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .strip div{display:flex;gap:12px;width:max-content;animation:slide 60s linear infinite}
@@ -203,11 +204,6 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
   <h1>nina.instynct</h1>
   <p class="bio"><span>closing the gap between who I am</span><br><span>and who I could be</span></p>
   <div class="tags" id="tags"><span>muay thai</span><span>calisthenics</span><span>gym</span><span>bike</span><span>studying</span><span>Switzerland</span></div>
-  <div class="socials">
-   <a href="https://www.instagram.com/nina.instynct/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg><span>Instagram<small>@nina.instynct</small></span></a>
-   <a href="https://www.tiktok.com/@nina.muaythai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg><span>TikTok<small>@nina.muaythai</small></span></a>
-   <a href="https://www.tiktok.com/@nina.instynct" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg><span>TikTok<small>@nina.instynct</small></span></a>
-  </div>
   <a class="btn" href="#contact">Work with me →</a>
  </div>
 </header>
@@ -307,6 +303,11 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
     <p class="csub">Partnerships, campaigns and UGC.</p>
     <div class="cbtns">
      <a class="btn" href="mailto:nina@instynct.ch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>nina@instynct.ch</a>
+    </div>
+    <div class="csoc">
+     <a href="https://www.instagram.com/nina.instynct/" target="_blank" rel="noopener" aria-label="Instagram @nina.instynct"><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></i><span>@nina.instynct</span></a>
+     <a href="https://www.tiktok.com/@nina.muaythai" target="_blank" rel="noopener" aria-label="TikTok @nina.muaythai"><i><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></i><span>@nina.muaythai</span></a>
+     <a href="https://www.tiktok.com/@nina.instynct" target="_blank" rel="noopener" aria-label="TikTok @nina.instynct"><i><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></i><span>@nina.instynct</span></a>
     </div>
    </div>
   </div>
