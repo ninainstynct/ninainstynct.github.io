@@ -124,6 +124,11 @@ h3.sub{font-size:22px;margin:0}
 .sport h3{font-size:clamp(20px,2.2vw,26px);margin-bottom:6px}
 .sport p{font-size:14px;color:#cfcac3;line-height:1.45}
 @media(max-width:480px){nav div{gap:14px}nav div a{font-size:14px}.sport p{font-size:13px}}
+.wall{perspective:1000px;margin-top:40px;overflow:hidden;padding-block:30px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.wtrack{width:100%;transform:rotateY(-14deg) rotateX(4deg);transform-style:preserve-3d}
+#wall{display:flex;gap:16px;width:max-content;animation:slide 80s linear infinite}
+.wtrack img{height:clamp(220px,24vw,340px);aspect-ratio:3/4;object-fit:cover;border-radius:14px;box-shadow:0 24px 48px rgba(0,0,0,.6)}
+.wtrack img:nth-child(3n+2){aspect-ratio:4/3}
 .contact{text-align:center}
 .cwrap{position:relative;perspective:1200px;padding-block:40px}
 .cta{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);max-width:820px;margin:0 auto;box-shadow:0 50px 100px rgba(0,0,0,.6)}
@@ -144,11 +149,11 @@ h3.sub{font-size:22px;margin:0}
 @media(max-width:900px){.fl{display:none}}
 footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.ring img,.strip div,.bar i,.fade,.cbg,.fl,.apic img{animation:none}.fade.f1{display:none}.tilt{transform:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.ring img,.strip div,#wall,.bar i,.fade,.cbg,.fl,.apic img{animation:none}.fade.f1{display:none}.tilt{transform:none!important}}
 </style>
 </head>
 <body>
-<nav><a class="me" href="#top"><img src="img/avatar.jpg" alt="">nina.instynct</a><div><a href="#about">About</a><a href="#reach">Reach</a><a href="#audience">Audience</a><a href="#work">Partnerships</a><a href="#contact">Contact</a></div></nav>
+<nav><a class="me" href="#top"><img src="img/avatar.jpg" alt="">nina.instynct</a><div><a href="#about">About</a><a href="#travel">Travel</a><a href="#reach">Reach</a><a href="#audience">Audience</a><a href="#work">Partnerships</a><a href="#contact">Contact</a></div></nav>
 
 <header class="hero" id="top">
  <div class="stage" aria-hidden="true"><div class="ring" id="ring"></div></div>
@@ -176,6 +181,15 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
   <figure class="apic tilt"><img src="img/about.jpg" alt="Nina crouching for a mirror photo, camera in front of her face"></figure>
  </div>
  <div class="in sports" id="sports"></div>
+</section>
+
+<section class="band travel" id="travel" style="padding-top:24px">
+ <div class="in">
+  <h2>Travel</h2>
+  <p class="atx">Content from the road: a muay thai camp in Thailand and trips across Europe and Asia.</p>
+  <div class="tags" style="justify-content:flex-start;margin-top:18px"><span>Thailand</span><span>India</span><span>Spain</span><span>Italy</span><span>Portugal</span><span>Tunisia</span><span>Finland</span><span>and more</span></div>
+ </div>
+ <div class="wall" aria-hidden="true"><div class="wtrack"><div id="wall"></div></div></div>
 </section>
 
 <section class="band" id="reach" style="padding-top:24px">
@@ -262,6 +276,8 @@ const SPORTS=[
  ['Nutrition','Balanced, high-protein meals, cooked at home.',['n1','n2','n3','n4','n5','n6']]];
 $('sports').innerHTML=SPORTS.map((s,j)=>`<div class="sport tilt${s[2].length?'':' empty'}">${s[2].map((p,i)=>`<img class="${i?'':'on'}" src="img/${p}.jpg" alt="${s[0]}">`).join('')}<div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join('');
 if(!RM){let tick=0;setInterval(()=>{tick++;document.querySelectorAll('.sport').forEach((c,j)=>{const im=c.querySelectorAll('img');if(im.length<2||(tick+j)%2)return;const k=[...im].findIndex(x=>x.classList.contains('on'));im[k].classList.remove('on');im[(k+1)%im.length].classList.add('on')})},2600)}
+const TR=['t1','t2','t3','t4','t5','t6','t7','t8','t9','t10','t11','t12','t13'];
+$('wall').innerHTML=[...TR,...TR].map(s=>`<img src="img/${s}.jpg" alt="">`).join('');
 const st=['p-back','p-dumbbell','p-gloves','p-openback','p-pushup','p-dress','p-nextgen','p-muaythai'];
 $('brands').innerHTML='<div style="grid-column:1/-1"><h3 class="sub">Brand collaborations</h3><p class="lbl" style="margin-top:8px">Examples of content I created and published for my partners.</p></div>'+BRANDS.map(b=>`<a class="card brand tilt" href="https://www.instagram.com/${b.handle}"><div class="ph">${b.img.length?`<span class="tagc">Content example${b.img.length>1?' · '+b.img.length+' shots':''}</span>`:''}${b.img.length?b.img.map((s,i)=>`<img class="${b.img.length>1?'fade f'+i:''}" src="img/${s}.jpg" alt="${b.name} collaboration">`).join(''):`<i>${b.name}</i>`}</div><div class="bt"><div><b>${b.name}</b><div class="lbl">@${b.handle}</div></div>${b.note?`<span class="code">${b.note}</span>`:''}</div></a>`).join('');
 $('strip').innerHTML=[...st,...st].map(s=>`<img src="img/${s}.jpg" alt="">`).join('');
