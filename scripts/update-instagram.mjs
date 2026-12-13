@@ -110,6 +110,53 @@ if (wanted.length) {
   console.log('Beispiel-Content:', out.length, 'von', wanted.length);
 } else data.content = [];
 
+
+// Durchschnittswerte der letzten 90 Tage (echte Instagram-Daten)
+{
+  const since90 = Date.now() - 90 * 86400e3;
+  const recent = [];
+  let next = null, pages = 0;
+  do {
+    const j = await safe(() => next ? fetch(next).then(r => r.json()) : get('/' + ME + '/media', { fields: 'id,media_type,media_product_type,timestamp,like_count,comments_count', limit: 50 }));
+    const list = j?.data || [];
+    for (const m of list) if (Date.parse(m.timestamp) >= since90) recent.push(m);
+    next = (list.length && Date.parse(list[list.length - 1].timestamp) >= since90) ? j?.paging?.next : null;
+  } while (next && ++pages < 6);
+  const rows = [];
+  for (const m of recent.slice(0, 60)) {
+    const j = await safe(() => get('/' + m.id + '/insights', { metric: 'views,total_interactions' }));
+    const v = n => j?.data?.find(d => d.name === n)?.values?.[0]?.value ?? null;
+    rows.push({ reel: m.media_product_type === 'REELS', views: v('views'), inter: v('total_interactions'), likes: m.like_count ?? null });
+  }
+  const avg = a => { const b = a.filter(x => x != null); return b.length ? Math.round(b.reduce((s, x) => s + x, 0) / b.length) : null; };
+  const reels = rows.filter(r => r.reel), posts = rows.filter(r => !r.reel);
+  const ai = avg(rows.map(r => r.inter));
+  data.avg = { days: 90, count: rows.length, reels: reels.length, posts: posts.length,
+    reelViews: avg(reels.map(r => r.views)), postViews: avg(posts.map(r => r.views)), views: avg(rows.map(r => r.views)),
+    likes: avg(rows.map(r => r.likes)), interactions: ai,
+    er: ai != null && data.instagram.followers ? Math.round(ai / data.instagram.followers * 1000) / 10 : null };
+  console.log('Durchschnitt 90 Tage:', JSON.stringify(data.avg));
+}
+
+// Alter nach Geschlecht (Follower) und Zielgruppe, die interagiert
+{
+  const j = await safe(() => get('/' + ME + '/insights', { metric: 'follower_demographics', period: 'lifetime', metric_type: 'total_value', breakdown: 'age,gender' }));
+  const res = j?.data?.[0]?.total_value?.breakdowns?.[0]?.results || [];
+  if (res.length) {
+    const sum = res.reduce((a, r) => a + r.value, 0) || 1, by = {};
+    for (const r of res) { const [age, g] = r.dimension_values; by[age] ??= { F: 0, M: 0, U: 0 }; by[age][g] = (by[age][g] || 0) + r.value / sum * 100; }
+    data.ageGender = Object.keys(by).sort().map(a => [a, Math.round(by[a].F * 10) / 10, Math.round(by[a].M * 10) / 10]);
+  }
+  const eng = async (breakdown) => {
+    const r = await get('/' + ME + '/insights', { metric: 'engaged_audience_demographics', period: 'lifetime', timeframe: 'this_month', metric_type: 'total_value', breakdown });
+    const x = r.data?.[0]?.total_value?.breakdowns?.[0]?.results || [];
+    const s = x.reduce((a, q) => a + q.value, 0) || 1;
+    return x.map(q => [q.dimension_values[0], Math.round(q.value / s * 1000) / 10]).sort((a, b) => b[1] - a[1]);
+  };
+  const ea = await safe(() => eng('age')), eg = await safe(() => eng('gender')), ec = await safe(() => eng('country'));
+  if (ea?.length || eg?.length) data.engaged = { age: ea || [], gender: eg || [], countries: (ec || []).slice(0, 5) };
+}
+
 data.updated = new Date().toISOString().slice(0, 10);
 data.source = 'instagram';
 await writeFile('data.json', JSON.stringify(data, null, 2) + '\n');
