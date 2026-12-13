@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pitch mail · nina.instynct</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+ html,body{margin:0;background:#0b0b0b;color:#ece8e2;font:16px/1.5 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+ .tool{max-width:640px;margin:0 auto;padding:22px 16px 8px}
+ .tool h1{font-size:20px;margin:0 0 4px}.tool p{color:#9b968f;margin:0 0 16px;font-size:14px}
+ .tool label{display:block;font-size:13px;color:#9b968f;margin:10px 0 4px}
+ .tool input,.tool textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:#ece8e2;background:#1b1b1b;border:1px solid #2b2b2b;border-radius:12px;padding:11px 13px}
+ .tool textarea{min-height:64px;resize:vertical}
+ .row{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 6px}
+ .row button{flex:1 1 160px;font:inherit;font-weight:700;font-size:16px;min-height:50px;border-radius:14px;border:1px solid #2b2b2b;background:#1d1d1d;color:#ece8e2;cursor:pointer}
+ .row button.main{background:#ece8e2;color:#121212;border-color:#ece8e2}
+ .subj{background:#1b1b1b;border:1px solid #2b2b2b;border-radius:12px;padding:11px 13px;font-weight:600}
+ #msg{min-height:22px;color:#b9e3b0;font-size:14px;text-align:center}
+ .lbl{max-width:640px;margin:14px auto 6px;padding:0 16px;font-size:13px;color:#5f5b56;text-transform:uppercase;letter-spacing:.12em}
+ #mail{max-width:640px;margin:0 auto 40px}
+ .ph{background:rgba(236,232,226,.14);border-radius:4px}
+</style>
+</head>
+<body>
+
+<div class="tool">
+ <h1>Pitch mail</h1>
+ <p>Fill in the fields, tap “Copy mail”, then paste it into a new e-mail.</p>
+ <label for="f-brand">Brand name</label><input id="f-brand" placeholder="e.g. Gymshark" autocomplete="off">
+ <label for="f-name">Contact person (first name)</label><input id="f-name" placeholder="e.g. Sarah" autocomplete="off">
+ <label for="f-product">Product</label><input id="f-product" placeholder="e.g. new training gloves" autocomplete="off">
+ <label for="f-idea">Your idea</label><textarea id="f-idea" placeholder="e.g. a Muay Thai training reel where the gloves are part of the session"></textarea>
+ <label>Subject</label><div class="subj" id="subject"></div>
+ <div class="row"><button class="main" id="copyMail" type="button">Copy mail</button><button id="copySubj" type="button">Copy subject</button></div>
+ <div id="msg" aria-live="polite"></div>
+</div>
+
+<div class="lbl">Preview</div>
+
+<!-- ===== MAIL START ===== -->
+<div id="mail">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#121212" style="width:100%;max-width:640px;background-color:#121212;border-collapse:separate;border-radius:22px;font-family:'Inter Tight',Helvetica,Arial,sans-serif;color:#ece8e2;">
+ <tr><td style="padding:34px 28px 8px 28px;background-color:#121212;border-radius:22px 22px 0 0;" bgcolor="#121212" align="center">
+  <a href="https://nina.instynct.ch" style="text-decoration:none;"><img src="https://nina.instynct.ch/mail/avatar.jpg" width="72" height="72" alt="Nina" style="display:block;width:72px;height:72px;border-radius:50%;border:0;margin:0 auto 18px auto;"></a>
+  <img src="https://nina.instynct.ch/mail/wordmark.png" width="200" alt="INSTYNCT" style="display:block;width:200px;max-width:60%;height:auto;border:0;margin:0 auto;">
+  <div style="font-size:13px;line-height:20px;color:#9b968f;letter-spacing:1px;margin-top:10px;">nina.instynct</div>
+ </td></tr>
+
+ <tr><td style="padding:22px 20px 6px 20px;background-color:#121212;" bgcolor="#121212">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+   <td width="33%" style="padding:0 4px;"><a href="https://nina.instynct.ch"><img src="https://nina.instynct.ch/mail/m1.jpg" width="180" alt="Muay Thai" style="display:block;width:100%;height:auto;border-radius:14px;border:0;"></a></td>
+   <td width="33%" style="padding:0 4px;"><a href="https://nina.instynct.ch"><img src="https://nina.instynct.ch/mail/m2.jpg" width="180" alt="Calisthenics" style="display:block;width:100%;height:auto;border-radius:14px;border:0;"></a></td>
+   <td width="33%" style="padding:0 4px;"><a href="https://nina.instynct.ch"><img src="https://nina.instynct.ch/mail/m3.jpg" width="180" alt="Bike" style="display:block;width:100%;height:auto;border-radius:14px;border:0;"></a></td>
+  </tr></table>
+ </td></tr>
+
+ <tr><td style="padding:26px 30px 0 30px;background-color:#121212;font-size:16px;line-height:26px;color:#ece8e2;" bgcolor="#121212">
+  <p style="margin:0 0 18px 0;">Hi <span data-f="name">[Name]</span>,</p>
+  <p style="margin:0 0 22px 0;">I'm Nina, a Swiss student who spends her days between Muay Thai, calisthenics, the gym and my bike.</p>
+ </td></tr>
+
+ <tr><td style="padding:0 30px;background-color:#121212;" bgcolor="#121212">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+   <td style="padding:20px 22px;background-color:#1b1b1b;border:1px solid #2b2b2b;border-radius:16px;font-size:21px;line-height:30px;font-weight:700;font-style:italic;color:#ece8e2;text-align:center;" bgcolor="#1b1b1b">closing the gap between who I am and who I could be.</td>
+  </tr></table>
+ </td></tr>
+
+ <tr><td style="padding:22px 30px 0 30px;background-color:#121212;font-size:16px;line-height:26px;color:#ece8e2;" bgcolor="#121212">
+  <p style="margin:0 0 18px 0;">That line is what my content is built on, and it's what my audience is chasing too. They don't just watch, they follow the same instynct towards the version of themselves they could be.</p>
+  <p style="margin:0 0 26px 0;">That's where I see <span data-f="brand">[Brand Name]</span>. Your <span data-f="product">[product]</span> would fit naturally into that journey, for example <span data-f="idea">[idea]</span>.</p>
+ </td></tr>
+
+ <tr><td style="padding:0 30px;background-color:#121212;" bgcolor="#121212">
+  <div style="font-size:12px;line-height:18px;letter-spacing:2px;text-transform:uppercase;color:#9b968f;margin:0 0 10px 0;">The past 30 days in numbers</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+   <td width="50%" style="padding:0 5px 10px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:16px 16px;background-color:#1b1b1b;border:1px solid #2b2b2b;border-radius:16px;" bgcolor="#1b1b1b"><div style="font-size:26px;line-height:30px;font-weight:800;color:#ece8e2;" data-s="views">5.9M</div><div style="font-size:13px;line-height:18px;color:#9b968f;">views</div></td></tr></table></td>
+   <td width="50%" style="padding:0 0 10px 5px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:16px 16px;background-color:#1b1b1b;border:1px solid #2b2b2b;border-radius:16px;" bgcolor="#1b1b1b"><div style="font-size:26px;line-height:30px;font-weight:800;color:#ece8e2;" data-s="reach">3M+</div><div style="font-size:13px;line-height:18px;color:#9b968f;">people reached</div></td></tr></table></td>
+  </tr><tr>
+   <td width="50%" style="padding:0 5px 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:16px 16px;background-color:#1b1b1b;border:1px solid #2b2b2b;border-radius:16px;" bgcolor="#1b1b1b"><div style="font-size:26px;line-height:30px;font-weight:800;color:#ece8e2;" data-s="reel">~100k</div><div style="font-size:13px;line-height:18px;color:#9b968f;">average views per reel</div></td></tr></table></td>
+   <td width="50%" style="padding:0 0 0 5px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:16px 16px;background-color:#1b1b1b;border:1px solid #2b2b2b;border-radius:16px;" bgcolor="#1b1b1b"><div style="font-size:26px;line-height:30px;font-weight:800;color:#ece8e2;" data-s="fol">65k+</div><div style="font-size:13px;line-height:18px;color:#9b968f;">followers on Instagram &amp; TikTok</div></td></tr></table></td>
+  </tr></table>
+ </td></tr>
+
+ <tr><td style="padding:22px 30px 0 30px;background-color:#121212;font-size:16px;line-height:26px;color:#ece8e2;" bgcolor="#121212">
+  <p style="margin:0 0 18px 0;">My content reached <span data-t="reach">over 3 million</span> people and was viewed <span data-t="views">5.9 million</span> times, with my reels averaging <span data-t="reel">around 100k</span> views each. Across Instagram and TikTok, <span data-t="fol">more than 65k</span> people follow along, most of them between 18 and 34.</p>
+  <p style="margin:0 0 22px 0;">You'll find content examples, audience insights and partnership options in my media kit:</p>
+ </td></tr>
+
+ <tr><td align="center" style="padding:0 30px 8px 30px;background-color:#121212;" bgcolor="#121212">
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr>
+   <td align="center" bgcolor="#ece8e2" style="background-color:#ece8e2;border-radius:14px;"><a href="https://nina.instynct.ch" style="display:inline-block;padding:15px 30px;font-family:'Inter Tight',Helvetica,Arial,sans-serif;font-size:16px;line-height:20px;font-weight:700;color:#121212;text-decoration:none;border-radius:14px;">View my media kit &rarr;</a></td>
+  </tr></table>
+  <div style="font-size:13px;line-height:20px;margin-top:10px;"><a href="https://nina.instynct.ch" style="color:#9b968f;text-decoration:none;">nina.instynct.ch</a></div>
+ </td></tr>
+
+ <tr><td style="padding:24px 30px 0 30px;background-color:#121212;font-size:16px;line-height:26px;color:#ece8e2;" bgcolor="#121212">
+  <p style="margin:0 0 22px 0;">I'd love to hear what you have planned and put together something that feels right for both of us.</p>
+  <p style="margin:0;">Best,<br><b>Nina</b></p>
+ </td></tr>
+
+ <tr><td style="padding:22px 30px 30px 30px;background-color:#121212;border-radius:0 0 22px 22px;" bgcolor="#121212">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #2b2b2b;padding-top:18px;font-size:13px;line-height:22px;color:#9b968f;">
+   <a href="https://www.instagram.com/nina.instynct" style="color:#ece8e2;text-decoration:none;font-weight:600;">Instagram</a> &nbsp;·&nbsp;
+   <a href="https://www.tiktok.com/@nina.muaythai" style="color:#ece8e2;text-decoration:none;font-weight:600;">TikTok Muay Thai</a> &nbsp;·&nbsp;
+   <a href="https://www.tiktok.com/@nina.instynct" style="color:#ece8e2;text-decoration:none;font-weight:600;">TikTok Bike &amp; Gym</a><br>
+   <a href="mailto:nina@instynct.ch" style="color:#9b968f;text-decoration:none;">nina@instynct.ch</a> &nbsp;·&nbsp; <a href="https://nina.instynct.ch" style="color:#9b968f;text-decoration:none;">nina.instynct.ch</a>
+  </td></tr></table>
+ </td></tr>
+</table>
+</div>
+<!-- ===== MAIL END ===== -->
+
+<script>
+(function(){
+ var $=function(s){return document.querySelector(s)};
+ var F={brand:'[Brand Name]',name:'[Name]',product:'[product]',idea:'[idea]'};
+ function val(k){var e=$('#f-'+k);var v=e.value.trim();if(k==='idea')v=v.replace(/[.\s]+$/,'');return v}
+ function render(){
+  Object.keys(F).forEach(function(k){
+   var v=val(k);document.querySelectorAll('[data-f="'+k+'"]').forEach(function(s){s.textContent=v||F[k];s.className=v?'':'ph'});
+  });
+  $('#subject').textContent='Collab idea for '+(val('brand')||'[Brand Name]')+' × nina.instynct';
+ }
+ ['brand','name','product','idea'].forEach(function(k){$('#f-'+k).addEventListener('input',render)});
+ render();
+
+ // live numbers from the media kit
+ fetch('../data.json?v='+Date.now()).then(function(r){return r.json()}).then(function(d){
+  var ig=d.instagram||{},a=d.avg||{};
+  var fol=(ig.followers||0)+(d.tiktok||[]).reduce(function(s,t){return s+(t.followers||0)},0);
+  function set(k,box,txt){if(!txt)return;var b=document.querySelector('[data-s="'+k+'"]'),t=document.querySelector('[data-t="'+k+'"]');if(b)b.textContent=box;if(t)t.textContent=txt}
+  if(ig.views30){var m=Math.round(ig.views30/1e5)/10;set('views',m+'M',m+' million')}
+  if(ig.reach30){var r=Math.floor(ig.reach30/1e6);if(r>=1)set('reach',r+'M+','over '+r+' million')}
+  if(a.reelViews){var k=Math.round(a.reelViews/1e4)*10;set('reel','~'+k+'k','around '+k+'k')}
+  if(fol){var f=Math.floor(fol/1e3);set('fol',f+'k+','more than '+f+'k')}
+ }).catch(function(){});
+
+ function flash(t){$('#msg').textContent=t;clearTimeout(flash.t);flash.t=setTimeout(function(){$('#msg').textContent=''},4000)}
+ function selectCopy(el){
+  var r=document.createRange();r.selectNode(el);var s=getSelection();s.removeAllRanges();s.addRange(r);
+  var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  s.removeAllRanges();return ok;
+ }
+ function cleanHTML(){
+  var c=$('#mail').cloneNode(true);
+  c.querySelectorAll('.ph').forEach(function(s){s.removeAttribute('class')});
+  c.querySelectorAll('[data-f],[data-s],[data-t]').forEach(function(s){s.removeAttribute('data-f');s.removeAttribute('data-s');s.removeAttribute('data-t')});
+  return c;
+ }
+ $('#copyMail').addEventListener('click',function(){
+  var c=cleanHTML(),html=c.innerHTML,txt=c.innerText;
+  if(navigator.clipboard&&window.ClipboardItem){
+   navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([txt],{type:'text/plain'})})])
+    .then(function(){flash('Mail copied. Now paste it into a new e-mail.')})
+    .catch(function(){flash(selectCopy($('#mail'))?'Mail copied. Now paste it into a new e-mail.':'Copy failed. Select the preview by hand and copy.')});
+  }else{flash(selectCopy($('#mail'))?'Mail copied. Now paste it into a new e-mail.':'Copy failed. Select the preview by hand and copy.')}
+ });
+ $('#copySubj').addEventListener('click',function(){
+  var t=$('#subject').textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){flash('Subject copied.')}).catch(function(){selectCopy($('#subject'));flash('Subject copied.')});
+ });
+})();
+</script>
+</body>
+</html>
