@@ -103,7 +103,7 @@ if (wanted.length) {
     if (album && !src) { const ch = await safe(() => get('/' + m.id + '/children', { fields: 'media_url,thumbnail_url' })); src = ch?.data?.[0]?.thumbnail_url || ch?.data?.[0]?.media_url; }
     let thumb = null;
     if (src) { const r = await fetch(src).catch(() => null); if (r?.ok) { await writeFile(`img/content/${sc}.jpg`, Buffer.from(await r.arrayBuffer())); thumb = `img/content/${sc}.jpg`; } }
-    out.push({ type, url: m.permalink, thumb, date: m.timestamp?.slice(0, 10), album, ...st });
+    out.push({ type: isReel ? 'reel' : 'post', mediaType: m.media_type, url: m.permalink, thumb, date: m.timestamp?.slice(0, 10), album, ...st });
   }
   data.content = out;
   console.log('Beispiel-Content:', out.length, 'von', wanted.length);
