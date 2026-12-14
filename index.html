@@ -95,10 +95,10 @@ section.band{position:relative;isolation:isolate}.sfog{position:absolute;left:0;
 #intro{position:fixed;inset:0;z-index:1000;background:#0a0a0a;display:grid;place-items:center;overflow:hidden}
 #intro.out{-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--r,0%),#000 calc(var(--r,0%) + 18%));mask-image:radial-gradient(circle at 50% 50%,transparent var(--r,0%),#000 calc(var(--r,0%) + 18%))}
 #intro .iw{display:flex;flex-direction:column;align-items:center;gap:38px;position:relative;z-index:2;transition:opacity .4s,filter .4s}
-#intro .word{font-weight:800;font-size:clamp(46px,11vw,170px);letter-spacing:.14em;margin-right:-.14em;line-height:1;display:flex}
+#intro .word{font-weight:800;font-size:clamp(28px,6.6vw,104px);letter-spacing:.1em;margin-right:-.1em;line-height:1;display:flex;white-space:nowrap}#intro .word span.sp{width:.32em}
 #intro .word span{display:inline-block;opacity:0;filter:blur(18px);transform:translateY(18px) scale(1.08);transition:opacity .8s cubic-bezier(.2,.7,.2,1),filter .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 #intro .word span.in{opacity:1;filter:blur(0);transform:none}
-#intro .isub{margin-top:-14px;font-weight:400;font-size:clamp(16px,2.2vw,26px);letter-spacing:.32em;text-transform:uppercase;color:var(--soft);opacity:0;filter:blur(8px);transition:opacity .8s,filter .8s}#intro .isub.in{opacity:1;filter:none}
+#intro .isub{margin-top:-14px;font-weight:400;font-size:clamp(16px,2.2vw,26px);letter-spacing:.22em;text-transform:none;color:var(--soft);opacity:0;filter:blur(8px);transition:opacity .8s,filter .8s}#intro .isub.in{opacity:1;filter:none}
 #intro .ent{font:600 15px/1 inherit;letter-spacing:.32em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:16px 34px 16px 40px;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s,background .3s,color .3s}
 #intro .ent.in{opacity:1;transform:none}#intro .ent:hover{background:var(--ink);color:#0a0a0a}
 #intro .fog{position:absolute;left:0;right:0;z-index:1;pointer-events:none;background-repeat:repeat-x;opacity:0;transition:opacity 1.8s ease}
@@ -255,31 +255,31 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
 </style>
 </head>
 <body>
-<div id="intro" aria-label="Intro"><div class="fog a"></div><div class="fog b"></div><button class="skip" type="button">Skip intro</button><div class="iw"><div class="word" aria-label="INSTYNCT"></div><div class="isub">Nina’s Media Kit</div><button class="ent" type="button">Enter</button></div></div>
+<div id="intro" aria-label="Intro"><div class="fog a"></div><div class="fog b"></div><button class="skip" type="button">Skip intro</button><div class="iw"><div class="word" aria-label="Nina’s Media Kit"></div><div class="isub">follow your instynct</div><button class="ent" type="button">Enter</button></div></div>
 <script>
 /* Intro: INSTYNCT erscheint, Enter, Fotoblitze, Auflösung von innen nach aussen. Innerhalb derselben Sitzung nur einmal. */
 (()=>{const el=document.getElementById('intro');if(!el)return;const bail=()=>{try{el.remove()}catch(e){}document.documentElement.classList.remove('intro-lock')};window.addEventListener('error',bail,{once:true});setTimeout(()=>{if(document.body.contains(el)&&!el.querySelector('.word span.in'))bail()},4000);try{
 let seen=false;try{seen=sessionStorage.getItem('intro')==='1'}catch(e){}
 if(seen){el.remove();return}
 document.documentElement.classList.add('intro-lock');
-const w=el.querySelector('.word');[...'INSTYNCT'].forEach(ch=>{const s=document.createElement('span');s.textContent=ch;w.appendChild(s)});
+const w=el.querySelector('.word');[...'NINA’S MEDIA KIT'].forEach(ch=>{const s=document.createElement('span');if(ch===' ')s.className='sp';else s.textContent=ch;w.appendChild(s)});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const fg=[...el.querySelectorAll('.fog')];fg.forEach(f=>requestAnimationFrame(()=>f.classList.add('in')));{const ft0=performance.now();const fl=now=>{if(!document.body.contains(el))return;const t=(now-ft0)/1000,h=innerHeight/100;if(fg[0])fg[0].style.backgroundPosition=`${-(t/50*152*h)%(152*h)}px 0`;if(fg[1])fg[1].style.backgroundPosition=`${(t/34*112*h)%(112*h)}px 0`;requestAnimationFrame(fl)};requestAnimationFrame(fl)}const sp=[...w.children];requestAnimationFrame(()=>sp.forEach((s,i)=>setTimeout(()=>s.classList.add('in'),200+i*100)));
-const ent=el.querySelector('.ent'),sub=el.querySelector('.isub');setTimeout(()=>sub.classList.add('in'),200+sp.length*100+200);setTimeout(()=>ent.classList.add('in'),200+sp.length*100+700);
+const fg=[...el.querySelectorAll('.fog')];fg.forEach(f=>requestAnimationFrame(()=>f.classList.add('in')));{const ft0=performance.now();const fl=now=>{if(!document.body.contains(el))return;const t=(now-ft0)/1000,h=innerHeight/100;if(fg[0])fg[0].style.backgroundPosition=`${-(t/50*152*h)%(152*h)}px 0`;if(fg[1])fg[1].style.backgroundPosition=`${(t/34*112*h)%(112*h)}px 0`;requestAnimationFrame(fl)};requestAnimationFrame(fl)}const sp=[...w.children];requestAnimationFrame(()=>sp.forEach((s,i)=>setTimeout(()=>s.classList.add('in'),200+i*70)));
+const ent=el.querySelector('.ent'),sub=el.querySelector('.isub');setTimeout(()=>sub.classList.add('in'),200+sp.length*70+200);setTimeout(()=>ent.classList.add('in'),200+sp.length*70+700);
 let busy=false;
 /* Übergang: Nebel wird dichter, dann lichtet er sich und die Seite erscheint (per JS, iPad-tauglich) */
 const reveal=async()=>{const mk=(img,sz,op)=>{const d=document.createElement('div');d.style.cssText=`position:absolute;inset:-15%;z-index:4;pointer-events:none;opacity:0;background-image:url(${img}),url(${img});background-repeat:repeat;background-size:auto ${sz}%;background-position:0 0,40% 55%;will-change:opacity,transform`;d.dataset.op=op;el.appendChild(d);return d};
  const base=document.createElement('div');base.style.cssText='position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(120% 90% at 50% 50%,#3b3b3b,#222 60%,#151515)';el.appendChild(base);
  const L=[mk('img/fog1.webp',55,1),mk('img/fog2.webp',42,.85),mk('img/fog1.webp',80,.7)],fg=[...el.querySelectorAll('.fog')];
- const t0=performance.now(),A=950,B=1100,sm=x=>x*x*(3-2*x);
- await new Promise(res=>{const f=now=>{const t=now-t0,ta=Math.min(1,t/A),tb=Math.max(0,Math.min(1,(t-A)/B)),a=sm(ta),b=sm(tb);
+ const t0=performance.now(),A=900,O=250,B=1200,sm=x=>x*x*(3-2*x);
+ await new Promise(res=>{const f=now=>{const t=now-t0,ta=Math.min(1,t/A),tb=Math.max(0,Math.min(1,(t-A+O)/B)),a=sm(ta),b=sm(tb);
   base.style.opacity=String(a*(1-b));
   L.forEach((d,i)=>{const dir=i%2?1:-1,sc=1+.06*a+(.5+i*.15)*b,x=dir*(t/1000)*(18+i*8);d.style.opacity=String(+d.dataset.op*a*(1-b));d.style.transform=`translate(${x+dir*b*120}px,${-b*30*(i-1)}px) scale(${sc})`});
   fg.forEach(x=>{x.style.opacity=String((x.classList.contains('b')?.2:.38)*(1+1.4*a)*(1-b))});
-  if(ta>=1&&el.style.background!=='transparent')el.style.background='transparent';
-  t<A+B?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
+  el.style.background=`rgba(10,10,10,${1-b})`;
+  t<A-O+B?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
  el.remove();document.documentElement.classList.remove('intro-lock');try{sessionStorage.setItem('intro','1')}catch(e){}};
-const go=async()=>{if(busy)return;busy=true;const iw=el.querySelector('.iw');iw.style.transition='opacity .6s,filter .6s,transform .6s';iw.style.opacity='0';iw.style.filter='blur(12px)';iw.style.transform='scale(1.06)';await wait(350);await reveal()};
+const go=async()=>{if(busy)return;busy=true;const iw=el.querySelector('.iw');iw.style.transition='opacity .6s,filter .6s,transform .6s';iw.style.opacity='0';iw.style.filter='blur(12px)';iw.style.transform='scale(1.06)';reveal()};
 ent.addEventListener('click',go);
 el.querySelector('.skip').addEventListener('click',()=>{busy=true;reveal()});
 }catch(e){bail()}})();
