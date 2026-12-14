@@ -101,7 +101,7 @@ section.band{position:relative;isolation:isolate}.sfog{position:absolute;left:0;
 #intro .isub{margin-top:-14px;font-weight:400;font-size:clamp(16px,2.2vw,26px);letter-spacing:.22em;text-transform:none;color:var(--soft);opacity:0;filter:blur(8px);transition:opacity .8s,filter .8s}#intro .isub.in{opacity:1;filter:none}
 #intro .ent{font:600 15px/1 inherit;letter-spacing:.32em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:16px 34px 16px 40px;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s,background .3s,color .3s}
 #intro .ent.in{opacity:1;transform:none}#intro .ent:hover{background:var(--ink);color:#0a0a0a}
-#intro .fog{position:absolute;left:0;right:0;z-index:1;pointer-events:none;background-repeat:repeat-x;opacity:0;transition:opacity 1.8s ease}
+#intro .fog{position:absolute;left:0;right:-152vh;will-change:transform;z-index:1;pointer-events:none;background-repeat:repeat-x;opacity:0;transition:opacity 1.8s ease}
 #intro .fog.in{opacity:1}
 #intro .fog.a{top:12vh;height:76vh;background-image:url(img/fog1.webp);background-size:152vh 100%}
 #intro .fog.b{top:22vh;height:56vh;background-image:url(img/fog2.webp);background-size:112vh 100%;z-index:3}
@@ -110,7 +110,7 @@ section.band{position:relative;isolation:isolate}.sfog{position:absolute;left:0;
 #intro .ifl{position:absolute;inset:0;z-index:1;background-size:cover;background-position:center;opacity:0;transform:scale(1.12);filter:grayscale(.3) brightness(.75)}
 #intro .ifl.on{opacity:1;transform:scale(1);transition:opacity .09s,transform .5s ease-out}
 #intro.out .ifl.last{transition:transform 1.4s ease-out,filter 1.4s ease-out;transform:scale(1.25);filter:grayscale(.3) brightness(.75) blur(14px)}
-html.intro-lock,html.intro-lock body{overflow:hidden}
+html.intro-lock,html.intro-lock body{overflow:hidden}html.intro-lock .hero{transform:scale(1.3);opacity:.4;transform-origin:50% 40%;will-change:transform,opacity}
 /* filmstrip */
 .strip{overflow:hidden;padding-block:8px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .strip div{display:flex;gap:12px;width:max-content;animation:slide 60s linear infinite}
@@ -264,24 +264,34 @@ if(seen){el.remove();return}
 document.documentElement.classList.add('intro-lock');
 const w=el.querySelector('.word');[...'NINA’S MEDIA KIT'].forEach(ch=>{const s=document.createElement('span');if(ch===' ')s.className='sp';else s.textContent=ch;w.appendChild(s)});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const fg=[...el.querySelectorAll('.fog')];fg.forEach(f=>requestAnimationFrame(()=>f.classList.add('in')));{const ft0=performance.now();const fl=now=>{if(!document.body.contains(el))return;const t=(now-ft0)/1000,h=innerHeight/100;if(fg[0])fg[0].style.backgroundPosition=`${-(t/50*152*h)%(152*h)}px 0`;if(fg[1])fg[1].style.backgroundPosition=`${(t/34*112*h)%(112*h)}px 0`;requestAnimationFrame(fl)};requestAnimationFrame(fl)}const sp=[...w.children];requestAnimationFrame(()=>sp.forEach((s,i)=>setTimeout(()=>s.classList.add('in'),180)));
+const fg=[...el.querySelectorAll('.fog')];fg.forEach(f=>requestAnimationFrame(()=>f.classList.add('in')));{const ft0=performance.now();const fl=now=>{if(!document.body.contains(el))return;const t=(now-ft0)/1000,h=innerHeight/100;if(fg[0])fg[0].style.transform=`translate3d(${-(t/50*152*h)%(152*h)}px,0,0)`;if(fg[1])fg[1].style.transform=`translate3d(${-(152*h)+(t/34*112*h)%(112*h)}px,0,0)`;requestAnimationFrame(fl)};requestAnimationFrame(fl)}const sp=[...w.children];requestAnimationFrame(()=>sp.forEach((s,i)=>setTimeout(()=>s.classList.add('in'),180)));
 const ent=el.querySelector('.ent'),sub=el.querySelector('.isub');w.querySelectorAll('span').forEach((x,i)=>{setTimeout(()=>x.classList.add('gl'),490+i*32);setTimeout(()=>x.classList.remove('gl'),740+i*32)});setTimeout(()=>sub.classList.add('in'),530);setTimeout(()=>ent.classList.add('in'),1000);
 let busy=false;
 /* Übergang: Nebel wird dichter, dann lichtet er sich und die Seite erscheint (per JS, iPad-tauglich) */
-const reveal=async()=>{const mk=(img,sz,op)=>{const d=document.createElement('div');d.style.cssText=`position:absolute;inset:-15%;z-index:4;pointer-events:none;opacity:0;background-image:url(${img}),url(${img});background-repeat:repeat;background-size:auto ${sz}%;background-position:0 0,40% 55%;will-change:opacity,transform`;d.dataset.op=op;el.appendChild(d);return d};
- const base=document.createElement('div');base.style.cssText='position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(120% 90% at 50% 50%,#3b3b3b,#222 60%,#151515)';el.appendChild(base);
- const L=[mk('img/fog1.webp',55,1),mk('img/fog2.webp',42,.85),mk('img/fog1.webp',80,.7)],fg=[...el.querySelectorAll('.fog')];
- const t0=performance.now(),A=690,O=195,B=940,sm=x=>x*x*(3-2*x);
- await new Promise(res=>{const f=now=>{const t=now-t0,ta=Math.min(1,t/A),tb=Math.max(0,Math.min(1,(t-A+O)/B)),a=sm(ta),b=sm(tb);
-  base.style.opacity=String(a*(1-b));
-  L.forEach((d,i)=>{const dir=i%2?1:-1,sc=1+.06*a+(.5+i*.15)*b,x=dir*(t/1000)*(18+i*8);d.style.opacity=String(+d.dataset.op*a*(1-b));d.style.transform=`translate(${x+dir*b*120}px,${-b*30*(i-1)}px) scale(${sc})`});
-  fg.forEach(x=>{x.style.opacity=String((x.classList.contains('b')?.2:.38)*(1+1.4*a)*(1-b))});
-  el.style.background=`rgba(10,10,10,${1-b})`;
-  t<A-O+B?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
- el.remove();document.documentElement.classList.remove('intro-lock');try{sessionStorage.setItem('intro','1')}catch(e){}};
-const go=async()=>{if(busy)return;busy=true;const iw=el.querySelector('.iw');iw.style.transition='opacity .6s,filter .6s,transform .6s';iw.style.opacity='0';iw.style.filter='blur(12px)';iw.style.transform='scale(1.06)';reveal()};
+/* Übergang (Ninas Wahl 14.12.): man zoomt durch ein angedeutetes Fenster in die Seite. Nur transform/opacity, Ebenen vorab erzeugt (iPad-flüssig). */
+const P=['t','b','l','r'].map(k=>{const d=document.createElement('div');d.style.cssText='position:absolute;left:0;top:0;width:100vw;height:100vh;background:#0a0a0a;z-index:0;pointer-events:none;will-change:transform;transform:translate3d(0,0,0)';el.appendChild(d);return d});
+const fr=document.createElement('div');fr.style.cssText='position:absolute;left:0;top:0;width:100vw;height:100vh;z-index:2;pointer-events:none;opacity:0;will-change:transform,opacity;box-sizing:border-box;border:1.5px solid rgba(255,255,255,.55);border-radius:18px;box-shadow:0 0 40px rgba(255,255,255,.12),inset 0 0 40px rgba(255,255,255,.08)';fr.innerHTML='<i style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.22)"></i><i style="position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(255,255,255,.22)"></i>';el.appendChild(fr);
+const reveal=async()=>{
+ const hero=document.querySelector('.hero');
+ const fg=[...el.querySelectorAll('.fog')],iw=el.querySelector('.iw');const vw=innerWidth,vh=innerHeight;
+ el.style.background='transparent';
+ const T=1350,eo=x=>1-Math.pow(1-x,3),ei=x=>x*x*x,eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,t0=performance.now();
+ await new Promise(res=>{const f=now=>{const u=Math.min(1,(now-t0)/T);
+  /* Fenster: öffnet sich (0-30 %), dann fliegt man hindurch */
+  const sc=u<.3?.34*eo(u/.3):.34+1.06*ei((u-.3)/.7);
+  const w=vw*sc,h=vh*sc,L=(vw-w)/2,Tp=(vh-h)/2;
+  P[0].style.transform=`translate3d(0,${Tp-vh+1}px,0)`;P[1].style.transform=`translate3d(0,${Tp+h-1}px,0)`;
+  P[2].style.transform=`translate3d(${L-vw+1}px,0,0)`;P[3].style.transform=`translate3d(${L+w-1}px,0,0)`;
+  fr.style.transform=`translate3d(${L}px,${Tp}px,0) scale(${Math.max(sc,.001)})`;fr.style.transformOrigin='0 0';
+  fr.style.opacity=String(Math.min(1,u/.15)*(1-Math.max(0,(u-.55)/.45)));
+  if(iw){iw.style.transform=`scale(${1+2.2*eio(Math.min(1,u/.7))})`;iw.style.opacity=String(1-Math.min(1,u/.45))}
+  fg.forEach((x,k)=>{x.style.opacity=String((k?.2:.38)*(1-eo(Math.min(1,u/.8))))});
+  if(hero){hero.style.transform=`scale(${1.3-.3*eo(u)})`;hero.style.opacity=String(.4+.6*eo(u))}
+  u<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
+ el.remove();document.documentElement.classList.remove('intro-lock');if(hero){hero.style.transform='';hero.style.opacity=''}try{sessionStorage.setItem('intro','1')}catch(e){}};
+const go=()=>{if(busy)return;busy=true;const iw=el.querySelector('.iw');iw.style.transition='none';reveal()};
 ent.addEventListener('click',go);
-el.querySelector('.skip').addEventListener('click',()=>{busy=true;reveal()});
+el.querySelector('.skip').addEventListener('click',go);
 }catch(e){bail()}})();
 </script>
 <nav><a class="me" href="#top"><img src="img/avatar2.jpg" alt="">nina.instynct</a><div><a href="#about">About</a><a href="#reach">Reach</a><a href="#audience">Audience</a><a href="#content">Content</a><a href="#work">Partnerships</a><a href="#brands">Brands</a><a href="#contact">Contact</a><a href="Collaboration-request-with-nina.instynct.pdf?v=4" target="_blank" rel="noopener">Request form</a></div></nav>
