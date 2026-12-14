@@ -49,8 +49,8 @@ nav div a{color:var(--soft);text-decoration:none;font-weight:500;font-size:15px;
 nav div a:hover{color:var(--ink)}
 
 /* hero: rotating 3D ring of photos */
-.hero{position:relative;overflow:hidden;isolation:isolate;padding-block:clamp(40px,6vw,80px) clamp(40px,6vw,72px);text-align:center}
-.stage{height:clamp(300px,40vw,440px);perspective:1400px;display:grid;place-items:center;margin-bottom:-40px}
+.hero{position:relative;overflow:hidden;isolation:isolate;padding-block:clamp(14px,2.2vw,30px) clamp(40px,6vw,72px);text-align:center}
+.stage{height:clamp(280px,36vw,400px);margin-top:clamp(-70px,-5.5vw,-24px);perspective:1400px;display:grid;place-items:center;margin-bottom:-40px}
 .ring{position:relative;width:var(--w);height:calc(var(--w)*1.3);transform-style:preserve-3d;transform:rotateX(-6deg);will-change:transform;--w:clamp(110px,13vw,170px);--n:18;--z:3}
 .ring figure{position:absolute;inset:0;margin:0;border-radius:14px;overflow:hidden;transform:rotateY(calc(var(--i)*360deg/var(--n))) translateZ(calc(var(--w)*var(--z)));backface-visibility:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55);background:#000}
 .ring img,.ring video{width:100%;height:100%;object-fit:cover;display:block;animation:kb 16s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-2s)}
