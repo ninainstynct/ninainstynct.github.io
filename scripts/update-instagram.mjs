@@ -107,6 +107,9 @@ if (wanted.length) {
     if (album && !src) { const ch = await safe(() => get('/' + m.id + '/children', { fields: 'media_url,thumbnail_url' })); src = ch?.data?.[0]?.thumbnail_url || ch?.data?.[0]?.media_url; }
     let thumb = null;
     if (src) { const r = await fetch(src).catch(() => null); if (r?.ok) { await writeFile(`img/content/${sc}.jpg`, Buffer.from(await r.arrayBuffer())); thumb = `img/content/${sc}.jpg`; } }
+    // Ohne media_url (z. B. Musikrechte) ein vorhandenes, von Hand abgelegtes Vorschaubild behalten
+    if (!thumb && existsSync(`img/content/${sc}.jpg`)) { thumb = `img/content/${sc}.jpg`; console.log('Vorschaubild von Hand:', sc); }
+    if (!thumb) console.log('WARNUNG kein Vorschaubild:', sc, m.permalink);
     // Reel-Video einmalig herunterladen und verkleinern (media_url läuft ab, darum Kopie im Repo)
     let video = null;
     if (isReel && m.media_type === 'VIDEO') {
