@@ -169,6 +169,8 @@ h3.sub{font-size:22px;margin:0}
 .cpost .dt{position:absolute;z-index:2;top:12px;right:12px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(10,10,10,.6);border:1px solid rgba(255,255,255,.15);color:#cfcac3}
 .cpost.reel{cursor:pointer}.cpost .play{position:absolute;z-index:2;left:50%;top:42%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(10,10,10,.55);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .3s}.cpost .play svg{width:22px;height:22px;fill:#fff;margin-left:3px}.cpost.reel:hover .play{transform:scale(1.08)}
 .how ol{counter-reset:h}.how li{counter-increment:h;position:relative;padding-left:34px}.how li::before{content:counter(h);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink)}.how li:first-child::before{top:1px}.how li a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.how small{display:block;margin-top:4px;font-size:13px;color:var(--soft);opacity:.8}.extra li small{font-size:13px;opacity:.75;margin-left:4px}.extra .areas li small{display:block;margin:2px 0 0}
+.phcol{display:flex;flex-direction:column;align-items:center;gap:18px}.phhint{margin:0;font-size:14px;color:var(--soft);padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(20,20,20,.6)}.phhint b{color:var(--ink)}.cdis{grid-column:1/-1;margin:4px 0 0;font-size:13px;color:var(--soft);opacity:.8}
+.ph-tabs button{font-size:14px!important}
 .cwrap{display:grid;grid-template-columns:1fr auto;gap:clamp(24px,5vw,70px);align-items:center}
 .cside{display:grid;grid-template-columns:1fr 1fr;gap:14px}.csum{background:linear-gradient(160deg,#202020,#171717);border:1px solid var(--line);border-radius:var(--r);padding:22px}.csum b{display:block;font-size:clamp(30px,4vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1}.csum span{display:block;margin-top:8px;color:var(--soft);font-size:14px}
 .phwrap{perspective:1600px;display:flex;justify-content:center}
@@ -187,7 +189,7 @@ h3.sub{font-size:22px;margin:0}
 .tile .tv{position:absolute;left:5px;bottom:4px;display:flex;align-items:center;gap:3px;font-size:11px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.8)}.tile .tv svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2.2}
 #rv .rimg{display:block;max-width:100%;max-height:min(70vh,700px);border-radius:18px}
 #rv .rst{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:14px;font-weight:700;color:#e8e4dc}#rv .rst span{display:inline-flex;align-items:center;gap:5px}#rv .rst svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
-@media(max-width:860px){.cwrap{grid-template-columns:1fr}.phwrap{order:-1}.phone{transform:rotateY(-8deg) rotateX(3deg)}}
+@media(max-width:860px){.cwrap{grid-template-columns:1fr}.phcol{order:-1}.phone{transform:rotateY(-8deg) rotateX(3deg)}}
 #rv{position:fixed;inset:0;z-index:200;background:rgba(8,8,8,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}#rv.on{display:flex}
 #rv .box{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(420px,100%)}#rv iframe{width:100%;height:min(76vh,720px);border:0;border-radius:18px;background:#fff}#rv video{display:block;max-width:100%;max-height:min(78vh,760px);width:auto;height:auto;border-radius:18px;background:#000;object-fit:contain}#rv [hidden]{display:none!important}
 #rv .bt{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}#rv .bt a,#rv .bt button{font:inherit;font-size:15px;font-weight:700;padding:11px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:#1d1d1d;color:var(--ink);text-decoration:none;cursor:pointer}#rv .bt a{background:var(--ink);color:#121212}
@@ -356,7 +358,7 @@ el.querySelector('.skip').addEventListener('click',()=>{busy=true;reveal()});
 <section class="band" id="content" hidden>
  <div class="in">
   <h2>Content</h2>
-  <p class="lbl" style="margin-top:-28px;margin-bottom:28px">Driven by <em>instynct</em>, my reels and posts show how I balance everything I love. They inspire others, especially women, to be strong, stay disciplined and chase their goals. Numbers update continuously.</p>
+  <p class="lbl" style="margin-top:-28px;margin-bottom:28px">Driven by <em>instynct</em>, my reels and posts show how I balance everything I love. They inspire others, especially women, to be strong, stay disciplined and chase their goals.</p>
   <div id="cposts"></div>
  </div>
 </section>
@@ -449,13 +451,13 @@ function render(D){
   const V=encodeURIComponent(D.generated||D.updated||''),R=C.filter(c=>c.type==='reel'),PO=C.filter(c=>c.type==='post');
   const tile=c=>`<a class="tile" href="${esc(c.url)}" target="_blank" rel="noopener" data-type="${c.type}"${c.video?` data-video="${esc(c.video)}"`:''} data-st="${esc(JSON.stringify({views:c.views,likes:c.likes,comments:c.comments,shares:c.shares,saves:c.saves}))}">${c.thumb?`<img src="${esc(c.thumb)}?v=${V}" alt="" loading="lazy">`:''}${c.type==='reel'?'<svg class="ti" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>':(c.album?'<svg class="ti" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M17 21H5a2 2 0 0 1-2-2V7"/></svg>':'')}<span class="tv"><svg viewBox="0 0 24 24">${c.type==='reel'?I.views:I.likes}</svg>${k(c.type==='reel'?c.views:c.likes)}</span></a>`;
   const bio=esc(ig.bio||'').split('\n').slice(0,2).join('<br>');
-  $('cposts').innerHTML=`<div class="cwrap"><div class="cside">${[['views','Views'],['likes','Likes'],['shares','Shares'],['saves','Saves']].map(([x,l])=>`<div class="csum"><b>${k(C.reduce((a,c)=>a+(+c[x]||0),0))}</b><span>${l} on these ${C.length} reels and posts</span></div>`).join('')}</div>
-  <div class="phwrap"><div class="phone"><div class="scr"><div class="ph-bar"><span>nina.instynct</span></div><div class="ph-scroll">
+  $('cposts').innerHTML=`<div class="cwrap"><div class="cside">${[['views','Views'],['likes','Likes'],['shares','Shares'],['saves','Saves']].map(([x,l])=>`<div class="csum"><b>${k(C.reduce((a,c)=>a+(+c[x]||0),0))}</b><span>${l} on these ${C.length} reels and posts</span></div>`).join('')}<p class="cdis">Numbers are updated automatically once a day, so they may differ slightly from the live figures on Instagram.</p></div>
+  <div class="phcol"><p class="phhint">Tap to watch the reels here · switch to <b>Posts</b> in the phone</p><div class="phwrap"><div class="phone"><div class="scr"><div class="ph-bar"><span>nina.instynct</span></div><div class="ph-scroll">
   <div class="ph-prof"><img src="img/avatar2.jpg" alt="" class="ava"><div class="ph-n"><div><b>${k(ig.posts)}</b><span>posts</span></div><div><b>${k(ig.followers)}</b><span>followers</span></div><div><b>${k(ig.views30)}</b><span>views (30d)</span></div></div></div>
   <div class="ph-bio"><b>${esc(ig.name||'Nina')}</b><br>${bio}</div>
   <div class="ph-tabs"><button type="button" class="on" data-t="reel">Reels</button><button type="button" data-t="post">Posts</button></div>
   <div class="ph-grid" data-show="reel">${R.map(tile).join('')}${PO.map(tile).join('')}</div>
-  </div></div></div></div></div>`;
+  </div></div></div></div></div></div>`;
   const cp=$('cposts');cp.querySelectorAll('.ph-tabs button').forEach(b=>b.onclick=()=>{cp.querySelectorAll('.ph-tabs button').forEach(x=>x.classList.toggle('on',x===b));cp.querySelector('.ph-grid').dataset.show=b.dataset.t;cp.querySelector('.ph-scroll').scrollTo({top:cp.querySelector('.ph-tabs').offsetTop-4,behavior:'smooth'})});
   cp.addEventListener('click',e=>{const a=e.target.closest('a.tile');if(!a)return;e.preventDefault();const rv=$('rv'),vd=rv.querySelector('video'),fr=rv.querySelector('iframe'),im=rv.querySelector('img.rimg'),stl=rv.querySelector('.rst');rv.querySelector('a').href=a.href;
    let st={};try{st=JSON.parse(a.dataset.st)}catch(_){}stl.innerHTML=['views','likes','comments','shares','saves'].filter(x=>st[x]!=null).map(x=>`<span><svg viewBox="0 0 24 24">${I[x]}</svg>${k(st[x])}</span>`).join('');
