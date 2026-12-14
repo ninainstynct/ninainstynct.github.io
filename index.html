@@ -113,7 +113,7 @@ section.band{position:relative;isolation:isolate}.sfog{position:absolute;left:0;
 html.intro-lock,html.intro-lock body{overflow:hidden}html.intro-lock .hero{transform:scale(1.3);opacity:.4;transform-origin:50% 40%;will-change:transform,opacity}
 /* filmstrip */
 .strip{overflow:hidden;padding-block:8px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.strip div{display:flex;gap:12px;width:max-content;animation:slide 60s linear infinite}
+.strip div{display:flex;gap:12px;width:max-content;will-change:transform}.strip{touch-action:pan-y;cursor:grab}.strip img{cursor:zoom-in;-webkit-user-drag:none;user-select:none}
 .strip img{height:clamp(180px,22vw,260px);aspect-ratio:4/5;object-fit:cover;border-radius:12px}
 @keyframes slide{to{transform:translateX(-50%)}}
 
@@ -252,6 +252,7 @@ h3.sub{font-size:22px;margin:0}
 footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring img,.strip div,.bar i,.fade,.cbg,.fl,.apic img,.arr{animation:none}.fade.f1{display:none}.tilt{transform:none!important}}
+#zoom{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:rgba(8,8,8,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background .35s,backdrop-filter .35s,-webkit-backdrop-filter .35s;cursor:zoom-out;padding:4vh 4vw}#zoom.on{background:rgba(8,8,8,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}#zoom img{max-width:92vw;max-height:88vh;width:auto;height:auto;border-radius:18px;box-shadow:0 40px 100px rgba(0,0,0,.7);transform:scale(.6);opacity:0;transition:transform .45s cubic-bezier(.2,1.2,.3,1),opacity .3s}#zoom.on img{transform:none;opacity:1}#zoom img.round{border-radius:50%;width:min(70vw,70vh);height:min(70vw,70vh);object-fit:cover}#zoom .zx{position:absolute;top:18px;right:20px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(20,20,20,.6);color:#fff;font-size:20px;line-height:1;cursor:pointer}
 </style>
 </head>
 <body>
@@ -293,6 +294,11 @@ const go=()=>{if(busy)return;busy=true;const iw=el.querySelector('.iw');iw.style
 ent.addEventListener('click',go);
 el.querySelector('.skip').addEventListener('click',go);
 }catch(e){bail()}})();
+</script>
+<script>
+/* Bild-Lightbox: ploppt nach vorne, Hintergrund unscharf */
+function zoomImg(src,round){let z=document.getElementById('zoom');if(z)z.remove();z=document.createElement('div');z.id='zoom';z.innerHTML='<img alt=""><button class="zx" type="button" aria-label="Close">×</button>';const im=z.querySelector('img');if(round)im.className='round';const show=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>z.classList.add('on')));im.onload=show;im.src=src.replace(/\?.*$/,'');document.body.appendChild(z);if(im.complete)show();
+ const close=()=>{z.classList.remove('on');setTimeout(()=>z.remove(),380);removeEventListener('keydown',k)};const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);z.addEventListener('click',close)}
 </script>
 <nav><a class="me" href="#top"><img src="img/avatar2.jpg" alt="">nina.instynct</a><div><a href="#about">About</a><a href="#reach">Reach</a><a href="#audience">Audience</a><a href="#content">Content</a><a href="#work">Partnerships</a><a href="#brands">Brands</a><a href="#contact">Contact</a><a href="Collaboration-request-with-nina.instynct.pdf?v=4" target="_blank" rel="noopener">Request form</a></div></nav>
 
@@ -435,7 +441,17 @@ $('ring').innerHTML=IMGS.map((s,i)=>`<figure style="--i:${i}"><img src="img/${s}
 /* Hero-Nebel driftet per JS (läuft auch bei 'Bewegung reduzieren') */
 {const fa=document.querySelector('.hfog.a'),fb=document.querySelector('.hfog.b'),t0=performance.now();const f=now=>{const t=(now-t0)/1000;if(fa){const w=fa.offsetHeight*2;fa.style.backgroundPosition=`${-(t*w/60)%w}px 0`}if(fb){const w=fb.offsetHeight*2;fb.style.backgroundPosition=`${(t*w/42)%w}px 0`}requestAnimationFrame(f)};requestAnimationFrame(f)}
 /* Ring dreht sich per JS stetig weiter (72 s pro Runde), unabhängig von Hover, Tippen oder 'Bewegung reduzieren' */
-{const r=$('ring'),t0=performance.now();const f=now=>{r.style.transform=`rotateX(-6deg) rotateY(${-((now-t0)/72000*360)%360}deg)`;requestAnimationFrame(f)};requestAnimationFrame(f)}
+{const r=$('ring'),st=r.parentElement;let off=0,vel=0,drag=null,last=performance.now(),base=0;
+const f=now=>{const dt=Math.min(64,now-last);last=now;base-=dt/72000*360;if(!drag){off+=vel*dt;vel*=Math.pow(.94,dt/16);if(Math.abs(vel)<.001)vel=0}r.style.transform=`rotateX(-6deg) rotateY(${(base+off)%360}deg)`;requestAnimationFrame(f)};requestAnimationFrame(f);
+/* Mit dem Finger drehen (Ninas Wunsch 14.12.), danach läuft es normal weiter; kurzes Tippen = Bild gross */
+st.style.touchAction='pan-y';
+st.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,lx:e.clientX,lt:performance.now(),moved:false,id:e.pointerId,tg:e.target};vel=0});
+st.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.lx;if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.moved=true;try{st.setPointerCapture(e.pointerId)}catch(_){}}if(!drag.moved)return;const n=performance.now(),k=.28;off+=dx*k;vel=.7*vel+.3*(dx*k/Math.max(8,n-drag.lt));drag.lx=e.clientX;drag.lt=n});
+const up=e=>{if(!drag)return;const d=drag;drag=null;if(!d.moved){const im=d.tg.closest&&d.tg.closest('figure')?.querySelector('img');if(im)zoomImg(im.src)}else if(performance.now()-d.lt>90)vel=0};
+st.addEventListener('pointerup',up);st.addEventListener('pointercancel',()=>{drag=null});
+st.style.cursor='grab';st.setAttribute('aria-hidden','false')}
+{const ab=document.querySelectorAll('.apic img,.asat');ab.forEach(i=>{i.style.cursor='zoom-in';i.addEventListener('click',()=>zoomImg(i.currentSrc||i.src))});
+const av=document.querySelector('.avw');if(av){av.style.cursor='zoom-in';av.addEventListener('click',()=>zoomImg('img/avatar2.jpg',true))}}
 function swipe(box){const sw=box.querySelector('.sw');if(!sw)return;const n=sw.children.length;if(n<2)return;
  const go=k=>sw.scrollTo({left:k*sw.clientWidth,behavior:'smooth'});const cur=()=>Math.round(sw.scrollLeft/sw.clientWidth);
  [['pv','‹',-1],['nx','›',1]].forEach(([c,t,dir])=>{const b=document.createElement('button');b.type='button';b.className='arr '+c;b.textContent=t;b.setAttribute('aria-label',dir<0?'Previous photo':'Next photo');b.onclick=e=>{e.preventDefault();e.stopPropagation();go((cur()+dir+n)%n)};box.appendChild(b)});
@@ -445,6 +461,13 @@ $('brands').innerHTML='<div style="grid-column:1/-1"><h2 style="margin:0">Brand 
 document.querySelectorAll('.sport,.brand .ph').forEach(swipe);
 
 $('strip').innerHTML=[...st,...st].map(s=>`<img src="img/${s}.jpg" alt="">`).join('');
+/* Filmstreifen per JS (läuft auch bei reduzierter Bewegung), mit dem Finger verschiebbar, Tippen = Bild gross */
+{const sd=$('strip'),sw=sd.parentElement;let x=0,vel=0,drag=null,last=performance.now();const sp=-1/60000;
+const f=now=>{const dt=Math.min(64,now-last);last=now;const half=sd.scrollWidth/2||1;if(!drag){x+=(sp*half+vel)*dt;vel*=Math.pow(.94,dt/16);if(Math.abs(vel)<.001)vel=0}x=((x%half)-half)%half;sd.style.transform=`translate3d(${x}px,0,0)`;requestAnimationFrame(f)};requestAnimationFrame(f);
+sw.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,lx:e.clientX,lt:performance.now(),moved:false,id:e.pointerId,tg:e.target};vel=0});
+sw.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.moved=true;try{sw.setPointerCapture(e.pointerId)}catch(_){}}if(!drag.moved)return;const n=performance.now(),dx=e.clientX-drag.lx;x+=dx;vel=.7*vel+.3*(dx/Math.max(8,n-drag.lt));drag.lx=e.clientX;drag.lt=n});
+sw.addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=null;if(!d.moved){if(d.tg.tagName==='IMG')zoomImg(d.tg.src)}else if(performance.now()-d.lt>90)vel=0});
+sw.addEventListener('pointercancel',()=>{drag=null});sw.setAttribute('aria-hidden','false')}
 
 const k=n=>{if(n==null||isNaN(n))return'–';n=+n;if(n>=1e6)return(Math.round(n/1e5)/10)+'M';if(n>=1e4)return Math.floor(n/1000)+'k';if(n>=1000)return(Math.floor(n/100)/10)+'k';return String(Math.round(n))};
 function count(el,v){if(v==null){el.textContent='–';return}if(RM){el.textContent=k(v);return}const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1400),e=1-(1-p)**3;el.textContent=k(v*e);if(p<1)requestAnimationFrame(step);else el.textContent=k(v)};requestAnimationFrame(step)}
