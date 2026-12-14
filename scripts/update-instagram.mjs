@@ -41,6 +41,7 @@ if (!ME) { API = 'https://graph.instagram.com/v23.0'; ME = 'me'; }
 console.log('Verwende', API.includes('instagram') ? 'Instagram-Login' : 'Systemnutzer-Token');
 
 const data = JSON.parse(await readFile('data.json', 'utf8'));
+const prev = JSON.parse(JSON.stringify(data)); // letzter guter Stand, falls Meta heute Lücken liefert
 const me = await get('/' + ME, { fields: 'username,name,biography,website,followers_count,media_count' });
 data.instagram.username = me.username;
 data.instagram.followers = me.followers_count;
@@ -177,6 +178,19 @@ if (wanted.length) {
   };
   const ea = await safe(() => eng('age')), eg = await safe(() => eng('gender')), ec = await safe(() => eng('country'));
   if (ea?.length || eg?.length) data.engaged = { age: ea || [], gender: eg || [], countries: (ec || []).slice(0, 5) };
+}
+
+// Schutz vor Aussetzern der Meta-API: fehlende oder eingebrochene Werte durch den letzten guten Stand ersetzen
+{
+  const bad = (n, o) => o != null && o > 0 && (n == null || n < o * 0.7);
+  for (const k of ['reach30', 'views30', 'engaged30']) if (data.instagram?.[k] == null && prev.instagram?.[k] != null) { data.instagram[k] = prev.instagram[k]; console.log('Behalte alten Wert', k); }
+  const old = new Map((prev.content || []).map(c => [c.url, c]));
+  for (const c of data.content || []) {
+    const o = old.get(c.url); if (!o) continue;
+    for (const k of ['views', 'reach', 'likes', 'comments', 'shares', 'saves', 'reposts']) if (bad(c[k], o[k])) { console.log('Behalte alten Wert', c.url, k, c[k], '->', o[k]); c[k] = o[k]; }
+  }
+  if (prev.avg && (data.avg?.reelViews == null || bad(data.avg.reelViews, prev.avg.reelViews * 0.6))) { console.log('Behalte alten Durchschnitt'); data.avg = prev.avg; }
+  for (const k of ['gender', 'age', 'countries', 'ageGender', 'engaged']) if (prev[k] && (!data[k] || (Array.isArray(data[k]) && !data[k].length))) data[k] = prev[k];
 }
 
 data.updated = new Date().toISOString().slice(0, 10);
