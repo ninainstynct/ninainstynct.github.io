@@ -269,24 +269,16 @@ const fg=[...el.querySelectorAll('.fog')];fg.forEach(f=>requestAnimationFrame(()
 const ent=el.querySelector('.ent'),sub=el.querySelector('.isub');w.querySelectorAll('span').forEach((x,i)=>{setTimeout(()=>x.classList.add('gl'),490+i*32);setTimeout(()=>x.classList.remove('gl'),740+i*32)});setTimeout(()=>sub.classList.add('in'),530);setTimeout(()=>ent.classList.add('in'),1000);
 let busy=false;
 /* Übergang: Nebel wird dichter, dann lichtet er sich und die Seite erscheint (per JS, iPad-tauglich) */
-/* Übergang (Ninas Wahl 14.12.): man zoomt durch ein angedeutetes Fenster in die Seite. Nur transform/opacity, Ebenen vorab erzeugt (iPad-flüssig). */
-const P=['t','b','l','r'].map(k=>{const d=document.createElement('div');d.style.cssText='position:absolute;left:0;top:0;width:100vw;height:100vh;background:#0a0a0a;z-index:0;pointer-events:none;will-change:transform;transform:translate3d(0,0,0)';el.appendChild(d);return d});
-const fr=document.createElement('div');fr.style.cssText='position:absolute;left:0;top:0;width:100vw;height:100vh;z-index:2;pointer-events:none;opacity:0;will-change:transform,opacity;box-sizing:border-box;border:1.5px solid rgba(255,255,255,.55);border-radius:18px;box-shadow:0 0 40px rgba(255,255,255,.12),inset 0 0 40px rgba(255,255,255,.08)';fr.innerHTML='<i style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.22)"></i><i style="position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(255,255,255,.22)"></i>';el.appendChild(fr);
+/* Übergang (Ninas Wunsch 14.12.): einfach reinzoomen, Schrift verschwindet. Nur transform/opacity (iPad-flüssig). */
 const reveal=async()=>{
  const hero=document.querySelector('.hero');
- const fg=[...el.querySelectorAll('.fog')],iw=el.querySelector('.iw');const vw=innerWidth,vh=innerHeight;
- el.style.background='transparent';
- const T=1350,eo=x=>1-Math.pow(1-x,3),ei=x=>x*x*x,eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,t0=performance.now();
+ const fg=[...el.querySelectorAll('.fog')],iw=el.querySelector('.iw');el.style.willChange='opacity';
+ const T=950,eo=x=>1-Math.pow(1-x,3),ei=x=>x*x,t0=performance.now();
  await new Promise(res=>{const f=now=>{const u=Math.min(1,(now-t0)/T);
-  /* Fenster: öffnet sich (0-30 %), dann fliegt man hindurch */
-  const sc=u<.3?.34*eo(u/.3):.34+1.06*ei((u-.3)/.7);
-  const w=vw*sc,h=vh*sc,L=(vw-w)/2,Tp=(vh-h)/2;
-  P[0].style.transform=`translate3d(0,${Tp-vh+1}px,0)`;P[1].style.transform=`translate3d(0,${Tp+h-1}px,0)`;
-  P[2].style.transform=`translate3d(${L-vw+1}px,0,0)`;P[3].style.transform=`translate3d(${L+w-1}px,0,0)`;
-  fr.style.transform=`translate3d(${L}px,${Tp}px,0) scale(${Math.max(sc,.001)})`;fr.style.transformOrigin='0 0';
-  fr.style.opacity=String(Math.min(1,u/.15)*(1-Math.max(0,(u-.55)/.45)));
-  if(iw){iw.style.transform=`scale(${1+2.2*eio(Math.min(1,u/.7))})`;iw.style.opacity=String(1-Math.min(1,u/.45))}
-  fg.forEach((x,k)=>{x.style.opacity=String((k?.2:.38)*(1-eo(Math.min(1,u/.8))))});
+  /* Reinzoomen: Schrift fliegt auf einen zu und verschwindet, Seite kommt nach vorne */
+  if(iw){iw.style.transform=`scale(${1+1.8*ei(Math.min(1,u/.75))})`;iw.style.opacity=String(1-eo(Math.min(1,u/.5)))}
+  fg.forEach(x=>{x.style.scale=String(1+.5*eo(u))});
+  el.style.opacity=String(1-eo(Math.max(0,(u-.15)/.85)));
   if(hero){hero.style.transform=`scale(${1.3-.3*eo(u)})`;hero.style.opacity=String(.4+.6*eo(u))}
   u<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
  el.remove();document.documentElement.classList.remove('intro-lock');if(hero){hero.style.transform='';hero.style.opacity=''}try{sessionStorage.setItem('intro','1')}catch(e){}};
