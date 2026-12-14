@@ -1,555 +1,555 @@
 {
- "updated": "2026-12-14",
- "source": "instagram",
- "instagram": {
-  "username": "nina.instynct",
-  "followers": 27669,
-  "reach30": 3113233,
-  "views30": 5897022,
-  "engaged30": 424101,
-  "name": "Nina",
-  "bio": "muay thai • calisthenics • gym • bike • studying 🇨🇭\ndiscount: NINAR7 | @allgoalbrand\n📨 nina@instynct.ch",
-  "website": "https://nina-instynct.netlify.app",
-  "posts": 146
- },
- "tiktok": [
-  {
-   "name": "TikTok · Bike & Gym",
-   "handle": "nina.instynct",
-   "followers": 8000
+  "updated": "2026-12-14",
+  "source": "instagram",
+  "instagram": {
+    "username": "nina.instynct",
+    "followers": 27703,
+    "reach30": 3149038,
+    "views30": 5975844,
+    "engaged30": 431986,
+    "name": "Nina",
+    "bio": "muay thai • calisthenics • gym • bike • studying 🇨🇭\ndiscount: NINAR7 | @allgoalbrand\n📨 nina@instynct.ch",
+    "website": "https://nina-instynct.netlify.app",
+    "posts": 145
   },
-  {
-   "name": "TikTok · Muay Thai",
-   "handle": "nina.muaythai",
-   "followers": 30000
-  }
- ],
- "gender": [
-  [
-   "F",
-   46.4
-  ],
-  [
-   "U",
-   28.3
-  ],
-  [
-   "M",
-   25.3
-  ]
- ],
- "age": [
-  [
-   "13-17",
-   10.6
-  ],
-  [
-   "18-24",
-   37.1
-  ],
-  [
-   "25-34",
-   40.6
-  ],
-  [
-   "35-44",
-   8.5
-  ],
-  [
-   "45-54",
-   2.1
-  ],
-  [
-   "55-64",
-   0.6
-  ],
-  [
-   "65+",
-   0.5
-  ]
- ],
- "countries": [
-  [
-   "US",
-   16.3
-  ],
-  [
-   "IN",
-   11.7
-  ],
-  [
-   "DE",
-   7.2
-  ],
-  [
-   "GB",
-   4.5
-  ],
-  [
-   "DZ",
-   4
-  ]
- ],
- "cities": [
-  [
-   "Algiers, Algiers Province",
-   5.5
-  ],
-  [
-   "Bengaluru, Karnataka",
-   5.5
-  ],
-  [
-   "Tehran, Tehran Province",
-   4.3
-  ],
-  [
-   "Delhi, Delhi",
-   4.2
-  ],
-  [
-   "Casablanca, Grand Casablanca",
-   4
-  ]
- ],
- "content": [
-  {
-   "type": "reel",
-   "mediaType": "VIDEO",
-   "url": "https://www.instagram.com/reel/DXcqPMXDY6O/",
-   "thumb": "img/content/DXcqPMXDY6O.jpg",
-   "video": "video/DXcqPMXDY6O.mp4",
-   "date": "2026-04-22",
-   "album": false,
-   "likes": 15028,
-   "comments": 35,
-   "views": 176736,
-   "reach": 107052,
-   "shares": 1326,
-   "saves": 4314,
-   "reposts": 1037
-  },
-  {
-   "type": "reel",
-   "mediaType": "VIDEO",
-   "url": "https://www.instagram.com/reel/DYrBBkjN4EJ/",
-   "thumb": "img/content/DYrBBkjN4EJ.jpg",
-   "video": "video/DYrBBkjN4EJ.mp4",
-   "date": "2026-05-23",
-   "album": false,
-   "likes": 46263,
-   "comments": 84,
-   "views": 612973,
-   "reach": 381537,
-   "shares": 5410,
-   "saves": 10887,
-   "reposts": 3098
-  },
-  {
-   "type": "reel",
-   "mediaType": "VIDEO",
-   "url": "https://www.instagram.com/reel/DeY2KKDtBvw/",
-   "thumb": "img/content/DeY2KKDtBvw.jpg",
-   "video": "video/DeY2KKDtBvw.mp4",
-   "date": "2026-10-12",
-   "album": false,
-   "likes": 14061,
-   "comments": 38,
-   "views": 171802,
-   "reach": 107728,
-   "shares": 1415,
-   "saves": 3262,
-   "reposts": 1525
-  },
-  {
-   "type": "reel",
-   "mediaType": "VIDEO",
-   "url": "https://www.instagram.com/reel/DdixwqvNI3C/",
-   "thumb": "img/content/DdixwqvNI3C.jpg",
-   "video": "video/DdixwqvNI3C.mp4",
-   "date": "2026-09-21",
-   "album": false,
-   "likes": 10962,
-   "comments": 49,
-   "views": 98562,
-   "reach": 62987,
-   "shares": 2184,
-   "saves": 3370,
-   "reposts": 1169
-  },
-  {
-   "type": "reel",
-   "mediaType": "VIDEO",
-   "url": "https://www.instagram.com/reel/DgPFhg0Npi5/",
-   "thumb": "img/content/DgPFhg0Npi5.jpg",
-   "video": "video/DgPFhg0Npi5.mp4",
-   "date": "2026-11-27",
-   "album": false,
-   "likes": 6668,
-   "comments": 25,
-   "views": 126655,
-   "reach": 73096,
-   "shares": 859,
-   "saves": 2324,
-   "reposts": 378
-  },
-  {
-   "type": "reel",
-   "mediaType": "VIDEO",
-   "url": "https://www.instagram.com/reel/DctenxONIpG/",
-   "thumb": "img/content/DctenxONIpG.jpg",
-   "video": "video/DctenxONIpG.mp4",
-   "date": "2026-08-31",
-   "album": false,
-   "likes": 9184,
-   "comments": 31,
-   "views": 248659,
-   "reach": 150289,
-   "shares": 1578,
-   "saves": 4043,
-   "reposts": 421
-  },
-  {
-   "type": "reel",
-   "mediaType": "VIDEO",
-   "url": "https://www.instagram.com/reel/DXH4vuEjUcC/",
-   "thumb": "img/content/DXH4vuEjUcC.jpg",
-   "video": "video/DXH4vuEjUcC.mp4",
-   "date": "2026-04-14",
-   "album": false,
-   "likes": 56177,
-   "comments": 155,
-   "views": 477383,
-   "reach": 355880,
-   "shares": 5491,
-   "saves": 5288,
-   "reposts": 5390
-  },
-  {
-   "type": "reel",
-   "mediaType": "VIDEO",
-   "url": "https://www.instagram.com/reel/DHjUcSIIGNG/",
-   "thumb": "img/content/DHjUcSIIGNG.jpg",
-   "video": "video/DHjUcSIIGNG.mp4",
-   "date": "2025-03-23",
-   "album": false,
-   "likes": 59172,
-   "comments": 210,
-   "views": 814844,
-   "reach": 557133,
-   "shares": 5201,
-   "saves": 8508,
-   "reposts": 76
-  },
-  {
-   "type": "reel",
-   "mediaType": "VIDEO",
-   "url": "https://www.instagram.com/reel/DghXz7ct08s/",
-   "thumb": "img/content/DghXz7ct08s.jpg",
-   "video": "video/DghXz7ct08s.mp4",
-   "date": "2026-12-04",
-   "album": false,
-   "likes": 126144,
-   "comments": 69,
-   "views": 1070936,
-   "reach": 740688,
-   "shares": 10739,
-   "saves": 17054,
-   "reposts": 12723
-  },
-  {
-   "type": "reel",
-   "mediaType": "VIDEO",
-   "url": "https://www.instagram.com/reel/DghMtjQtPpb/",
-   "thumb": "img/content/DghMtjQtPpb.jpg",
-   "video": "video/DghMtjQtPpb.mp4",
-   "date": "2026-12-04",
-   "album": false,
-   "likes": 57560,
-   "comments": 49,
-   "views": 573742,
-   "reach": 373112,
-   "shares": 3942,
-   "saves": 6994,
-   "reposts": 5543
-  },
-  {
-   "type": "post",
-   "mediaType": "CAROUSEL_ALBUM",
-   "url": "https://www.instagram.com/p/DgXLctBDRJl/",
-   "thumb": "img/content/DgXLctBDRJl.jpg",
-   "video": null,
-   "date": "2026-11-30",
-   "album": true,
-   "likes": 59692,
-   "comments": 65,
-   "views": 1110034,
-   "reach": 987841,
-   "shares": 5326,
-   "saves": 8700,
-   "reposts": 4124
-  },
-  {
-   "type": "post",
-   "mediaType": "IMAGE",
-   "url": "https://www.instagram.com/p/Ded8P8nt3fK/",
-   "thumb": "img/content/Ded8P8nt3fK.jpg",
-   "video": null,
-   "date": "2026-10-14",
-   "album": false,
-   "likes": 35068,
-   "comments": 21,
-   "views": 78669,
-   "reach": 243042,
-   "shares": 7814,
-   "saves": 9027,
-   "reposts": 2647
-  },
-  {
-   "type": "post",
-   "mediaType": "CAROUSEL_ALBUM",
-   "url": "https://www.instagram.com/p/DeZEq2uDbzV/",
-   "thumb": "img/content/DeZEq2uDbzV.jpg",
-   "video": null,
-   "date": "2026-10-12",
-   "album": true,
-   "likes": 6316,
-   "comments": 8,
-   "views": 84521,
-   "reach": 48496,
-   "shares": 367,
-   "saves": 876,
-   "reposts": 467
-  },
-  {
-   "type": "post",
-   "mediaType": "IMAGE",
-   "url": "https://www.instagram.com/p/DeMDYzMqUDm/",
-   "thumb": "img/content/DeMDYzMqUDm.jpg",
-   "video": null,
-   "date": "2026-10-07",
-   "album": false,
-   "likes": 10972,
-   "comments": 11,
-   "views": 77497,
-   "reach": 99138,
-   "shares": 718,
-   "saves": 910,
-   "reposts": 1160
-  },
-  {
-   "type": "post",
-   "mediaType": "IMAGE",
-   "url": "https://www.instagram.com/p/DdynUhQtaY6/",
-   "thumb": "img/content/DdynUhQtaY6.jpg",
-   "video": null,
-   "date": "2026-09-27",
-   "album": false,
-   "likes": 37181,
-   "comments": 26,
-   "views": 220332,
-   "reach": 216027,
-   "shares": 2901,
-   "saves": 4789,
-   "reposts": 3661
-  },
-  {
-   "type": "post",
-   "mediaType": "IMAGE",
-   "url": "https://www.instagram.com/p/DdI-TcttKx7/",
-   "thumb": "img/content/DdI-TcttKx7.jpg",
-   "video": null,
-   "date": "2026-09-11",
-   "album": false,
-   "likes": 20741,
-   "comments": 23,
-   "views": 92823,
-   "reach": 152947,
-   "shares": 1810,
-   "saves": 2145,
-   "reposts": 1452
-  },
-  {
-   "type": "post",
-   "mediaType": "IMAGE",
-   "url": "https://www.instagram.com/p/DZARGoXti05/",
-   "thumb": "img/content/DZARGoXti05.jpg",
-   "video": null,
-   "date": "2026-05-31",
-   "album": false,
-   "likes": 16651,
-   "comments": 23,
-   "views": 140892,
-   "reach": 93083,
-   "shares": 1052,
-   "saves": 1478,
-   "reposts": 1742
-  },
-  {
-   "type": "post",
-   "mediaType": "IMAGE",
-   "url": "https://www.instagram.com/p/DVNRXImChAq/",
-   "thumb": "img/content/DVNRXImChAq.jpg",
-   "video": null,
-   "date": "2026-02-26",
-   "album": false,
-   "likes": 21031,
-   "comments": 18,
-   "views": 63193,
-   "reach": 103655,
-   "shares": 622,
-   "saves": 843,
-   "reposts": 1094
-  },
-  {
-   "type": "post",
-   "mediaType": "CAROUSEL_ALBUM",
-   "url": "https://www.instagram.com/p/DTpYqaKjY30/",
-   "thumb": "img/content/DTpYqaKjY30.jpg",
-   "video": null,
-   "date": "2026-01-18",
-   "album": true,
-   "likes": 38090,
-   "comments": 24,
-   "views": 330095,
-   "reach": 247555,
-   "shares": 1811,
-   "saves": 3060,
-   "reposts": 2057
-  },
-  {
-   "type": "post",
-   "mediaType": "IMAGE",
-   "url": "https://www.instagram.com/p/De_gM1Ot2ML/",
-   "thumb": "img/content/De_gM1Ot2ML.jpg",
-   "video": null,
-   "date": "2026-10-27",
-   "album": false,
-   "likes": 15561,
-   "comments": 10,
-   "views": 69887,
-   "reach": 72687,
-   "shares": 1618,
-   "saves": 1230,
-   "reposts": 2082
-  }
- ],
- "avg": {
-  "days": 30,
-  "count": 54,
-  "reels": 44,
-  "posts": 10,
-  "reelViews": 101108,
-  "postViews": 149947,
-  "views": 110152,
-  "likes": 7781,
-  "interactions": 10169,
-  "er": 36.8
- },
- "ageGender": [
-  [
-   "13-17",
-   5.1,
-   2
-  ],
-  [
-   "18-24",
-   17.1,
-   8.4
-  ],
-  [
-   "25-34",
-   19,
-   11.2
-  ],
-  [
-   "35-44",
-   4,
-   2.6
-  ],
-  [
-   "45-54",
-   0.8,
-   0.7
-  ],
-  [
-   "55-64",
-   0.2,
-   0.2
-  ],
-  [
-   "65+",
-   0.2,
-   0.1
-  ]
- ],
- "engaged": {
-  "age": [
-   [
-    "18-24",
-    51.7
-   ],
-   [
-    "25-34",
-    23.5
-   ],
-   [
-    "13-17",
-    17
-   ],
-   [
-    "35-44",
-    5
-   ],
-   [
-    "45-54",
-    2
-   ],
-   [
-    "55-64",
-    0.4
-   ],
-   [
-    "65+",
-    0.4
-   ]
+  "tiktok": [
+    {
+      "name": "TikTok · Bike & Gym",
+      "handle": "nina.instynct",
+      "followers": 8000
+    },
+    {
+      "name": "TikTok · Muay Thai",
+      "handle": "nina.muaythai",
+      "followers": 30000
+    }
   ],
   "gender": [
-   [
-    "F",
-    54
-   ],
-   [
-    "U",
-    31.9
-   ],
-   [
-    "M",
-    14.1
-   ]
+    [
+      "F",
+      46.4
+    ],
+    [
+      "U",
+      28.4
+    ],
+    [
+      "M",
+      25.3
+    ]
+  ],
+  "age": [
+    [
+      "13-17",
+      10.7
+    ],
+    [
+      "18-24",
+      37.1
+    ],
+    [
+      "25-34",
+      40.5
+    ],
+    [
+      "35-44",
+      8.5
+    ],
+    [
+      "45-54",
+      2.1
+    ],
+    [
+      "55-64",
+      0.6
+    ],
+    [
+      "65+",
+      0.5
+    ]
   ],
   "countries": [
-   [
-    "IN",
-    43.1
-   ],
-   [
-    "BR",
-    5.3
-   ],
-   [
-    "US",
-    4.2
-   ],
-   [
-    "PH",
-    4
-   ],
-   [
-    "IR",
-    3.9
-   ]
-  ]
- },
- "generated": "2026-12-14T10:43:03Z"
+    [
+      "US",
+      16.3
+    ],
+    [
+      "IN",
+      11.7
+    ],
+    [
+      "DE",
+      7.2
+    ],
+    [
+      "GB",
+      4.5
+    ],
+    [
+      "DZ",
+      4
+    ]
+  ],
+  "cities": [
+    [
+      "Algiers, Algiers Province",
+      5.5
+    ],
+    [
+      "Bengaluru, Karnataka",
+      5.5
+    ],
+    [
+      "Tehran, Tehran Province",
+      4.3
+    ],
+    [
+      "Delhi, Delhi",
+      4.2
+    ],
+    [
+      "Casablanca, Grand Casablanca",
+      4
+    ]
+  ],
+  "content": [
+    {
+      "type": "reel",
+      "mediaType": "VIDEO",
+      "url": "https://www.instagram.com/reel/DXcqPMXDY6O/",
+      "thumb": "img/content/DXcqPMXDY6O.jpg",
+      "video": "video/DXcqPMXDY6O.mp4",
+      "date": "2026-04-22",
+      "album": false,
+      "likes": 15024,
+      "comments": 35,
+      "views": 176755,
+      "reach": 107052,
+      "shares": 1326,
+      "saves": 4314,
+      "reposts": 1037
+    },
+    {
+      "type": "reel",
+      "mediaType": "VIDEO",
+      "url": "https://www.instagram.com/reel/DYrBBkjN4EJ/",
+      "thumb": "img/content/DYrBBkjN4EJ.jpg",
+      "video": "video/DYrBBkjN4EJ.mp4",
+      "date": "2026-05-23",
+      "album": false,
+      "likes": 46256,
+      "comments": 84,
+      "views": 612997,
+      "reach": 381537,
+      "shares": 5410,
+      "saves": 10887,
+      "reposts": 3097
+    },
+    {
+      "type": "reel",
+      "mediaType": "VIDEO",
+      "url": "https://www.instagram.com/reel/DeY2KKDtBvw/",
+      "thumb": "img/content/DeY2KKDtBvw.jpg",
+      "video": "video/DeY2KKDtBvw.mp4",
+      "date": "2026-10-12",
+      "album": false,
+      "likes": 14185,
+      "comments": 38,
+      "views": 173541,
+      "reach": 108673,
+      "shares": 1418,
+      "saves": 3279,
+      "reposts": 1529
+    },
+    {
+      "type": "reel",
+      "mediaType": "VIDEO",
+      "url": "https://www.instagram.com/reel/DdixwqvNI3C/",
+      "thumb": "img/content/DdixwqvNI3C.jpg",
+      "video": "video/DdixwqvNI3C.mp4",
+      "date": "2026-09-21",
+      "album": false,
+      "likes": 10976,
+      "comments": 49,
+      "views": 98659,
+      "reach": 62989,
+      "shares": 2185,
+      "saves": 3368,
+      "reposts": 1171
+    },
+    {
+      "type": "reel",
+      "mediaType": "VIDEO",
+      "url": "https://www.instagram.com/reel/DgPFhg0Npi5/",
+      "thumb": "img/content/DgPFhg0Npi5.jpg",
+      "video": "video/DgPFhg0Npi5.mp4",
+      "date": "2026-11-27",
+      "album": false,
+      "likes": 6686,
+      "comments": 25,
+      "views": 126928,
+      "reach": 73193,
+      "shares": 868,
+      "saves": 2331,
+      "reposts": 380
+    },
+    {
+      "type": "reel",
+      "mediaType": "VIDEO",
+      "url": "https://www.instagram.com/reel/DctenxONIpG/",
+      "thumb": "img/content/DctenxONIpG.jpg",
+      "video": "video/DctenxONIpG.mp4",
+      "date": "2026-08-31",
+      "album": false,
+      "likes": 9183,
+      "comments": 31,
+      "views": 248736,
+      "reach": 150289,
+      "shares": 1578,
+      "saves": 4043,
+      "reposts": 421
+    },
+    {
+      "type": "reel",
+      "mediaType": "VIDEO",
+      "url": "https://www.instagram.com/reel/DXH4vuEjUcC/",
+      "thumb": "img/content/DXH4vuEjUcC.jpg",
+      "video": "video/DXH4vuEjUcC.mp4",
+      "date": "2026-04-14",
+      "album": false,
+      "likes": 56169,
+      "comments": 155,
+      "views": 477421,
+      "reach": 355880,
+      "shares": 5491,
+      "saves": 5288,
+      "reposts": 5389
+    },
+    {
+      "type": "reel",
+      "mediaType": "VIDEO",
+      "url": "https://www.instagram.com/reel/DHjUcSIIGNG/",
+      "thumb": "img/content/DHjUcSIIGNG.jpg",
+      "video": "video/DHjUcSIIGNG.mp4",
+      "date": "2025-03-23",
+      "album": false,
+      "likes": 59164,
+      "comments": 210,
+      "views": 814878,
+      "reach": 557133,
+      "shares": 5203,
+      "saves": 8508,
+      "reposts": 76
+    },
+    {
+      "type": "reel",
+      "mediaType": "VIDEO",
+      "url": "https://www.instagram.com/reel/DghXz7ct08s/",
+      "thumb": "img/content/DghXz7ct08s.jpg",
+      "video": "video/DghXz7ct08s.mp4",
+      "date": "2026-12-04",
+      "album": false,
+      "likes": 128358,
+      "comments": 69,
+      "views": 1098064,
+      "reach": 757737,
+      "shares": 10963,
+      "saves": 17320,
+      "reposts": 12973
+    },
+    {
+      "type": "reel",
+      "mediaType": "VIDEO",
+      "url": "https://www.instagram.com/reel/DghMtjQtPpb/",
+      "thumb": "img/content/DghMtjQtPpb.jpg",
+      "video": "video/DghMtjQtPpb.mp4",
+      "date": "2026-12-04",
+      "album": false,
+      "likes": 58006,
+      "comments": 49,
+      "views": 580600,
+      "reach": 376569,
+      "shares": 3957,
+      "saves": 7028,
+      "reposts": 5579
+    },
+    {
+      "type": "post",
+      "mediaType": "CAROUSEL_ALBUM",
+      "url": "https://www.instagram.com/p/DgXLctBDRJl/",
+      "thumb": "img/content/DgXLctBDRJl.jpg",
+      "video": null,
+      "date": "2026-11-30",
+      "album": true,
+      "likes": 59928,
+      "comments": 65,
+      "views": 1116341,
+      "reach": 992273,
+      "shares": 5349,
+      "saves": 8720,
+      "reposts": 4139
+    },
+    {
+      "type": "post",
+      "mediaType": "IMAGE",
+      "url": "https://www.instagram.com/p/Ded8P8nt3fK/",
+      "thumb": "img/content/Ded8P8nt3fK.jpg",
+      "video": null,
+      "date": "2026-10-14",
+      "album": false,
+      "likes": 35060,
+      "comments": 21,
+      "views": 78702,
+      "reach": 243042,
+      "shares": 7816,
+      "saves": 9027,
+      "reposts": 2647
+    },
+    {
+      "type": "post",
+      "mediaType": "CAROUSEL_ALBUM",
+      "url": "https://www.instagram.com/p/DeZEq2uDbzV/",
+      "thumb": "img/content/DeZEq2uDbzV.jpg",
+      "video": null,
+      "date": "2026-10-12",
+      "album": true,
+      "likes": 6316,
+      "comments": 8,
+      "views": 84527,
+      "reach": 48496,
+      "shares": 367,
+      "saves": 876,
+      "reposts": 467
+    },
+    {
+      "type": "post",
+      "mediaType": "IMAGE",
+      "url": "https://www.instagram.com/p/DeMDYzMqUDm/",
+      "thumb": "img/content/DeMDYzMqUDm.jpg",
+      "video": null,
+      "date": "2026-10-07",
+      "album": false,
+      "likes": 10972,
+      "comments": 11,
+      "views": 77501,
+      "reach": 99138,
+      "shares": 718,
+      "saves": 911,
+      "reposts": 1160
+    },
+    {
+      "type": "post",
+      "mediaType": "IMAGE",
+      "url": "https://www.instagram.com/p/DdynUhQtaY6/",
+      "thumb": "img/content/DdynUhQtaY6.jpg",
+      "video": null,
+      "date": "2026-09-27",
+      "album": false,
+      "likes": 37175,
+      "comments": 26,
+      "views": 220338,
+      "reach": 216027,
+      "shares": 2901,
+      "saves": 4789,
+      "reposts": 3660
+    },
+    {
+      "type": "post",
+      "mediaType": "IMAGE",
+      "url": "https://www.instagram.com/p/DdI-TcttKx7/",
+      "thumb": "img/content/DdI-TcttKx7.jpg",
+      "video": null,
+      "date": "2026-09-11",
+      "album": false,
+      "likes": 20739,
+      "comments": 23,
+      "views": 92826,
+      "reach": 152947,
+      "shares": 1810,
+      "saves": 2145,
+      "reposts": 1452
+    },
+    {
+      "type": "post",
+      "mediaType": "IMAGE",
+      "url": "https://www.instagram.com/p/DZARGoXti05/",
+      "thumb": "img/content/DZARGoXti05.jpg",
+      "video": null,
+      "date": "2026-05-31",
+      "album": false,
+      "likes": 16644,
+      "comments": 23,
+      "views": 140892,
+      "reach": 93083,
+      "shares": 1052,
+      "saves": 1478,
+      "reposts": 1742
+    },
+    {
+      "type": "post",
+      "mediaType": "IMAGE",
+      "url": "https://www.instagram.com/p/DVNRXImChAq/",
+      "thumb": "img/content/DVNRXImChAq.jpg",
+      "video": null,
+      "date": "2026-02-26",
+      "album": false,
+      "likes": 21029,
+      "comments": 18,
+      "views": 63196,
+      "reach": 103655,
+      "shares": 622,
+      "saves": 843,
+      "reposts": 1094
+    },
+    {
+      "type": "post",
+      "mediaType": "CAROUSEL_ALBUM",
+      "url": "https://www.instagram.com/p/DTpYqaKjY30/",
+      "thumb": "img/content/DTpYqaKjY30.jpg",
+      "video": null,
+      "date": "2026-01-18",
+      "album": true,
+      "likes": 38086,
+      "comments": 24,
+      "views": 330095,
+      "reach": 247555,
+      "shares": 1811,
+      "saves": 3060,
+      "reposts": 2057
+    },
+    {
+      "type": "post",
+      "mediaType": "IMAGE",
+      "url": "https://www.instagram.com/p/De_gM1Ot2ML/",
+      "thumb": "img/content/De_gM1Ot2ML.jpg",
+      "video": null,
+      "date": "2026-10-27",
+      "album": false,
+      "likes": 15558,
+      "comments": 10,
+      "views": 69895,
+      "reach": 72687,
+      "shares": 1619,
+      "saves": 1230,
+      "reposts": 2082
+    }
+  ],
+  "avg": {
+    "days": 30,
+    "count": 53,
+    "reels": 44,
+    "posts": 9,
+    "reelViews": 102901,
+    "postViews": 167399,
+    "views": 113853,
+    "likes": 8091,
+    "interactions": 10570,
+    "er": 38.2
+  },
+  "ageGender": [
+    [
+      "13-17",
+      5.1,
+      2
+    ],
+    [
+      "18-24",
+      17.2,
+      8.4
+    ],
+    [
+      "25-34",
+      18.9,
+      11.2
+    ],
+    [
+      "35-44",
+      4,
+      2.6
+    ],
+    [
+      "45-54",
+      0.8,
+      0.7
+    ],
+    [
+      "55-64",
+      0.2,
+      0.2
+    ],
+    [
+      "65+",
+      0.2,
+      0.1
+    ]
+  ],
+  "engaged": {
+    "age": [
+      [
+        "18-24",
+        51.7
+      ],
+      [
+        "25-34",
+        23.5
+      ],
+      [
+        "13-17",
+        17
+      ],
+      [
+        "35-44",
+        5
+      ],
+      [
+        "45-54",
+        2
+      ],
+      [
+        "55-64",
+        0.4
+      ],
+      [
+        "65+",
+        0.4
+      ]
+    ],
+    "gender": [
+      [
+        "F",
+        54
+      ],
+      [
+        "U",
+        31.9
+      ],
+      [
+        "M",
+        14.1
+      ]
+    ],
+    "countries": [
+      [
+        "IN",
+        43.1
+      ],
+      [
+        "BR",
+        5.3
+      ],
+      [
+        "US",
+        4.2
+      ],
+      [
+        "PH",
+        4
+      ],
+      [
+        "IR",
+        3.9
+      ]
+    ]
+  },
+  "generated": "2026-12-14T13:34:02.381Z"
 }
