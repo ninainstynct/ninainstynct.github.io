@@ -2,6 +2,7 @@ name: Instagram-Zahlen aktualisieren
 on:
   schedule:
     - cron: '17 4 * * *'   # täglich ca. 5 Uhr Schweizer Zeit
+    - cron: '43 5 * * *'   # Reserve, falls GitHub den ersten Lauf auslässt
   workflow_dispatch: {}
 permissions:
   contents: write
