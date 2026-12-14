@@ -171,10 +171,10 @@ h3.sub{font-size:22px;margin:0}
 .how ol{counter-reset:h}.how li{counter-increment:h;position:relative;padding-left:34px}.how li::before{content:counter(h);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink)}.how li:first-child::before{top:1px}.how li a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.how small{display:block;margin-top:4px;font-size:13px;color:var(--soft);opacity:.8}.extra li small{font-size:13px;opacity:.75;margin-left:4px}.extra .areas li small{display:block;margin:2px 0 0}
 .phcol{display:flex;flex-direction:column;align-items:center;gap:18px}.phhint{margin:0;font-size:14px;color:var(--soft);padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(20,20,20,.6)}.phhint b{color:var(--ink)}.cdis{grid-column:1/-1;margin:4px 0 0;font-size:13px;color:var(--soft);opacity:.8}
 .ph-tabs button{font-size:14px!important}
-.cwrap{display:grid;grid-template-columns:1fr auto;gap:clamp(24px,5vw,70px);align-items:center}
-.cside{display:grid;grid-template-columns:1fr 1fr;gap:14px}.csum{background:linear-gradient(160deg,#202020,#171717);border:1px solid var(--line);border-radius:var(--r);padding:22px}.csum b{display:block;font-size:clamp(30px,4vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1}.csum span{display:block;margin-top:8px;color:var(--soft);font-size:14px}
+.cwrap{display:grid;grid-template-columns:1fr auto;gap:clamp(24px,5vw,70px);align-items:start}
+.cside{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:58px}.csum{background:linear-gradient(160deg,#202020,#171717);border:1px solid var(--line);border-radius:var(--r);padding:22px}.csum b{display:block;font-size:clamp(30px,4vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1}.csum span{display:block;margin-top:8px;color:var(--soft);font-size:14px}
 .phwrap{perspective:1600px;display:flex;justify-content:center}
-.phone{width:min(330px,82vw);height:min(660px,150vw);border-radius:46px;padding:11px;background:linear-gradient(145deg,#2c2c2c,#0d0d0d 60%,#222);box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 0 0 1.5px rgba(255,255,255,.12),inset 0 0 0 3px #000;transform:rotateY(-16deg) rotateX(5deg) rotateZ(1deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.phone{width:min(330px,82vw);height:min(580px,140vw);border-radius:46px;padding:11px;background:linear-gradient(145deg,#2c2c2c,#0d0d0d 60%,#222);box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 0 0 1.5px rgba(255,255,255,.12),inset 0 0 0 3px #000;transform:rotateY(-16deg) rotateX(5deg) rotateZ(1deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .phwrap:hover .phone,.phone:focus-within{transform:rotateY(-4deg) rotateX(2deg)}
 .scr{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#000;display:flex;flex-direction:column}
 .ph-bar{flex:none;height:46px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-weight:700;font-size:15px;border-bottom:1px solid #1c1c1c;position:relative}.ph-bar::before{content:"";position:absolute;top:9px;left:50%;width:88px;height:24px;margin-left:-44px;border-radius:14px;background:#000;box-shadow:0 0 0 1px #111}
@@ -355,7 +355,7 @@ el.querySelector('.skip').addEventListener('click',()=>{busy=true;reveal()});
 <div class="strip" aria-hidden="true"><div id="strip"></div></div>
 
 
-<section class="band" id="content" hidden>
+<section class="band" id="content" style="padding-bottom:clamp(28px,4vw,48px)" hidden>
  <div class="in">
   <h2>Content</h2>
   <p class="lbl" style="margin-top:-28px;margin-bottom:28px">Driven by <em>instynct</em>, my reels and posts show how I balance everything I love. They inspire others, especially women, to be strong, stay disciplined and chase their goals.</p>
@@ -363,7 +363,7 @@ el.querySelector('.skip').addEventListener('click',()=>{busy=true;reveal()});
  </div>
 </section>
 
-<section class="band" id="work">
+<section class="band" id="work" style="padding-top:clamp(28px,4vw,48px)">
  <div class="in">
   <h2>Partnerships</h2>
   <p class="atx" style="margin:-20px 0 28px">Content is created according to your briefing and in my signature style. I'm also happy to develop creative concepts independently. Rates on request.</p>
