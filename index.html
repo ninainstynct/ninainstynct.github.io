@@ -127,7 +127,7 @@ h2 .wd{display:inline-block;white-space:nowrap}h2 .ch{display:inline-block;opaci
 #intro .ent{font:600 15px/1 inherit;letter-spacing:.32em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:16px 34px 16px 40px;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s,background .3s,color .3s}
 #intro .ent.in{opacity:1;transform:none}#intro .ent:hover{background:var(--ink);color:#0a0a0a}
 #intro .fog{position:absolute;left:0;right:-152vh;will-change:transform;z-index:1;pointer-events:none;background-repeat:repeat-x;opacity:0;transition:opacity .9s ease}
-#intro .fog.in{opacity:1}
+#intro .fog.in{opacity:1}#ibg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
 #intro .fog.a{top:12vh;height:76vh;background-image:url(img/fog1.webp);background-size:152vh 100%}
 #intro .fog.b{top:22vh;height:56vh;background-image:url(img/fog2.webp);background-size:112vh 100%;z-index:3}
 #intro .fog.a.in{opacity:.5}#intro .fog.b.in{opacity:.28}
@@ -289,7 +289,7 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
 </style>
 </head>
 <body>
-<div id="intro" aria-label="Intro"><div class="fog a"></div><div class="fog b"></div><button class="skip" type="button">Skip intro</button><div class="iw"><div class="word" aria-label="Nina’s Media Kit"></div><div class="isub">follow your instynct</div><button class="ent" type="button">Enter</button></div></div>
+<div id="intro" aria-label="Intro"><canvas id="ibg" aria-hidden="true"></canvas><div class="fog a"></div><div class="fog b"></div><button class="skip" type="button">Skip intro</button><div class="iw"><div class="word" aria-label="Nina’s Media Kit"></div><div class="isub">follow your instynct</div><button class="ent" type="button">Enter</button></div></div>
 <script>
 /* Audience + Content: bars grow, ring turns and numbers count up as soon as they scroll into view (fast, JS so it also runs with "reduce motion") */
 window.animIn=function(sel){const sec=document.querySelector(sel);if(!sec||sec.dataset.an)return;sec.dataset.an=1;
@@ -304,6 +304,32 @@ const run=()=>{const t0=performance.now(),T=900,TB=600,G=20,end=Math.max(T,TB+ba
  if(e<end)requestAnimationFrame(f)};requestAnimationFrame(f)};
 if(!('IntersectionObserver' in window)){run();return}
 const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();run()}},{threshold:.2});io.observe(sec)};
+</script>
+<script>
+/* intro background: faint grid of squares that glow up now and then (WebGL, like the link page) */
+(()=>{const it=document.getElementById('intro'),cv=document.getElementById('ibg');if(!it||!cv)return;
+const gl=cv.getContext('webgl',{antialias:false,alpha:false});if(!gl)return;
+let px=-1e4,py=-1e4,tx=-1e4,ty=-1e4;const pm=e=>{tx=e.clientX;ty=e.clientY};addEventListener('pointermove',pm,{passive:true});addEventListener('pointerdown',pm,{passive:true});
+const fs=`precision highp float;uniform vec2 R;uniform float T,S,D;uniform vec2 M;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+void main(){vec2 fc=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/D;vec2 res=R/D;vec3 col=vec3(.039);
+vec2 cell=floor(fc/S),f=fract(fc/S);float gx=1.-step(1./S,f.x)*step(1./S,f.y);col+=vec3(.93,.91,.88)*gx*.026;
+float r=h(cell),r2=h(cell+17.3),per=9.+r2*12.,ph=fract(T/per+r),win=.22;float k=ph<win?sin(3.14159*ph/win):0.;k*=step(.86,h(cell+floor(T/per+r)*3.1));
+float m=step(.09,f.x)*step(f.x,.91)*step(.09,f.y)*step(f.y,.91);vec2 c=abs(f-.5);float amp=.10+.14*h(cell+5.);
+col+=vec3(.93,.91,.87)*m*k*amp;col+=vec3(.93,.91,.87)*k*amp*smoothstep(.75,.42,max(c.x,c.y))*(1.-m)*.5;
+vec2 dv=abs(cell-floor(M/S));col+=vec3(.93,.91,.87)*m*((dv.x<1.5&&dv.y<1.5)?((dv.x+dv.y<.5)?.08:.035):0.);
+vec2 v=fc/res-.5;col*=1.-dot(v,v)*.9;gl_FragColor=vec4(col,1.);}`;
+const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+const U=k=>gl.getUniformLocation(pr,k),uR=U('R'),uT=U('T'),uS=U('S'),uD=U('D'),uM=U('M');let dpr=1;
+const size=()=>{dpr=Math.min(devicePixelRatio||1,1.5);cv.width=innerWidth*dpr|0;cv.height=innerHeight*dpr|0;gl.viewport(0,0,cv.width,cv.height)};size();addEventListener('resize',size);
+const t0=performance.now()-20000;let last=performance.now();
+const fr=now=>{if(!document.body.contains(it)){removeEventListener('pointermove',pm);removeEventListener('pointerdown',pm);removeEventListener('resize',size);return}
+const dt=Math.min(.05,(now-last)/1000);last=now;px+=(tx-px)*Math.min(1,dt*6);py+=(ty-py)*Math.min(1,dt*6);
+gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,(now-t0)/1000);gl.uniform1f(uS,34);gl.uniform1f(uD,dpr);gl.uniform2f(uM,px,py);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(fr)};requestAnimationFrame(fr)})();
 </script>
 <script>
 /* Intro: INSTYNCT erscheint, Enter, Fotoblitze, Auflösung von innen nach aussen. Innerhalb derselben Sitzung nur einmal. */
