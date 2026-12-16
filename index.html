@@ -583,7 +583,7 @@ function render(D){
  $('stand').textContent=(D.source==='instagram'?'Instagram data updates automatically every day. ':'')+'Last update '+d+'.';
  $('upd').textContent=d;
  bindTilt();
- animIn('#audience .grid');animIn('#content .cside');
+ animIn('#audience .grid>.card:nth-child(1)');animIn('#audience .grid>.card:nth-child(2)');animIn('#content .cside');
 }
 function bindTilt(){
  if(RM||!matchMedia('(hover:hover)').matches)return;
