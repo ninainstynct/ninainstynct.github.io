@@ -167,7 +167,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden}html.intro-lock .hero{trans
 .fmt h3{font-size:clamp(24px,2.4vw,30px);font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
 .pk h3+.tagp{font-size:16px;font-weight:600;color:var(--ink);text-transform:none;letter-spacing:0;margin-bottom:10px;opacity:.85}
 .fmt p{color:var(--soft)}
-.brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:56px}
+.brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:56px}@media(min-width:560px){.brands{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:960px){.brands{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .brand{padding:0;overflow:hidden;text-decoration:none;color:var(--ink)}
 .brand .ph{position:relative;background:radial-gradient(circle at 30% 20%,#2a2a2a,#141414);display:grid;place-items:center;overflow:hidden}
 .brand .ph::before{content:"";display:block;padding-top:125%}
@@ -508,7 +508,8 @@ const IMGS=['r10','p-moto','r5','p-muaythai','r1t','p-handstand','r2','p-track',
 const BRANDS=[
  {name:'Allgoal',handle:'allgoalbrand',img:['b-agw','b-agbox','b-allgoal2z'],note:'Current · code NINAR7'},
  {name:'By Distinct Designs',handle:'bydistinctdesigns',img:['b-distinct','b-ag2c','b-ag3c'],note:''},
- {name:'NextGen Racing',handle:'nextgen.racing',img:['b-nextgen1h','b-ng1','b-nextgen4f'],note:''}];
+ {name:'NextGen Racing',handle:'nextgen.racing',img:['b-nextgen1h','b-ng1','b-nextgen4f'],note:''},
+ {name:'La Moto Vita',handle:'la.moto.vita',img:['b-lmv1','b-lmv2','b-lmv3'],note:''}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
