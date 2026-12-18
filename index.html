@@ -629,7 +629,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>{
 /* Zwinkern: alle Profilbilder tauschen kurz auf das Bild mit geschlossenem Auge (läuft auch bei "Bewegung reduzieren") */
 (()=>{const W='img/avatar2-wink.jpg',O='img/avatar2.jpg',pre=new Image();pre.src=W;
 const wink=()=>{const a=[...document.querySelectorAll('img[src="'+O+'"]')];a.forEach(i=>i.src=W);setTimeout(()=>a.forEach(i=>i.src=O),280)};
-window.__wink=wink;const go=()=>{setTimeout(()=>{wink();setTimeout(()=>{wink();setInterval(wink,2300)},600)},300)};
+const go=()=>{setTimeout(()=>{wink();setTimeout(()=>{wink();setInterval(wink,2300)},600)},300)};
 const wait=()=>{if(document.getElementById('intro')||document.documentElement.classList.contains('intro-lock'))return setTimeout(wait,50);go()};
 (pre.decode?pre.decode():Promise.resolve()).catch(()=>{}).then(wait)})();
 </script>
@@ -696,35 +696,6 @@ function tick(now){const dt=Math.min((now-last)/1000,.05);last=now;t+=dt;
  X.globalAlpha=1}
  requestAnimationFrame(tick)}
 requestAnimationFrame(tick)})();
-</script>
-<script>
-/* VORSCHAU (nur mit ?eyes=1): Augen des Hero-Avatars folgen Finger/Cursor, Antippen = Zwinkern */
-(()=>{if(!/[?&]eyes=1/.test(location.search))return;const w=document.querySelector('.avw'),img=w&&w.querySelector('img.ava');if(!img)return;
-const S=4,X0=240,Y0=175,I={L:[279,198.5],R:[349.5,191.5]},ld=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src='img/eyes/'+s+'.png'});
-Promise.all([ld('eyebase'),ld('irisL'),ld('irisR')]).then(([eb,iL,iR])=>{
- const cv=document.createElement('canvas');cv.width=cv.height=600*2;cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none;z-index:1';w.appendChild(cv);const c=cv.getContext('2d');
- let tx=0,ty=0,x=0,y=0,lastMove=0;
- const aim=(px,py)=>{const r=img.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.33,nx=Math.max(-1,Math.min(1,(px-cx)/(innerWidth*.4))),ny=Math.max(-1,Math.min(1,(py-cy)/(innerHeight*.45)));tx=nx<0?nx*9:nx*1.2;ty=ny*2.2;lastMove=performance.now()};
- addEventListener('pointermove',e=>aim(e.clientX,e.clientY),{passive:true});addEventListener('pointerdown',e=>aim(e.clientX,e.clientY),{passive:true});
- w.addEventListener('pointerdown',()=>{if(window.__wink)window.__wink()});
- const f=now=>{if(now-lastMove>3500){tx=0;ty=0}x+=(tx-x)*.12;y+=(ty-y)*.12;
-  const k=cv.width/600;c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,600,600);c.globalCompositeOperation='source-over';
-  cv.style.visibility=/wink/.test(img.getAttribute('src'))?'hidden':'visible';
-  c.drawImage(eb,X0,Y0,eb.width/S,eb.height/S);c.globalCompositeOperation='source-atop';
-  c.drawImage(iL,I.L[0]-10+x,I.L[1]-10+y,20,20);c.drawImage(iR,I.R[0]-10+x*.9,I.R[1]-10+y,20,20);requestAnimationFrame(f)};requestAnimationFrame(f)})})();
-/* VORSCHAU (nur mit ?pulse=1): Herzschlag, Tempo je nach Thema im Bild */
-(()=>{if(!/[?&]pulse=1/.test(location.search))return;
- const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:150;box-shadow:inset 0 0 140px 30px rgba(237,232,224,1);opacity:0';document.body.appendChild(o);
- const pill=document.createElement('div');pill.style.cssText='position:fixed;left:16px;bottom:16px;z-index:151;pointer-events:none;font:600 13px/1 "Inter Tight",sans-serif;color:#ede8e0;background:rgba(20,20,20,.8);border:1px solid rgba(237,232,224,.18);border-radius:999px;padding:9px 14px;letter-spacing:.02em';document.body.appendChild(pill);
- const BPM={'muay thai':150,'calisthenics':112,'gym':118,'bike':128,'university':62,'studying':62,'travel':84,'nutrition':72,'other activities':96};
- let bpm=70,cur=70,label='Resting',ph=0,last=performance.now();
- const pick=()=>{const vh=innerHeight;let best=null,bd=1e9;document.querySelectorAll('.sport').forEach(s=>{const r=s.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const d=Math.abs(r.top+r.height/2-vh/2);if(d<bd){bd=d;best=s}});
-  if(best&&bd<vh*.45){const t=(best.querySelector('h3')?.textContent||'').trim(),k=t.toLowerCase();bpm=BPM[k]||90;label=t}else{bpm=70;label='Resting'}};
- addEventListener('scroll',pick,{passive:true});pick();
- const beat=u=>{const a=Math.exp(-Math.pow((u-.05)/.035,2)),b=.6*Math.exp(-Math.pow((u-.2)/.04,2));return a+b};
- const avs=document.querySelector('.avw');
- const f=now=>{const dt=(now-last)/1000;last=now;cur+=(bpm-cur)*Math.min(1,dt*2);ph=(ph+dt*cur/60)%1;const v=beat(ph);
-  o.style.opacity=String(.075*v);if(avs)avs.style.transform=`scale(${1+.018*v})`;pill.textContent='♥ '+Math.round(cur)+' bpm · '+label;pill.style.transform=`scale(${1+.04*v})`;requestAnimationFrame(f)};requestAnimationFrame(f)})();
 </script>
 </body>
 </html>
