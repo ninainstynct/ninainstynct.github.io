@@ -662,27 +662,39 @@ const frame=()=>{if(++k%60===0)q();const y=scrollY,vh=innerHeight;
  requestAnimationFrame(frame)};requestAnimationFrame(frame)})();
 </script>
 <script>
-/* Klick-Quadrate NUR im Intro: kleine Quadrate verteilen sich und ziehen sich zu grossen Raster-Quadraten (S=34 wie Intro-Shader) zusammen, die glimmen und langsam verblassen. Nach dem Intro alles weg. */
-(()=>{const it=document.getElementById('intro');if(!it||!document.documentElement.classList.contains('intro-lock'))return;
-const S=34,Q=S*.82,fg=document.createElement('canvas');fg.setAttribute('aria-hidden','true');fg.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999';document.body.appendChild(fg);
-const F=fg.getContext('2d');let dpr=1,W=0,H=0;const fit=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;fg.width=W*dpr;fg.height=H*dpr};fit();addEventListener('resize',fit);
-let P=[],C=new Map(),t=0,last=performance.now(),on=true;
+/* Quadrate (Ninas Wunsch 19.12.): im Intro beim Tippen; danach NUR im Hero-Bereich, hinter Bildern/Avatar/Name (Canvas z -1 in .hero). Ab About keine Quadrate, Tippen dort ohne Wirkung. */
+(()=>{const hero=document.querySelector('.hero');if(!hero)return;const S=34,Q=S*.82;
+const it=document.getElementById('intro');let intro=!!(it&&document.documentElement.classList.contains('intro-lock'));
+const hc=document.createElement('canvas');hc.setAttribute('aria-hidden','true');hc.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1';hero.prepend(hc);const H2=hc.getContext('2d');
+let fc=null,F=null;if(intro){fc=document.createElement('canvas');fc.setAttribute('aria-hidden','true');fc.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999';document.body.appendChild(fc);F=fc.getContext('2d')}
+let dpr=1,hw=0,hh=0;const fit=()=>{dpr=Math.min(devicePixelRatio||1,2);hw=hero.offsetWidth;hh=hero.offsetHeight;hc.width=hw*dpr;hc.height=hh*dpr;if(fc){fc.width=innerWidth*dpr;fc.height=innerHeight*dpr}};fit();addEventListener('resize',fit);
+let P=[],C=new Map(),A=[],nextA=0,t=0,last=performance.now();
 const cell=(cx,cy)=>{const k=cx+','+cy;let c=C.get(k);if(!c){c={cx,cy,v:0,age:0,life:18+Math.random()*14,ph:Math.random()*6.28};C.set(k,c)}return c};
-const down=e=>{if(!on)return;const x0=e.clientX,y0=e.clientY,n=5+Math.random()*3|0,used=new Set();
+/* Koordinaten: im Intro = Bildschirm, danach = Hero-Box */
+addEventListener('pointerdown',e=>{let x0=e.clientX,y0=e.clientY;if(!intro){const r=hero.getBoundingClientRect();if(y0<r.top||y0>r.bottom)return;x0-=r.left;y0-=r.top}
+ const n=5+Math.random()*3|0,used=new Set();
  for(let j=0;j<n;j++){let cx,cy,k,g=0;do{const a=Math.random()*6.283,r=S*(.6+Math.random()*3.4);cx=Math.floor((x0+Math.cos(a)*r)/S);cy=Math.floor((y0+Math.sin(a)*r)/S);k=cx+','+cy}while(used.has(k)&&++g<20);used.add(k);
-  const m=3+Math.random()*2|0;for(let i=0;i<m;i++){const a=Math.random()*6.283,v=14+Math.random()*46;P.push({x0,y0,sx:x0+Math.cos(a)*v,sy:y0+Math.sin(a)*v,tx:(cx+.5)*S,ty:(cy+.5)*S,cx,cy,t:-Math.random()*.15,d1:.55+Math.random()*.25,d2:.9+Math.random()*.5})}}};
-addEventListener('pointerdown',down,{passive:true});
-const sq=(x,y,s,al,fill)=>{F.globalAlpha=al;fill?F.fillRect(x-s/2,y-s/2,s,s):F.strokeRect(x-s/2+.5,y-s/2+.5,s-1,s-1)};
-function tick(now){if(!document.getElementById('intro')||!document.documentElement.classList.contains('intro-lock')){on=false;removeEventListener('pointerdown',down);removeEventListener('resize',fit);fg.remove();return}
- const dt=Math.min((now-last)/1000,.05);last=now;t+=dt;F.setTransform(dpr,0,0,dpr,0,0);F.clearRect(0,0,W,H);F.fillStyle=F.strokeStyle='#ede8e0';F.lineWidth=1;
+  const m=3+Math.random()*2|0;for(let i=0;i<m;i++){const a=Math.random()*6.283,v=14+Math.random()*46;P.push({x0,y0,sx:x0+Math.cos(a)*v,sy:y0+Math.sin(a)*v,tx:(cx+.5)*S,ty:(cy+.5)*S,cx,cy,t:-Math.random()*.15,d1:.55+Math.random()*.25,d2:.9+Math.random()*.5})}}},{passive:true});
+const sq=(X,x,y,s,al,fill)=>{X.globalAlpha=al;fill?X.fillRect(x-s/2,y-s/2,s,s):X.strokeRect(x-s/2+.5,y-s/2+.5,s-1,s-1)};
+const endIntro=()=>{intro=false;fc&&fc.remove();fc=F=null;P=[];
+ /* Intro-Quadrate ins Hero-Raster übernehmen */const r=hero.getBoundingClientRect(),old=[...C.values()];C.clear();old.forEach(c=>{const n=cell(Math.floor(((c.cx+.5)*S-r.left)/S),Math.floor(((c.cy+.5)*S-r.top)/S));Object.assign(n,{v:c.v,age:c.age,life:c.life})});fit()};
+function tick(now){const dt=Math.min((now-last)/1000,.05);last=now;t+=dt;
+ if(intro&&(!document.getElementById('intro')||!document.documentElement.classList.contains('intro-lock')))endIntro();
+ const X=intro?F:H2,w=intro?innerWidth:hw,h=intro?innerHeight:hh;
+ const vis=intro||hero.getBoundingClientRect().bottom>0;
+ H2.setTransform(dpr,0,0,dpr,0,0);H2.clearRect(0,0,hw,hh);if(F){F.setTransform(dpr,0,0,dpr,0,0);F.clearRect(0,0,innerWidth,innerHeight)}
+ if(vis){X.fillStyle=X.strokeStyle='#ede8e0';X.lineWidth=1;
  P=P.filter(p=>{p.t+=dt;if(p.t<0)return true;let x,y,s,al;
   if(p.t<p.d1){const u=p.t/p.d1,e=1-Math.pow(1-u,3);x=p.x0+(p.sx-p.x0)*e;y=p.y0+(p.sy-p.y0)*e;s=1.5+u*2.5;al=Math.min(1,u*5)*.6}
   else{const u=Math.min(1,(p.t-p.d1)/p.d2),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;x=p.sx+(p.tx-p.sx)*e;y=p.sy+(p.ty-p.sy)*e;s=4+(Q-4)*e;al=.6-.4*e;
    if(u>=1){const c=cell(p.cx,p.cy);c.v=Math.min(1,c.v+.45);c.age=0;return false}}
-  sq(x,y,s,al,s<8);return true});
+  sq(X,x,y,s,al,s<8);return true});
+ if(!intro){if(t>nextA){nextA=t+.4+Math.random()*.7;A.push({cx:Math.floor(Math.random()*w/S),cy:Math.floor(Math.random()*h/S),t:0,d:3+Math.random()*3,amp:.05+Math.random()*.07})}
+  A=A.filter(a=>{a.t+=dt;if(a.t>a.d)return false;sq(X,(a.cx+.5)*S,(a.cy+.5)*S,Q,a.amp*Math.sin(Math.PI*a.t/a.d),1);return true})}
  for(const [k,c] of C){c.age+=dt;const f=c.age<c.life*.35?1:Math.max(0,1-(c.age-c.life*.35)/(c.life*.65));if(f<=0){C.delete(k);continue}
-  const al=c.v*f*(.17+.05*Math.sin(t*1.3+c.ph)),x=(c.cx+.5)*S,y=(c.cy+.5)*S;sq(x,y,Q,al,1);F.globalAlpha=al*.35;F.fillRect(x-Q/2-3,y-Q/2-3,Q+6,Q+6)}
- F.globalAlpha=1;requestAnimationFrame(tick)}
+  const al=c.v*f*(.17+.05*Math.sin(t*1.3+c.ph)),x=(c.cx+.5)*S,y=(c.cy+.5)*S;sq(X,x,y,Q,al,1);X.globalAlpha=al*.35;X.fillRect(x-Q/2-3,y-Q/2-3,Q+6,Q+6)}
+ X.globalAlpha=1}
+ requestAnimationFrame(tick)}
 requestAnimationFrame(tick)})();
 </script>
 </body>
