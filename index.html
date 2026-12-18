@@ -628,8 +628,10 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>{
 <script>
 /* Zwinkern: alle Profilbilder tauschen kurz auf das Bild mit geschlossenem Auge (läuft auch bei "Bewegung reduzieren") */
 (()=>{const W='img/avatar2-wink.jpg',O='img/avatar2.jpg',pre=new Image();pre.src=W;
-const wink=()=>{const a=[...document.querySelectorAll('img[src="'+O+'"]')];a.forEach(i=>i.src=W);setTimeout(()=>a.forEach(i=>i.src=O),550)};
-pre.decode?pre.decode().then(()=>{setTimeout(wink,1500);setInterval(wink,5500)}).catch(()=>setInterval(wink,5500)):setInterval(wink,5500)})();
+const wink=()=>{const a=[...document.querySelectorAll('img[src="'+O+'"]')];a.forEach(i=>i.src=W);setTimeout(()=>a.forEach(i=>i.src=O),280)};
+const go=()=>{setTimeout(()=>{wink();setTimeout(()=>{wink();setInterval(wink,2300)},600)},300)};
+const wait=()=>{if(document.getElementById('intro')||document.documentElement.classList.contains('intro-lock'))return setTimeout(wait,50);go()};
+(pre.decode?pre.decode():Promise.resolve()).catch(()=>{}).then(wait)})();
 </script>
 <script>
 /* Fade & Rise: jeder Abschnitt gleitet beim ersten Sichtbarwerden sanft hoch (absichtlich auch bei "Bewegung reduzieren") */
