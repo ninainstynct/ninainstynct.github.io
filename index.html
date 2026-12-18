@@ -661,5 +661,15 @@ const frame=()=>{if(++k%60===0)q();const y=scrollY,vh=innerHeight;
  for(const m of mfs){const r=m.getBoundingClientRect();if(r.bottom<-50||r.top>vh+300)continue;const e=ease(cl((vh-r.top)/(vh*.7)));m.style.clipPath=e>=.999?'':`inset(${((1-e)*45).toFixed(2)}% ${((1-e)*12).toFixed(2)}% 0 ${((1-e)*12).toFixed(2)}% round 20px)`}
  requestAnimationFrame(frame)};requestAnimationFrame(frame)})();
 </script>
+<script>
+/* Klick-Quadrate: bei jedem Tipp kleine Quadrate, verteilen sich und werden langsam grösser (wie Intro-Raster) */
+(()=>{const cv=document.createElement('canvas');cv.id='tapsq';cv.setAttribute('aria-hidden','true');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999';document.body.appendChild(cv);
+const c=cv.getContext('2d');let P=[],run=0,dpr=1;const fit=()=>{dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr};fit();addEventListener('resize',fit);
+addEventListener('pointerdown',e=>{const n=14+Math.random()*6|0;for(let i=0;i<n;i++){const a=Math.random()*6.283,v=18+Math.random()*70;P.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s0:1.5+Math.random()*2,s1:7+Math.random()*12,t:0,d:1.4+Math.random()*1.1,del:Math.random()*.18,f:Math.random()<.45})}if(!run){run=1;last=performance.now();requestAnimationFrame(tick)}},{passive:true});
+let last=0;function tick(now){const dt=Math.min((now-last)/1000,.05);last=now;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,innerWidth,innerHeight);
+P=P.filter(p=>{p.t+=dt;const u=(p.t-p.del)/p.d;if(u<0)return true;if(u>=1)return false;const e=1-Math.pow(1-u,3);const x=p.x+p.vx*e,y=p.y+p.vy*e,s=p.s0+(p.s1-p.s0)*u;const al=(u<.15?u/.15:1)*(1-u)*(p.f?.32:.55);
+c.strokeStyle=c.fillStyle='rgba(237,232,224,'+al+')';c.lineWidth=1;p.f?c.fillRect(x-s/2,y-s/2,s,s):c.strokeRect(x-s/2+.5,y-s/2+.5,s-1,s-1);return true});
+if(P.length)requestAnimationFrame(tick);else{run=0;c.clearRect(0,0,innerWidth,innerHeight)}}})();
+</script>
 </body>
 </html>
