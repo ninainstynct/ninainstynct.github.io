@@ -287,6 +287,7 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px
 .bub{position:relative;overflow:hidden;cursor:pointer;isolation:isolate}.bub::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,rgba(0,0,0,.35),rgba(0,0,0,.15) 70%),var(--bi) center/cover no-repeat;opacity:.6;filter:grayscale(.15)}#bubs .bub small{display:none}#bubs .bub b{font-size:clamp(14px,1.45vw,17px);text-shadow:0 1px 10px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.8)}.bub b,.bub small{position:relative;text-shadow:0 1px 6px rgba(0,0,0,.8)}#bubs{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.4vw,18px);padding:18px 0 8px}#bubs .bub{width:auto;height:auto;aspect-ratio:3/4;border-radius:20px;padding:12px;border:1px solid rgba(255,255,255,.16);box-shadow:0 0 22px 4px rgba(205,205,205,.12),0 18px 40px rgba(0,0,0,.45);will-change:auto}#bubs .bub::before{border-radius:inherit}@media(max-width:860px){#bubs{grid-template-columns:repeat(4,1fr)}}@media(max-width:600px){#bubs{grid-template-columns:repeat(3,1fr);gap:10px}#bubs .bub{border-radius:16px;padding:8px}#bubs .bub b{font-size:13px}}
 #zoom .zbub{display:flex;align-items:center;gap:clamp(20px,4vw,56px);max-width:min(900px,92vw);transform:scale(.6);opacity:0;transition:transform .45s cubic-bezier(.2,1.2,.3,1),opacity .3s}#zoom.on .zbub{transform:none;opacity:1}#zoom .zbc{flex:none;width:min(34vw,320px);aspect-ratio:3/4;border-radius:26px;background:var(--bi,none) center/cover no-repeat,radial-gradient(circle at 32% 28%,#3a3a3a,#161616);border:1px solid rgba(255,255,255,.15);box-shadow:0 40px 100px rgba(0,0,0,.7)}#zoom .zbt{flex:1;min-width:0}#zoom .zbt h3{font-size:clamp(26px,3.6vw,42px);letter-spacing:-.02em;margin:0 0 16px}#zoom .zbt ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.14)}#zoom .zbt li{padding:12px 2px;border-bottom:1px solid rgba(255,255,255,.14);font-size:clamp(16px,1.8vw,20px);color:var(--ink)}@media(max-width:640px){#zoom .zbub{flex-direction:column;text-align:center}#zoom .zbc{width:min(52vw,220px)}#zoom .zbt{width:100%}}
 .bubh{text-align:center;font-size:12px;letter-spacing:.08em;color:var(--soft);opacity:.6;margin:0 0 4px}
+nav div a{position:relative;display:inline-block;transition:color .35s,transform .35s,text-shadow .35s}nav div a::after{content:'';position:absolute;inset:4px -10px;border-radius:999px;background:rgba(237,232,224,.07);box-shadow:0 0 18px rgba(237,232,224,.18);opacity:0;transition:opacity .35s;pointer-events:none}nav div a.on{color:var(--ink);transform:scale(1.14);text-shadow:0 0 12px rgba(237,232,224,.55)}nav div a.on::after{opacity:1}
 </style>
 </head>
 <body>
@@ -697,6 +698,12 @@ function tick(now){const dt=Math.min((now-last)/1000,.05);last=now;t+=dt;
  X.globalAlpha=1}
  requestAnimationFrame(tick)}
 requestAnimationFrame(tick)})();
+</script>
+<script>
+/* Nav: aktueller Abschnitt leuchtet und ist etwas grösser (Ninas Wunsch 19.12.) */
+(()=>{const L=[...document.querySelectorAll('nav div a[href^="#"]')],S=L.map(a=>document.querySelector(a.getAttribute('href')));
+const up=()=>{const y=innerHeight*.35;let k=-1,bt=-1e9;S.forEach((s,i)=>{if(!s||s.offsetParent===null)return;const t=s.getBoundingClientRect().top;if(t<=y&&t>bt){bt=t;k=i}});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=S.findIndex(s=>s&&s.id==='contact');L.forEach((a,i)=>a.classList.toggle('on',i===k))};
+addEventListener('scroll',up,{passive:true});addEventListener('resize',up);setTimeout(up,300);up()})();
 </script>
 </body>
 </html>
