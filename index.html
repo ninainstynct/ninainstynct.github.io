@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#121212">
-<script defer src="https://cloud.umami.is/script.js" data-website-id="220868e6-6687-4940-bc98-69cd70214d92" data-domains="nina.instynct.ch"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="220868e6-6687-4940-bc98-69cd70214d92" data-domains="nina.instynct.ch" data-do-not-track="true"></script>
 <meta name="description" content="Media kit of nina.instynct: reach, audience and partnerships. Muay thai, calisthenics, gym, bike.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;700;800&display=swap" rel="stylesheet">
@@ -274,6 +274,7 @@ h3.sub{font-size:22px;margin:0}
 .fl.r{right:max(0px,calc(50% - 560px));bottom:6%;--t:rotateY(-24deg) rotate(6deg);animation-delay:-3.5s}
 @keyframes bob{0%,100%{transform:var(--t) translateY(0) translateZ(80px)}50%{transform:var(--t) translateY(-14px) translateZ(80px)}}
 @media(max-width:900px){.fl{display:none}}
+footer .pvl{color:var(--dim);text-decoration:none}footer .pvl:hover{color:var(--ink)}
 footer{padding:22px max(5vw,16px);font-size:13px;color:var(--dim);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring img,.strip div,.bar i,.fade,.cbg,.fl,.apic img,.arr{animation:none}.fade.f1{display:none}}
@@ -501,7 +502,7 @@ function zoomImg(src,round){let z=document.getElementById('zoom');if(z)z.remove(
  </div>
 </section>
 
-<footer><span>nina.instynct</span><span>Updated <span id="upd"></span></span></footer>
+<footer><span>nina.instynct</span><a class="pvl" href="privacy/">Privacy Policy</a><span>Updated <span id="upd"></span></span></footer>
 
 <script>
 {
