@@ -17,7 +17,7 @@ h1{font-size:clamp(34px,6vw,52px);line-height:1.02;letter-spacing:-.03em;margin:
 .intro{color:var(--soft);margin:0;max-width:60%;font-size:15px}
 form{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .f{display:flex;flex-direction:column;gap:6px}.f.full{grid-column:1/-1}
-label,.lab{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+label,.lab{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}label b,.req b{color:var(--ink)}.f>label,.f>.lab{color:var(--ink)}.f.opt>label,.f.opt>.lab{color:var(--soft);opacity:.7}.f label i,.f .lab i{font-style:normal;font-weight:500;letter-spacing:.04em;text-transform:none;opacity:.8;margin-left:4px}.req{grid-column:1/-1;margin:0;font-size:13px;color:var(--soft)}.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 input,textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;width:100%;-webkit-appearance:none;appearance:none}
 input:focus,textarea:focus{border-color:#5a5650;box-shadow:0 0 0 3px rgba(236,232,226,.06)}
 textarea{min-height:150px;resize:vertical}
@@ -42,17 +42,20 @@ textarea{min-height:150px;resize:vertical}
 <a class="back" href="../?back">← Media kit</a>
 <div class="head"><div class="me"><img src="../img/avatar2.jpg" alt="">nina.instynct</div><div class="ttl"><h1>Collaboration request</h1></div><p class="intro">Tell me about your brand and idea.<br>I will get back to you as soon as possible! 🤍</p></div>
 <form id="f" novalidate>
- <div class="f"><label for="name">Name</label><input id="name" autocomplete="name" required></div>
- <div class="f"><label for="brand">Brand</label><input id="brand" autocomplete="organization" required></div>
- <div class="f"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required></div>
- <div class="f"><label for="timeframe">Timeframe</label><input id="timeframe"></div>
- <div class="f full"><label for="product">Product / topic</label><input id="product"></div>
- <div class="f full"><span class="lab">Type of collaboration</span><div class="chips" id="type">
+ <p class="req full">Fields marked <b>*</b> are required.</p>
+ <div class="f"><label for="name">Name <b>*</b></label><input id="name" autocomplete="name" required></div>
+ <div class="f"><label for="brand">Brand <b>*</b></label><input id="brand" autocomplete="organization" required></div>
+ <div class="f"><label for="email">E-mail <b>*</b></label><input id="email" type="email" autocomplete="email" required></div>
+ <div class="f opt"><label for="web">Website / socials <i>optional</i></label><input id="web" autocomplete="url" placeholder="e.g. brand.com or @brand"></div>
+ <div class="f full opt"><label for="product">Product / topic <i>optional</i></label><input id="product"></div>
+ <div class="f full opt"><span class="lab">Timeframe <i>optional</i></span><div class="chips" id="time"><label class="chip"><input type="radio" name="t" value="ASAP"><span>ASAP</span></label><label class="chip"><input type="radio" name="t" value="1–3 months"><span>1–3 months</span></label><label class="chip"><input type="radio" name="t" value="Later"><span>Later</span></label><label class="chip"><input type="radio" name="t" value="Flexible"><span>Flexible</span></label></div></div>
+ <div class="hp" aria-hidden="true"><label for="hp_url">Leave this empty</label><input id="hp_url" tabindex="-1" autocomplete="off"></div>
+ <div class="f full opt"><span class="lab">Type of collaboration <i>optional</i></span><div class="chips" id="type">
   <label class="chip"><input type="checkbox" value="Ambassador"><span>Ambassador</span></label><label class="chip"><input type="checkbox" value="Instagram"><span>Instagram</span></label><label class="chip"><input type="checkbox" value="TikTok"><span>TikTok</span></label><label class="chip"><input type="checkbox" value="UGC"><span>UGC</span></label></div></div>
- <div class="f full"><span class="lab">Budget</span><div class="chips" id="budget">
+ <div class="f full opt"><span class="lab">Budget <i>optional</i></span><div class="chips" id="budget">
   <label class="chip"><input type="radio" name="b" value="Under 500"><span>Under 500</span></label><label class="chip"><input type="radio" name="b" value="500 – 1,000"><span>500 – 1,000</span></label><label class="chip"><input type="radio" name="b" value="1,000 – 2,500"><span>1,000 – 2,500</span></label><label class="chip"><input type="radio" name="b" value="2,500 – 6,000"><span>2,500 – 6,000</span></label><label class="chip"><input type="radio" name="b" value="6,000+"><span>6,000+</span></label></div>
   <div class="cur" id="cur"><label class="chip"><input type="radio" name="c" value="CHF"><span>CHF</span></label><label class="chip"><input type="radio" name="c" value="EUR"><span>EUR</span></label><label class="chip"><input type="radio" name="c" value="USD"><span>USD</span></label><label class="chip"><input type="radio" name="c" value="other"><span>Other</span></label><input id="curOther" aria-label="Other currency"></div></div>
- <div class="f full"><label for="message">Message</label><textarea id="message"></textarea></div>
+ <div class="f full opt"><label for="message">Message <i>optional</i></label><textarea id="message"></textarea></div>
  <div class="acts"><button class="btn pri" type="submit">Send request</button><button class="btn" type="button" id="copy">Copy request</button></div>
  <p class="msg" id="msg" aria-live="polite"></p>
  <div class="paste" id="paste" hidden><b>Almost done ✓</b><span>Your request is copied. In the e-mail that opens, tap and hold the empty text field, choose <b>Paste</b> and send it.</span><button class="btn" type="button" id="again">Open e-mail again</button></div>
@@ -61,11 +64,11 @@ textarea{min-height:150px;resize:vertical}
 <div class="done" id="done" hidden><div class="dhead" id="dhead"></div><b>Request sent ✓</b><p>Thank you, <span id="okName"></span>. Your request has reached me, and a confirmation is on its way to your inbox. You can expect my reply within <span style="white-space:nowrap">2 to 5 business days.</span></p><a class="btn" href="../?back">Back to the media kit</a><div class="dsoc"><a href="https://www.instagram.com/nina.instynct/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></i><span>@nina.instynct</span></a><a href="https://www.tiktok.com/@nina.instynct" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></i><span>@nina.instynct</span></a><a href="https://www.tiktok.com/@nina.muaythai" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></i><span>@nina.muaythai</span></a></div></div>
 </div>
 <script>
-(()=>{const SOCIALS=/[?&]from=socials\b/.test(location.search);if(SOCIALS)document.querySelectorAll('a[href="../?back"]').forEach(a=>{if(a.classList.contains('back'))a.remove();else{a.href='https://socials.instynct.ch/';a.textContent='Back to my links'}});const $=id=>document.getElementById(id),f=$('f'),msg=$('msg');
+(()=>{const T0=performance.now();const SOCIALS=/[?&]from=socials\b/.test(location.search);if(SOCIALS)document.querySelectorAll('a[href="../?back"]').forEach(a=>{if(a.classList.contains('back'))a.remove();else{a.href='https://socials.instynct.ch/';a.textContent='Back to my links'}});const $=id=>document.getElementById(id),f=$('f'),msg=$('msg');
 document.querySelectorAll('#cur input[name=c]').forEach(r=>r.addEventListener('change',()=>{$('curOther').style.display=$('cur').querySelector('input[value=other]').checked?'block':'none'}));
 const val=()=>{const t=[...document.querySelectorAll('#type input:checked')].map(i=>i.value).join(', ');const b=document.querySelector('#budget input:checked')?.value||'';let c=document.querySelector('#cur input:checked')?.value||'';if(c==='other')c=$('curOther').value.trim();
- return {name:$('name').value.trim(),brand:$('brand').value.trim(),email:$('email').value.trim(),time:$('timeframe').value.trim(),product:$('product').value.trim(),type:t,budget:b?(b+(c?' '+c:'')):'',message:$('message').value.trim()}};
-const text=v=>['Collaboration request','','Name: '+v.name,'Brand: '+v.brand,'E-mail: '+v.email,'Timeframe: '+(v.time||'-'),'Product / topic: '+(v.product||'-'),'Type of collaboration: '+(v.type||'-'),'Budget: '+(v.budget||'-'),'','Message:',v.message||'-'].join('\n');
+ return {name:$('name').value.trim(),brand:$('brand').value.trim(),email:$('email').value.trim(),time:document.querySelector('#time input:checked')?.value||'',web:$('web').value.trim(),product:$('product').value.trim(),type:t,budget:b?(b+(c?' '+c:'')):'',message:$('message').value.trim()}};
+const text=v=>['Collaboration request','','Name: '+v.name,'Brand: '+v.brand,'E-mail: '+v.email,'Website / socials: '+(v.web||'-'),'Timeframe: '+(v.time||'-'),'Product / topic: '+(v.product||'-'),'Type of collaboration: '+(v.type||'-'),'Budget: '+(v.budget||'-'),'','Message:',v.message||'-'].join('\n');
 const check=v=>{let ok=true;['name','brand','email'].forEach(k=>{const el=$(k),bad=!el.value.trim()||(k==='email'&&!/^\S+@\S+\.\S+$/.test(el.value.trim()));el.classList.toggle('err',bad);if(bad)ok=false});if(!ok)msg.textContent='Please fill in your name, brand and e-mail.';return ok};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/\n/g,'<br>');
 const FONT="'Inter Tight',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
@@ -74,7 +77,7 @@ const html=v=>{const row=(l,x)=>`<tr><td style="padding:14px 0;border-top:1px so
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%;">
 <tr><td style="padding-bottom:6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td valign="middle" style="font-size:34px;line-height:40px;font-weight:800;color:#ece8e2;letter-spacing:-1px;">Collaboration request</td><td valign="middle" align="right" style="white-space:nowrap;padding-left:12px;"><img src="https://nina.instynct.ch/img/avatar2.jpg" width="28" height="28" alt="" style="display:inline-block;width:28px;height:28px;border-radius:50%;vertical-align:middle;border:0;"><span style="font-size:14px;font-weight:700;color:#ece8e2;vertical-align:middle;padding-left:8px;">nina.instynct</span></td></tr></table></td></tr>
 <tr><td style="font-size:19px;line-height:28px;color:#9b968f;padding-bottom:18px;">from ${esc(v.brand)}</td></tr>
-${row('Name',v.name)}${row('Brand',v.brand)}${row('E-mail',v.email)}${row('Timeframe',v.time)}${row('Product / topic',v.product)}${row('Type of collaboration',v.type)}${row('Budget',v.budget)}${row('Message',v.message)}
+${row('Name',v.name)}${row('Brand',v.brand)}${row('E-mail',v.email)}${row('Website / socials',v.web)}${row('Timeframe',v.time)}${row('Product / topic',v.product)}${row('Type of collaboration',v.type)}${row('Budget',v.budget)}${row('Message',v.message)}
 <tr><td style="border-top:1px solid #2b2b2b;padding-top:16px;font-size:14px;line-height:22px;color:#5f5b56;text-align:right;">Sent via nina.instynct.ch/request</td></tr>
 </table></td></tr></table>`};
 /* EmailJS (Ninas Konto, öffentliche IDs). Leer = Fallback Kopieren + Mail-App */
@@ -92,7 +95,7 @@ ${HEAD(false)}
 <tr><td style="padding:28px 30px 6px 30px;font-size:20px;line-height:32px;color:#ece8e2;">Hi ${esc(v.name)},<br><br>thank you for reaching out on behalf of ${esc(v.brand)}. Your request has arrived safely, and I'll review it personally. You can expect my reply within 2 to 5 business days.<br><br>Warm regards,<br>Nina :)</td></tr>
 <tr><td style="padding:22px 30px 0 30px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 <tr><td style="font-size:13px;line-height:18px;letter-spacing:2px;text-transform:uppercase;color:#5f5b56;font-weight:700;padding-bottom:6px;">Your request</td></tr>
-${row('Brand',v.brand)}${row('Product / topic',v.product)}${row('Type of collaboration',v.type)}${row('Budget',v.budget)}${row('Timeframe',v.time)}${row('Message',v.message)}
+${row('Brand',v.brand)}${v.web?row('Website / socials',v.web):''}${row('Product / topic',v.product)}${row('Type of collaboration',v.type)}${row('Budget',v.budget)}${row('Timeframe',v.time)}${row('Message',v.message)}
 <tr><td style="border-top:1px solid #2b2b2b;padding-top:16px;font-size:16px;line-height:26px;">${SOC}</td></tr>
 ${SOCIALS?'<tr><td style="padding:0 0 28px 0;"></td></tr>':`<tr><td style="font-size:16px;line-height:24px;text-align:right;padding:6px 0 28px 0;"><a href="https://nina.instynct.ch" style="color:#9b968f;text-decoration:none;">nina.instynct.ch</a></td></tr>`}
 </table></td></tr>
@@ -100,17 +103,18 @@ ${SOCIALS?'<tr><td style="padding:0 0 28px 0;"></td></tr>':`<tr><td style="font-
 const mail=(v,body)=>{location.href='mailto:nina@instynct.ch?subject='+encodeURIComponent('Collaboration request: '+v.brand)+(body?'&body='+encodeURIComponent(body):'')};
 const legacy=(v,h,t)=>{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})]).then(()=>{$('paste').hidden=false;msg.textContent='';$('paste').scrollIntoView({block:'center'});setTimeout(()=>mail(v,''),900)}).catch(()=>mail(v,t))}else mail(v,t)};
 let busy=false;if(EJ.service&&EJ.key&&EJ.tplNina)$('note').textContent='Your request is sent directly to me, and you will receive a confirmation by e-mail.';
-f.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const v=val();if(!check(v))return;const h=html(v),t=text(v);
+const showDone=v=>{$('okName').textContent=v.name;$('dhead').innerHTML='<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;margin:0 auto;font-family:inherit;color:#ece8e2">'+HEAD(false)+'</table>';document.querySelector('.head').hidden=true;f.hidden=true;$('done').hidden=false;scrollTo({top:0,behavior:'smooth'})};const spam=v=>{busy=true;setTimeout(()=>showDone(v),900)};
+f.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const v=val();if(!check(v))return;if($('hp_url').value||performance.now()-T0<4000){spam(v);return}const h=html(v),t=text(v);
  if(!EJ.service||!EJ.key||!EJ.tplNina)return legacy(v,h,t);
  busy=true;const sb=f.querySelector('button[type=submit]');sb.disabled=true;sb.textContent='Sending…';msg.textContent='';
  ejSend(EJ.tplNina,{subject:'Collaboration request: '+v.brand,reply_to:v.email,from_name:v.name+' ('+v.brand+')',html:h,text:t})
  .then(()=>{const c=EJ.tplBrand?ejSend(EJ.tplBrand,{subject:'Your collaboration request has arrived',to_email:v.email,to_name:v.name,reply_to:'nina@instynct.ch',html:confirm(v)}).catch(()=>{}):Promise.resolve();return c})
- .then(()=>{$('okName').textContent=v.name;$('dhead').innerHTML='<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;margin:0 auto;font-family:inherit;color:#ece8e2">'+HEAD(false)+'</table>';document.querySelector('.head').hidden=true;f.hidden=true;$('done').hidden=false;scrollTo({top:0,behavior:'smooth'})})
+ .then(()=>showDone(v))
  .catch(()=>{busy=false;sb.disabled=false;sb.textContent='Send request';msg.textContent='Sending failed. Please try again, or use "Copy request" and send it by e-mail.'})});
 $('again').addEventListener('click',()=>{const v=val();if(check(v))mail(v,'')});
 $('copy').addEventListener('click',async()=>{const v=val();if(!check(v))return;const t=text(v);try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
  msg.textContent='Copied. Paste it into an e-mail to nina@instynct.ch.'});
-{const pv=new URLSearchParams(location.search).get('preview');if(pv){const v={name:'Lia',brand:'Example Brand',email:'lia@example.com',time:'March 2027',product:'Sports wear',type:'Instagram, UGC',budget:'1,000 – 2,500',currency:'CHF',message:'This is a preview. Nothing was sent.'};
+{const pv=new URLSearchParams(location.search).get('preview');if(pv){const v={name:'Lia',brand:'Example Brand',email:'lia@example.com',time:'1–3 months',web:'@examplebrand',product:'Sports wear',type:'Instagram, UGC',budget:'1,000 – 2,500',currency:'CHF',message:'This is a preview. Nothing was sent.'};
 if(pv==='mail'){document.body.innerHTML=confirm(v);document.body.style.margin='0'}else{document.getElementById('okName').textContent=v.name;document.getElementById('dhead').innerHTML='<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;margin:0 auto;font-family:inherit;color:#ece8e2">'+HEAD(false)+'</table>';document.querySelector('.head').hidden=true;document.querySelector('form').hidden=true;document.getElementById('done').hidden=false}}}
 })();
 </script></body></html>
