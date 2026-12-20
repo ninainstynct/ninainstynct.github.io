@@ -631,7 +631,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>{
 /* Zwinkern: alle Profilbilder tauschen kurz auf das Bild mit geschlossenem Auge (läuft auch bei "Bewegung reduzieren") */
 (()=>{const W='img/avatar2-wink.jpg',O='img/avatar2.jpg',pre=new Image();pre.src=W;
 const wink=()=>{const a=[...document.querySelectorAll('img[src="'+O+'"]')];a.forEach(i=>i.src=W);setTimeout(()=>a.forEach(i=>i.src=O),280)};
-let started=false;const go=()=>{if(started)return;started=true;setTimeout(()=>{wink();setInterval(wink,2400)},500)};
+let started=false;const go=()=>{if(started)return;started=true;let lastD=0;const nxt=()=>{let d;do{d=1500+Math.random()*1700}while(Math.abs(d-lastD)<400);lastD=d;setTimeout(()=>{wink();nxt()},d)};setTimeout(()=>{wink();nxt()},500)};
 const en=document.querySelector('#intro .ent,#intro .skip');document.querySelectorAll('#intro .ent,#intro .skip').forEach(b=>b.addEventListener('click',go));
 const wait=()=>{if(started)return;if(document.getElementById('intro')||document.documentElement.classList.contains('intro-lock'))return setTimeout(wait,50);go()};
 (pre.decode?pre.decode():Promise.resolve()).catch(()=>{}).then(wait)})();
