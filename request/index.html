@@ -88,8 +88,8 @@ ${gap?`<tr><td style="padding:18px 24px 4px 24px;"><table role="presentation" wi
 const confirm=v=>{const row=(l,x)=>`<tr><td style="padding:10px 0;border-top:1px solid #2b2b2b;"><div style="font-size:12px;line-height:16px;letter-spacing:2px;text-transform:uppercase;color:#9b968f;font-weight:700;">${l}</div><div style="font-size:18px;line-height:27px;color:#ece8e2;margin-top:3px;">${x?esc(x):'–'}</div></td></tr>`;
  return `<table id="wrap" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#121212" style="width:100%;background-color:#121212;"><tr><td align="center" bgcolor="#121212" style="padding:0;font-family:${FONT};color:#ece8e2;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;width:100%;">
-${HEAD()}
-<tr><td style="padding:28px 30px 6px 30px;font-size:20px;line-height:32px;color:#ece8e2;">Hi ${esc(v.name)},<br><br>thank you for reaching out on behalf of ${esc(v.brand)}. Your request has arrived safely, and I'll review it personally. You can expect my reply within 2 to 5 business days.<br><br>Talk soon,<br>Nina</td></tr>
+${HEAD(false)}
+<tr><td style="padding:28px 30px 6px 30px;font-size:20px;line-height:32px;color:#ece8e2;">Hi ${esc(v.name)},<br><br>thank you for reaching out on behalf of ${esc(v.brand)}. Your request has arrived safely, and I'll review it personally. You can expect my reply within 2 to 5 business days.<br><br>Warm regards,<br>Nina :)</td></tr>
 <tr><td style="padding:22px 30px 0 30px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 <tr><td style="font-size:13px;line-height:18px;letter-spacing:2px;text-transform:uppercase;color:#5f5b56;font-weight:700;padding-bottom:6px;">Your request</td></tr>
 ${row('Brand',v.brand)}${row('Product / topic',v.product)}${row('Type of collaboration',v.type)}${row('Budget',v.budget)}${row('Timeframe',v.time)}${row('Message',v.message)}
