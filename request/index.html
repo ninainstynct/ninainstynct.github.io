@@ -78,7 +78,7 @@ ${row('Name',v.name)}${row('Brand',v.brand)}${row('E-mail',v.email)}${row('Timef
 <tr><td style="border-top:1px solid #2b2b2b;padding-top:16px;font-size:14px;line-height:22px;color:#5f5b56;text-align:right;">Sent via nina.instynct.ch/request</td></tr>
 </table></td></tr></table>`};
 /* EmailJS (Ninas Konto, öffentliche IDs). Leer = Fallback Kopieren + Mail-App */
-const EJ={service:'',tplNina:'',tplBrand:'',key:''};
+const EJ={service:'service_jirtja6',tplNina:'template_hrqzjvf',tplBrand:'template_z57kz8g',key:'kn_jxYIoIOSrcyjMV'};
 const ejSend=(tpl,params)=>fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EJ.service,template_id:tpl,user_id:EJ.key,template_params:params})}).then(r=>{if(!r.ok)throw new Error('EmailJS '+r.status);return r});
 const SOC=`<a href="https://www.instagram.com/nina.instynct" style="color:#ece8e2;text-decoration:none;font-weight:600;white-space:nowrap;">Instagram</a>&nbsp;&nbsp;&nbsp; <a href="https://www.tiktok.com/@nina.instynct" style="color:#ece8e2;text-decoration:none;font-weight:600;white-space:nowrap;">TikTok</a>&nbsp;&nbsp;&nbsp; <a href="https://www.tiktok.com/@nina.muaythai" style="color:#ece8e2;text-decoration:none;font-weight:600;white-space:nowrap;">TikTok Muay Thai</a>`;
 const confirm=v=>{const row=(l,x)=>`<tr><td style="padding:10px 0;border-top:1px solid #2b2b2b;"><div style="font-size:12px;line-height:16px;letter-spacing:2px;text-transform:uppercase;color:#9b968f;font-weight:700;">${l}</div><div style="font-size:17px;line-height:26px;color:#ece8e2;margin-top:3px;">${x?esc(x):'–'}</div></td></tr>`;
