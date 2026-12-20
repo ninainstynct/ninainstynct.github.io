@@ -34,6 +34,7 @@ textarea{min-height:150px;resize:vertical}
 .note{grid-column:1/-1;color:var(--soft);font-size:14px;margin:0}
 .note a{color:var(--ink)}
 .msg{grid-column:1/-1;font-size:14px;color:var(--ink);min-height:20px;margin:0}
+.paste{grid-column:1/-1;display:flex;flex-direction:column;gap:10px;align-items:flex-start;border:1px solid #4a4741;background:#1b1b1b;border-radius:16px;padding:18px 20px;font-size:16px}.paste[hidden]{display:none}.paste span{color:var(--soft)}.paste span b{color:var(--ink)}
 .err{border-color:#7a4a44!important}
 @media(max-width:600px){form{grid-template-columns:1fr}h1,.intro{max-width:none}.head::after{inset:0;opacity:.22;-webkit-mask:none;mask:none}}
 </style></head><body><div class="wrap">
@@ -53,7 +54,8 @@ textarea{min-height:150px;resize:vertical}
  <div class="f full"><label for="message">Message</label><textarea id="message"></textarea></div>
  <div class="acts"><button class="btn pri" type="submit">Send request</button><button class="btn" type="button" id="copy">Copy request</button></div>
  <p class="msg" id="msg" aria-live="polite"></p>
- <p class="note">"Send request" opens your e-mail app with everything filled in, ready to send to <a href="mailto:nina@instynct.ch">nina@instynct.ch</a>. If that doesn't work, copy the request and paste it into an e-mail.</p>
+ <div class="paste" id="paste" hidden><b>Almost done ✓</b><span>Your request is copied. In the e-mail that opens, tap and hold the empty text field, choose <b>Paste</b> and send it.</span><button class="btn" type="button" id="again">Open e-mail again</button></div>
+ <p class="note">"Send request" copies your request and opens your e-mail app to <a href="mailto:nina@instynct.ch">nina@instynct.ch</a>. Just paste it in and send.</p>
 </form></div>
 <script>
 (()=>{const $=id=>document.getElementById(id),f=$('f'),msg=$('msg');
@@ -62,8 +64,22 @@ const val=()=>{const t=[...document.querySelectorAll('#type input:checked')].map
  return {name:$('name').value.trim(),brand:$('brand').value.trim(),email:$('email').value.trim(),time:$('timeframe').value.trim(),product:$('product').value.trim(),type:t,budget:b?(b+(c?' '+c:'')):'',message:$('message').value.trim()}};
 const text=v=>['Collaboration request','','Name: '+v.name,'Brand: '+v.brand,'E-mail: '+v.email,'Timeframe: '+(v.time||'-'),'Product / topic: '+(v.product||'-'),'Type of collaboration: '+(v.type||'-'),'Budget: '+(v.budget||'-'),'','Message:',v.message||'-'].join('\n');
 const check=v=>{let ok=true;['name','brand','email'].forEach(k=>{const el=$(k),bad=!el.value.trim()||(k==='email'&&!/^\S+@\S+\.\S+$/.test(el.value.trim()));el.classList.toggle('err',bad);if(bad)ok=false});if(!ok)msg.textContent='Please fill in your name, brand and e-mail.';return ok};
-f.addEventListener('submit',e=>{e.preventDefault();const v=val();if(!check(v))return;msg.textContent='Your e-mail app is opening…';
- location.href='mailto:nina@instynct.ch?subject='+encodeURIComponent('Collaboration request: '+v.brand)+'&body='+encodeURIComponent(text(v))});
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/\n/g,'<br>');
+const FONT="'Inter Tight',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
+const html=v=>{const row=(l,x)=>`<tr><td style="padding:14px 0;border-top:1px solid #2b2b2b;"><div style="font-size:12px;line-height:16px;letter-spacing:2px;text-transform:uppercase;color:#9b968f;font-weight:700;">${l}</div><div style="font-size:19px;line-height:28px;color:#ece8e2;margin-top:4px;">${x?esc(x):'–'}</div></td></tr>`;
+ return `<table id="wrap" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#121212" style="width:100%;background-color:#121212;"><tr><td align="center" style="padding:28px 16px;font-family:${FONT};">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%;">
+<tr><td style="padding-bottom:18px;"><img src="https://nina.instynct.ch/img/avatar2.jpg" width="56" height="56" alt="" style="display:inline-block;width:56px;height:56px;border-radius:50%;vertical-align:middle;border:0;"><span style="font-size:18px;font-weight:800;color:#ece8e2;vertical-align:middle;padding-left:12px;">nina.instynct</span></td></tr>
+<tr><td style="font-size:38px;line-height:42px;font-weight:800;color:#ece8e2;letter-spacing:-1px;padding-bottom:6px;">Collaboration request</td></tr>
+<tr><td style="font-size:19px;line-height:28px;color:#9b968f;padding-bottom:18px;">from ${esc(v.brand)}</td></tr>
+${row('Name',v.name)}${row('Brand',v.brand)}${row('E-mail',v.email)}${row('Timeframe',v.time)}${row('Product / topic',v.product)}${row('Type of collaboration',v.type)}${row('Budget',v.budget)}${row('Message',v.message)}
+<tr><td style="border-top:1px solid #2b2b2b;padding-top:16px;font-size:14px;line-height:22px;color:#5f5b56;text-align:right;">Sent via nina.instynct.ch/request</td></tr>
+</table></td></tr></table>`};
+const mail=(v,body)=>{location.href='mailto:nina@instynct.ch?subject='+encodeURIComponent('Collaboration request: '+v.brand)+(body?'&body='+encodeURIComponent(body):'')};
+f.addEventListener('submit',e=>{e.preventDefault();const v=val();if(!check(v))return;const h=html(v),t=text(v);
+ if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})]).then(()=>{$('paste').hidden=false;msg.textContent='';$('paste').scrollIntoView({block:'center'});setTimeout(()=>mail(v,''),900)}).catch(()=>mail(v,t))}
+ else mail(v,t)});
+$('again').addEventListener('click',()=>{const v=val();if(check(v))mail(v,'')});
 $('copy').addEventListener('click',async()=>{const v=val();if(!check(v))return;const t=text(v);try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
  msg.textContent='Copied. Paste it into an e-mail to nina@instynct.ch.'});
 })();
