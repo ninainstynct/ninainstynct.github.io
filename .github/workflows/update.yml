@@ -23,10 +23,12 @@ jobs:
         run: node scripts/update-instagram.mjs
       - name: Vorschaubilder verkleinern
         run: pip install -q pillow && python3 scripts/shrink.py
+      - name: Privacy Policy prüfen und Datum setzen
+        run: node scripts/privacy-check.mjs
       - name: Speichern
         run: |
           git config user.name "mediakit-bot"
           git config user.email "mediakit-bot@users.noreply.github.com"
-          git add data.json img/content && (if [ -d video ]; then git add video; fi)
-          git diff --cached --quiet || git commit -m "Instagram-Zahlen aktualisiert"
+          git add data.json privacy/index.html img/content && (if [ -d video ]; then git add video; fi)
+          git diff --cached --quiet || git commit -m "Instagram-Zahlen und Privacy-Datum aktualisiert"
           git push
