@@ -10,7 +10,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight"
 .wrap{max-width:760px;margin:0 auto;padding:clamp(16px,4vw,40px) max(5vw,16px) 60px}
 .back{display:inline-block;color:var(--soft);text-decoration:none;font-size:14px;margin-bottom:14px}.back:hover{color:var(--ink)}
 .head{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:#161616;padding:clamp(22px,4vw,34px);min-height:210px}
-.head::after{content:'';position:absolute;inset:0 0 0 42%;background:url(../img/fog.jpg) center 20%/cover;opacity:.6;-webkit-mask:linear-gradient(90deg,transparent,#000 30%);mask:linear-gradient(90deg,transparent,#000 30%)}
+.head::after{content:'';position:absolute;top:0;bottom:0;right:0;aspect-ratio:1038/1100;background:url(../img/req-head.jpg) center/cover no-repeat;opacity:.8;-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%)}
 .head>*{position:relative;z-index:1}
 .ttl{margin:34px 0 12px;max-width:62%}.ttl h1{margin:0;max-width:none;font-size:clamp(28px,4.2vw,38px);white-space:nowrap}@media(max-width:600px){.ttl h1{white-space:normal}}.head .me{position:absolute;top:18px;right:20px;z-index:2;display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;white-space:nowrap;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(18,18,18,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.me img{width:28px;height:28px;border-radius:50%}
 h1{font-size:clamp(34px,6vw,52px);line-height:1.02;letter-spacing:-.03em;margin:18px 0 10px;font-weight:800;max-width:60%}
@@ -37,7 +37,7 @@ textarea{min-height:150px;resize:vertical}
 .paste{grid-column:1/-1;display:flex;flex-direction:column;gap:10px;align-items:flex-start;border:1px solid #4a4741;background:#1b1b1b;border-radius:16px;padding:18px 20px;font-size:16px}.paste[hidden]{display:none}.paste span{color:var(--soft)}.paste span b{color:var(--ink)}
 .dhead{margin:-8px -8px 26px}.head[hidden]{display:none}.done{text-align:center;margin-top:18px;border:1px solid var(--line);background:#121212;border-radius:22px;padding:clamp(24px,4vw,36px)}.done[hidden],form[hidden]{display:none}.done b{display:block;font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-.02em;margin-bottom:10px}.done p{color:var(--soft);font-size:18px;line-height:1.6;margin:0 auto 22px;max-width:560px}.done .btn{display:inline-block;text-decoration:none}
 .err{border-color:#7a4a44!important}
-@media(max-width:600px){form{grid-template-columns:1fr}h1,.intro,.ttl{max-width:none}.head::after{inset:0;opacity:.22;-webkit-mask:none;mask:none}}
+@media(max-width:600px){form{grid-template-columns:1fr}h1,.intro,.ttl{max-width:none}.head::after{inset:0;aspect-ratio:auto;background-position:center 62%;opacity:.28;-webkit-mask:none;mask:none}}
 </style></head><body><div class="wrap">
 <a class="back" href="../">← Media kit</a>
 <div class="head"><div class="me"><img src="../img/avatar2.jpg" alt="">nina.instynct</div><div class="ttl"><h1>Collaboration request</h1></div><p class="intro">Tell me about your brand and idea.<br>I will get back to you as soon as possible! 🤍</p></div>
