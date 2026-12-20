@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Collab Request · nina.instynct</title><meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--panel:#1b1b1b;--line:#2b2b2b;--ink:#ece8e2;--soft:#9b968f;--dim:#5f5b56;--r:16px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(16px,4vw,40px) max(5vw,16px) 60px}
+.back{display:inline-block;color:var(--soft);text-decoration:none;font-size:14px;margin-bottom:14px}.back:hover{color:var(--ink)}
+.head{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:#161616;padding:clamp(22px,4vw,34px);min-height:210px}
+.head::after{content:'';position:absolute;inset:0 0 0 40%;background:url(../img/fog.jpg) center/cover;opacity:.55;-webkit-mask:linear-gradient(90deg,transparent,#000 55%);mask:linear-gradient(90deg,transparent,#000 55%)}
+.head>*{position:relative;z-index:1}
+.me{display:flex;align-items:center;gap:12px;font-weight:800;font-size:17px}.me img{width:46px;height:46px;border-radius:50%}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.02;letter-spacing:-.03em;margin:18px 0 10px;font-weight:800;max-width:60%}
+.intro{color:var(--soft);margin:0;max-width:60%;font-size:15px}
+form{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{display:flex;flex-direction:column;gap:6px}.f.full{grid-column:1/-1}
+label,.lab{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+input,textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;width:100%;-webkit-appearance:none;appearance:none}
+input:focus,textarea:focus{border-color:#5a5650;box-shadow:0 0 0 3px rgba(236,232,226,.06)}
+textarea{min-height:150px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;text-transform:none;letter-spacing:0;font-size:inherit;font-weight:inherit;color:inherit}.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:inline-block;padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--soft);font-weight:500;font-size:15px;transition:.2s}
+.chip input:checked+span{background:var(--ink);color:#121212;border-color:var(--ink)}
+.chip input:focus-visible+span{box-shadow:0 0 0 3px rgba(236,232,226,.25)}
+.cur{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+#curOther{max-width:140px;padding:9px 12px;display:none}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{font:inherit;font-weight:700;font-size:16px;border-radius:999px;padding:14px 22px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.btn.pri{background:var(--ink);color:#121212;border-color:var(--ink)}
+.note{grid-column:1/-1;color:var(--soft);font-size:14px;margin:0}
+.note a{color:var(--ink)}
+.msg{grid-column:1/-1;font-size:14px;color:var(--ink);min-height:20px;margin:0}
+.err{border-color:#7a4a44!important}
+@media(max-width:600px){form{grid-template-columns:1fr}h1,.intro{max-width:none}.head::after{inset:0;opacity:.22;-webkit-mask:none;mask:none}}
+</style></head><body><div class="wrap">
+<a class="back" href="../">← Media kit</a>
+<div class="head"><div class="me"><img src="../img/avatar2.jpg" alt="">nina.instynct</div><h1>Collaboration request</h1><p class="intro">Tell me about your brand and idea.<br>I will get back to you as soon as possible.</p></div>
+<form id="f" novalidate>
+ <div class="f"><label for="name">Name</label><input id="name" autocomplete="name" required></div>
+ <div class="f"><label for="brand">Brand</label><input id="brand" autocomplete="organization" required></div>
+ <div class="f"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required></div>
+ <div class="f"><label for="timeframe">Timeframe</label><input id="timeframe"></div>
+ <div class="f full"><label for="product">Product / topic</label><input id="product"></div>
+ <div class="f full"><span class="lab">Type of collaboration</span><div class="chips" id="type">
+  <label class="chip"><input type="checkbox" value="Ambassador"><span>Ambassador</span></label><label class="chip"><input type="checkbox" value="Instagram"><span>Instagram</span></label><label class="chip"><input type="checkbox" value="TikTok"><span>TikTok</span></label><label class="chip"><input type="checkbox" value="UGC"><span>UGC</span></label></div></div>
+ <div class="f full"><span class="lab">Budget</span><div class="chips" id="budget">
+  <label class="chip"><input type="radio" name="b" value="Under 500"><span>Under 500</span></label><label class="chip"><input type="radio" name="b" value="500 – 1,000"><span>500 – 1,000</span></label><label class="chip"><input type="radio" name="b" value="1,000 – 2,500"><span>1,000 – 2,500</span></label><label class="chip"><input type="radio" name="b" value="2,500+"><span>2,500+</span></label></div>
+  <div class="cur" id="cur"><label class="chip"><input type="radio" name="c" value="CHF"><span>CHF</span></label><label class="chip"><input type="radio" name="c" value="EUR"><span>EUR</span></label><label class="chip"><input type="radio" name="c" value="USD"><span>USD</span></label><label class="chip"><input type="radio" name="c" value="other"><span>Other</span></label><input id="curOther" aria-label="Other currency"></div></div>
+ <div class="f full"><label for="message">Message</label><textarea id="message"></textarea></div>
+ <div class="acts"><button class="btn pri" type="submit">Send request</button><button class="btn" type="button" id="copy">Copy request</button></div>
+ <p class="msg" id="msg" aria-live="polite"></p>
+ <p class="note">"Send request" opens your e-mail app with everything filled in, ready to send to <a href="mailto:nina@instynct.ch">nina@instynct.ch</a>. If that doesn't work, copy the request and paste it into an e-mail.</p>
+</form></div>
+<script>
+(()=>{const $=id=>document.getElementById(id),f=$('f'),msg=$('msg');
+document.querySelectorAll('#cur input[name=c]').forEach(r=>r.addEventListener('change',()=>{$('curOther').style.display=$('cur').querySelector('input[value=other]').checked?'block':'none'}));
+const val=()=>{const t=[...document.querySelectorAll('#type input:checked')].map(i=>i.value).join(', ');const b=document.querySelector('#budget input:checked')?.value||'';let c=document.querySelector('#cur input:checked')?.value||'';if(c==='other')c=$('curOther').value.trim();
+ return {name:$('name').value.trim(),brand:$('brand').value.trim(),email:$('email').value.trim(),time:$('timeframe').value.trim(),product:$('product').value.trim(),type:t,budget:b?(b+(c?' '+c:'')):'',message:$('message').value.trim()}};
+const text=v=>['Collaboration request','','Name: '+v.name,'Brand: '+v.brand,'E-mail: '+v.email,'Timeframe: '+(v.time||'-'),'Product / topic: '+(v.product||'-'),'Type of collaboration: '+(v.type||'-'),'Budget: '+(v.budget||'-'),'','Message:',v.message||'-'].join('\n');
+const check=v=>{let ok=true;['name','brand','email'].forEach(k=>{const el=$(k),bad=!el.value.trim()||(k==='email'&&!/^\S+@\S+\.\S+$/.test(el.value.trim()));el.classList.toggle('err',bad);if(bad)ok=false});if(!ok)msg.textContent='Please fill in your name, brand and e-mail.';return ok};
+f.addEventListener('submit',e=>{e.preventDefault();const v=val();if(!check(v))return;msg.textContent='Your e-mail app is opening…';
+ location.href='mailto:nina@instynct.ch?subject='+encodeURIComponent('Collaboration request: '+v.brand)+'&body='+encodeURIComponent(text(v))});
+$('copy').addEventListener('click',async()=>{const v=val();if(!check(v))return;const t=text(v);try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+ msg.textContent='Copied. Paste it into an e-mail to nina@instynct.ch.'});
+})();
+</script></body></html>
