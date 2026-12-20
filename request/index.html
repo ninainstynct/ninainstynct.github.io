@@ -110,5 +110,7 @@ f.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const v=val();
 $('again').addEventListener('click',()=>{const v=val();if(check(v))mail(v,'')});
 $('copy').addEventListener('click',async()=>{const v=val();if(!check(v))return;const t=text(v);try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
  msg.textContent='Copied. Paste it into an e-mail to nina@instynct.ch.'});
+{const pv=new URLSearchParams(location.search).get('preview');if(pv){const v={name:'Lia',brand:'Example Brand',email:'lia@example.com',time:'March 2027',product:'Sports wear',type:'Instagram, UGC',budget:'1,000 – 2,500',currency:'CHF',message:'This is a preview. Nothing was sent.'};
+if(pv==='mail'){document.body.innerHTML=confirm(v);document.body.style.margin='0'}else{document.getElementById('okName').textContent=v.name;document.getElementById('dhead').innerHTML='<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;margin:0 auto;font-family:inherit;color:#ece8e2">'+HEAD(false)+'</table>';document.querySelector('.head').hidden=true;document.querySelector('form').hidden=true;document.getElementById('done').hidden=false}}}
 })();
 </script></body></html>
