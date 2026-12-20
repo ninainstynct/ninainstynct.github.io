@@ -337,7 +337,7 @@ gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,(now-t0)/1000);gl.uniform1f(
 <script>
 /* Intro: INSTYNCT erscheint, Enter, Fotoblitze, Auflösung von innen nach aussen. Innerhalb derselben Sitzung nur einmal. */
 (()=>{const el=document.getElementById('intro');if(!el)return;const bail=()=>{try{el.remove()}catch(e){}document.documentElement.classList.remove('intro-lock')};window.addEventListener('error',bail,{once:true});setTimeout(()=>{if(document.body.contains(el)&&!el.querySelector('.word span.in'))bail()},4000);try{
-let seen=false;try{seen=sessionStorage.getItem('intro')==='1'}catch(e){}
+let seen=false;try{seen=sessionStorage.getItem('intro')==='1'}catch(e){}if(/[?&]back\b/.test(location.search)){seen=true;try{sessionStorage.setItem('intro','1');history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
 if(seen){el.remove();return}
 document.documentElement.classList.add('intro-lock');
 const w=el.querySelector('.word');[...'NINA’S MEDIA KIT'].forEach(ch=>{const s=document.createElement('span');if(ch===' ')s.className='sp';else s.textContent=ch;w.appendChild(s)});
