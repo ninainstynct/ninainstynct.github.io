@@ -673,7 +673,7 @@ let dpr=1,hw=0,hh=0;const fit=()=>{dpr=Math.min(devicePixelRatio||1,2);hw=hero.o
 let P=[],C=new Map(),A=[],nextA=0,t=0,last=performance.now();
 const cell=(cx,cy)=>{const k=cx+','+cy;let c=C.get(k);if(!c){c={cx,cy,v:0,age:0,life:18+Math.random()*14,ph:Math.random()*6.28};C.set(k,c)}return c};
 /* Koordinaten: im Intro = Bildschirm, danach = Hero-Box */
-addEventListener('pointerdown',e=>{let x0=e.clientX,y0=e.clientY;if(!intro){const r=hero.getBoundingClientRect();if(y0<r.top||y0>r.bottom)return;x0-=r.left;y0-=r.top}
+addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#intro button,#intro .ent,#intro .skip'))return;let x0=e.clientX,y0=e.clientY;if(!intro){const r=hero.getBoundingClientRect();if(y0<r.top||y0>r.bottom)return;x0-=r.left;y0-=r.top}
  const n=5+Math.random()*3|0,used=new Set();
  for(let j=0;j<n;j++){let cx,cy,k,g=0;do{const a=Math.random()*6.283,r=S*(.6+Math.random()*3.4);cx=Math.floor((x0+Math.cos(a)*r)/S);cy=Math.floor((y0+Math.sin(a)*r)/S);k=cx+','+cy}while(used.has(k)&&++g<20);used.add(k);
   const m=3+Math.random()*2|0;for(let i=0;i<m;i++){const a=Math.random()*6.283,v=14+Math.random()*46;P.push({x0,y0,sx:x0+Math.cos(a)*v,sy:y0+Math.sin(a)*v,tx:(cx+.5)*S,ty:(cy+.5)*S,cx,cy,t:-Math.random()*.15,d1:.55+Math.random()*.25,d2:.9+Math.random()*.5})}}},{passive:true});
