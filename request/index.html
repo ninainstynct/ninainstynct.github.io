@@ -49,7 +49,7 @@ textarea{min-height:150px;resize:vertical}
  <div class="f opt"><label for="web">Website / socials <i>optional</i></label><input id="web" autocomplete="url" placeholder="e.g. brand.com or @brand"></div>
  <div class="f full opt"><label for="product">Product / topic <i>optional</i></label><input id="product"></div>
  <div class="f full opt"><span class="lab">Timeframe <i>optional</i></span><div class="chips" id="time"><label class="chip"><input type="radio" name="t" value="ASAP"><span>ASAP</span></label><label class="chip"><input type="radio" name="t" value="1–3 months"><span>1–3 months</span></label><label class="chip"><input type="radio" name="t" value="Later"><span>Later</span></label><label class="chip"><input type="radio" name="t" value="Flexible"><span>Flexible</span></label></div></div>
- <div class="hp" aria-hidden="true"><label for="hp_url">Leave this empty</label><input id="hp_url" tabindex="-1" autocomplete="off"></div>
+ <div class="hp" aria-hidden="true"><input id="zq7k" name="zq7k" type="text" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other"></div>
  <div class="f full opt"><span class="lab">Type of collaboration <i>optional</i></span><div class="chips" id="type">
   <label class="chip"><input type="checkbox" value="Ambassador"><span>Ambassador</span></label><label class="chip"><input type="checkbox" value="Instagram"><span>Instagram</span></label><label class="chip"><input type="checkbox" value="TikTok"><span>TikTok</span></label><label class="chip"><input type="checkbox" value="UGC"><span>UGC</span></label></div></div>
  <div class="f full opt"><span class="lab">Budget <i>optional</i></span><div class="chips" id="budget">
@@ -103,12 +103,12 @@ ${SOCIALS?'<tr><td style="padding:0 0 28px 0;"></td></tr>':`<tr><td style="font-
 const mail=(v,body)=>{location.href='mailto:nina@instynct.ch?subject='+encodeURIComponent('Collaboration request: '+v.brand)+(body?'&body='+encodeURIComponent(body):'')};
 const legacy=(v,h,t)=>{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})]).then(()=>{$('paste').hidden=false;msg.textContent='';$('paste').scrollIntoView({block:'center'});setTimeout(()=>mail(v,''),900)}).catch(()=>mail(v,t))}else mail(v,t)};
 let busy=false;if(EJ.service&&EJ.key&&EJ.tplNina)$('note').textContent='Your request is sent directly to me, and you will receive a confirmation by e-mail.';
-const showDone=v=>{$('okName').textContent=v.name;$('dhead').innerHTML='<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;margin:0 auto;font-family:inherit;color:#ece8e2">'+HEAD(false)+'</table>';document.querySelector('.head').hidden=true;f.hidden=true;$('done').hidden=false;scrollTo({top:0,behavior:'smooth'})};const spam=v=>{busy=true;setTimeout(()=>showDone(v),900)};
-f.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const v=val();if(!check(v))return;if($('hp_url').value||performance.now()-T0<4000){spam(v);return}const h=html(v),t=text(v);
+const showDone=v=>{$('okName').textContent=v.name;$('dhead').innerHTML='<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;margin:0 auto;font-family:inherit;color:#ece8e2">'+HEAD(false)+'</table>';document.querySelector('.head').hidden=true;f.hidden=true;$('done').hidden=false;scrollTo({top:0,behavior:'smooth'})};
+f.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const v=val();if(!check(v))return;if(performance.now()-T0<2500){msg.textContent='One moment please, then tap Send again.';return}const SP=!!$('zq7k').value;const h=html(v),t=text(v);
  if(!EJ.service||!EJ.key||!EJ.tplNina)return legacy(v,h,t);
  busy=true;const sb=f.querySelector('button[type=submit]');sb.disabled=true;sb.textContent='Sending…';msg.textContent='';
- ejSend(EJ.tplNina,{subject:'Collaboration request: '+v.brand,reply_to:v.email,from_name:v.name+' ('+v.brand+')',html:h,text:t})
- .then(()=>{const c=EJ.tplBrand?ejSend(EJ.tplBrand,{subject:'Your collaboration request has arrived',to_email:v.email,to_name:v.name,reply_to:'nina@instynct.ch',html:confirm(v)}).catch(()=>{}):Promise.resolve();return c})
+ ejSend(EJ.tplNina,{subject:(SP?'[Spam?] ':'')+'Collaboration request: '+v.brand,reply_to:v.email,from_name:v.name+' ('+v.brand+')',html:h,text:t})
+ .then(()=>{const c=EJ.tplBrand&&!SP?ejSend(EJ.tplBrand,{subject:'Your collaboration request has arrived',to_email:v.email,to_name:v.name,reply_to:'nina@instynct.ch',html:confirm(v)}).catch(()=>{}):Promise.resolve();return c})
  .then(()=>showDone(v))
  .catch(()=>{busy=false;sb.disabled=false;sb.textContent='Send request';msg.textContent='Sending failed. Please try again, or use "Copy request" and send it by e-mail.'})});
 $('again').addEventListener('click',()=>{const v=val();if(check(v))mail(v,'')});
