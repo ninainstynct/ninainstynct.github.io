@@ -38,7 +38,15 @@ textarea{min-height:150px;resize:vertical}
 .dhead{margin:-8px -8px 26px}.head[hidden]{display:none}.done{text-align:center;margin-top:18px;border:1px solid var(--line);background:#121212;border-radius:22px;padding:clamp(24px,4vw,36px)}.done[hidden],form[hidden]{display:none}.done b{display:block;font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-.02em;margin-bottom:10px}.done p{color:var(--soft);font-size:clamp(15px,1.9vw,17.5px);line-height:1.6;margin:0 auto 22px;max-width:592px;text-align:justify;text-align-last:center;hyphens:none;-webkit-hyphens:none}.dsoc{display:flex;justify-content:center;gap:26px;margin-top:26px;flex-wrap:wrap}.dsoc a{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--soft);text-decoration:none;font-size:12.5px}.dsoc i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);background:rgba(10,10,10,.35)}.dsoc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.done .btn{display:inline-block;text-decoration:none}
 .err{border-color:#7a4a44!important}.f.bad .chip span{border-color:#7a4a44!important}.f.bad>.lab{color:#c98a80}#cur{margin-top:0}
 @media(max-width:600px){form{grid-template-columns:1fr}h1,.intro,.ttl{max-width:none}.head::after{inset:0;aspect-ratio:auto;background-position:center 62%;opacity:.28;-webkit-mask:none;mask:none}}
-#budget{gap:7px}#budget .chip span{padding:9px 13px}</style></head><body><div class="wrap">
+#budget{gap:7px}#budget .chip span{padding:9px 13px}
+/* Auswahl als geometrisches Raster (21.12.) */
+.chips,#cur{display:grid!important;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px!important;margin-top:0}
+#time{--n:5}#type{--n:5}#budget{--n:3}#cur{--n:4}#budget .chip span{white-space:nowrap}
+.chips .chip,#cur .chip{display:block;min-width:0}
+.chips .chip span,#cur .chip span{display:flex!important;align-items:center;justify-content:center;text-align:center;height:46px;padding:0 6px!important;border-radius:12px!important;font-size:14.5px;line-height:1.15;white-space:normal}
+.chips .oth,#cur .oth,#curOther{grid-column:1/-1;max-width:none!important;width:100%;padding:12px 14px!important;border-radius:12px}
+@media(max-width:600px){#time,#type{--n:3}#time .chip:has(input[value=other]),#type .chip:has(input[value=other]){grid-column:span 2}#budget{--n:2}#cur{--n:4}.chips .chip span,#cur .chip span{font-size:13.5px}}
+</style></head><body><div class="wrap">
 <a class="back" href="../?back">← Media kit</a>
 <div class="head"><div class="me"><img src="../img/avatar2.jpg" alt="">nina.instynct</div><div class="ttl"><h1>Collaboration request</h1></div><p class="intro">Tell me about your brand and idea.<br>I will get back to you as soon as possible! 🤍</p></div>
 <form id="f" novalidate>
