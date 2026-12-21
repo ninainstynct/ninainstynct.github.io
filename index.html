@@ -216,7 +216,7 @@ h3.sub{font-size:22px;margin:0}
 #rv .rst{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:14px;font-weight:700;color:#e8e4dc}#rv .rst span{display:inline-flex;align-items:center;gap:5px}#rv .rst svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
 @media(max-width:860px){.cgw{grid-template-columns:1fr}.phcol{order:-1}}
 #rv{position:fixed;inset:0;z-index:200;background:rgba(8,8,8,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}#rv.on{display:flex}
-#rv .box{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(600px,100%)}#rv iframe{width:100%;height:min(84vh,940px);border:0;border-radius:18px;background:#fff}#rv video{display:block;max-width:100%;height:min(84vh,980px);width:auto;border-radius:18px;background:#000 center/cover no-repeat;object-fit:contain}#rv [hidden]{display:none!important}
+#rv .box{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(600px,100%)}#rv iframe{width:100%;height:min(84vh,940px);border:0;border-radius:18px;background:#fff}#rv video{display:block;max-width:100%;height:min(84vh,980px);width:auto;border-radius:18px;background:#000;object-fit:contain}#rv [hidden]{display:none!important}
 #rv .bt{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}#rv .bt a,#rv .bt button{font:inherit;font-size:15px;font-weight:700;padding:11px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:#1d1d1d;color:var(--ink);text-decoration:none;cursor:pointer}#rv .bt a{background:var(--ink);color:#121212}
 .cpost .st{position:absolute;z-index:2;left:14px;right:14px;bottom:12px}
 .cpost .st .bg,.cpost .st .sm{display:grid;gap:6px}.cpost .st .bg{grid-template-columns:1fr 1fr;font-size:clamp(17px,1.7vw,21px);font-weight:800;margin-bottom:8px}.cpost .st .sm{grid-template-columns:repeat(4,minmax(0,1fr));font-size:12px;font-weight:600;color:#cfcac3}
@@ -298,7 +298,7 @@ nav div a{position:relative;display:inline-block;transition:color .35s,transform
 .dcb{transform:rotateY(180deg);display:flex;flex-direction:column}.dbi{flex:1 1 58%;background:var(--bi) center/cover no-repeat}.dbt{padding:14px 18px 18px;text-align:left}.dbt b{font-size:18px}.dbt ul{margin:8px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--soft)}.dbt li{padding:4px 0;border-top:1px solid rgba(255,255,255,.08)}.dbt li:first-child{border-top:0}
 .dnav{position:absolute;top:50%;transform:translateY(-50%);z-index:200;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(18,18,18,.7);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.dprev{left:4px}.dnext{right:4px}
 .extra>.how{grid-column:1/-1}.bubh{text-align:center}
-.deckwrap .bubt{font-size:27px}.deckwrap .bubh{font-size:15.5px}.dc:not(.mid) .dcf b{opacity:.75}</style>
+.deckwrap .bubt{font-size:27px}.deckwrap .bubh{font-size:15.5px}.dc:not(.mid) .dcf b{opacity:.75}#rv{transition:opacity .12s ease-out}</style>
 </head>
 <body>
 <div id="intro" aria-label="Intro"><canvas id="ibg" aria-hidden="true"></canvas><div class="fog a"></div><div class="fog b"></div><button class="skip" type="button">Skip intro</button><div class="iw"><div class="word" aria-label="Nina’s Media Kit"></div><div class="isub">follow your instynct</div><button class="ent" type="button">Enter</button></div></div>
@@ -598,7 +598,7 @@ function render(D){
    vd.hidden=true;fr.hidden=true;im.hidden=true;rv.classList.add('on');document.body.style.overflow='hidden';
    if(a.dataset.type==='post'){im.src=a.querySelector('img')?.src||'';im.hidden=false;return}
    const m=a.href.match(/\/(?:reel|p)\/([\w-]+)/);
-   if(a.dataset.video){const ti=a.querySelector('img'),ps=ti?.src||'';vd.hidden=false;vd.style.aspectRatio=(ti&&ti.naturalWidth)?ti.naturalWidth+'/'+ti.naturalHeight:'9/16';vd.style.backgroundImage=ps?'url("'+ps+'")':'';vd.poster=ps;if(vd.getAttribute('src')!==a.dataset.video)vd.src=a.dataset.video;vd.muted=false;const pr=vd.play();if(pr&&pr.catch)pr.catch(()=>{})}else if(m){fr.hidden=false;fr.src='https://www.instagram.com/reel/'+m[1]+'/embed/'}});
+   if(a.dataset.video){const ti=a.querySelector('img'),ps=ti?.src||'';vd.hidden=false;vd.style.aspectRatio=(ti&&ti.naturalWidth)?ti.naturalWidth+'/'+ti.naturalHeight:'9/16';vd.removeAttribute('poster');rv.style.opacity='0';const show=()=>{rv.style.opacity=''};vd.addEventListener('playing',show,{once:true});setTimeout(show,1500);if(vd.getAttribute('src')!==a.dataset.video)vd.src=a.dataset.video;vd.muted=false;const pr=vd.play();if(pr&&pr.catch)pr.catch(()=>{})}else if(m){fr.hidden=false;fr.src='https://www.instagram.com/reel/'+m[1]+'/embed/'}});
   $('content').hidden=false}
 
  if(ig.bio){const first=ig.bio.split('\n')[0].replace(/[\u{1F1E6}-\u{1F1FF}]/gu,'').split(/[•·|]/).map(s=>s.trim()).filter(Boolean);if(first.length)$('tags').innerHTML=[...first,'Switzerland'].map(t=>`<span>${esc(t)}</span>`).join('')}
@@ -651,7 +651,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 els.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*0.92)return;el.classList.add('fr');io.observe(el)})})();
 </script>
 <div id="rv" role="dialog" aria-modal="true" aria-label="Reel"><div class="box"><video playsinline preload="auto" hidden></video><img class="rimg" alt="" hidden><iframe title="Reel" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe><div class="rst"></div><div class="bt"><a href="#" target="_blank" rel="noopener">Open on Instagram ↗</a><button type="button">Close</button></div></div></div>
-<script>(function(){const rv=document.getElementById('rv');function x(){rv.classList.remove('on');rv.querySelector('iframe').src='about:blank';const v=rv.querySelector('video');v.pause();v.controls=false;v.removeAttribute('src');v.load();document.body.style.overflow=''}{const v=rv.querySelector('video');v.addEventListener('click',e=>{if(!v.controls){e.preventDefault();v.controls=true}})}rv.querySelector('button').onclick=x;rv.addEventListener('click',e=>{if(e.target===rv)x()});addEventListener('keydown',e=>{if(e.key==='Escape'&&rv.classList.contains('on'))x()})})();</script>
+<script>(function(){const rv=document.getElementById('rv');function x(){rv.classList.remove('on');rv.style.opacity='';rv.querySelector('iframe').src='about:blank';const v=rv.querySelector('video');v.pause();v.controls=false;v.removeAttribute('src');v.load();document.body.style.overflow=''}{const v=rv.querySelector('video');v.addEventListener('click',e=>{if(!v.controls){e.preventDefault();v.controls=true}})}rv.querySelector('button').onclick=x;rv.addEventListener('click',e=>{if(e.target===rv)x()});addEventListener('keydown',e=>{if(e.key==='Escape'&&rv.classList.contains('on'))x()})})();</script>
 <script>
 /* Content-Deck: 3D-Kartenset, swipen, Tippen dreht die Karte */
 (()=>{const dk=document.getElementById('deck');if(!dk)return;const tr=dk.querySelector('.dtrack'),C=[...tr.querySelectorAll('.dc')];
