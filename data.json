@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "source": "instagram",
   "instagram": {
     "username": "nina.instynct",
-    "followers": 28509,
-    "reach30": 3717039,
-    "views30": 7296857,
-    "engaged30": 530868,
+    "followers": 28559,
+    "reach30": 3808734,
+    "views30": 7393963,
+    "engaged30": 542228,
     "name": "Nina",
     "bio": "muay thai • calisthenics • gym • bike • studying 🇨🇭\ndiscount: NINAR7 | @allgoalbrand\n📨 nina@instynct.ch",
     "website": "https://socials.instynct.ch",
@@ -27,11 +27,11 @@
   "gender": [
     [
       "F",
-      46.6
+      46.5
     ],
     [
       "U",
-      28.4
+      28.5
     ],
     [
       "M",
@@ -41,11 +41,11 @@
   "age": [
     [
       "13-17",
-      10.9
+      11
     ],
     [
       "18-24",
-      37.2
+      37.1
     ],
     [
       "25-34",
@@ -75,15 +75,15 @@
     ],
     [
       "IN",
-      12.1
+      12.2
     ],
     [
       "DE",
-      7.1
+      7
     ],
     [
       "GB",
-      4.4
+      4.3
     ],
     [
       "DZ",
@@ -100,12 +100,12 @@
       5.4
     ],
     [
-      "Tehran, Tehran Province",
-      4.5
+      "Ardabil, Ardabil Province",
+      4.7
     ],
     [
-      "Ardabil, Ardabil Province",
-      4.3
+      "Tehran, Tehran Province",
+      4.6
     ],
     [
       "Delhi, Delhi",
@@ -121,13 +121,13 @@
       "video": "video/DXcqPMXDY6O.mp4",
       "date": "2026-04-22",
       "album": false,
-      "likes": 14999,
+      "likes": 14997,
       "comments": 35,
-      "views": 176904,
+      "views": 176923,
       "reach": 107052,
       "shares": 1328,
       "saves": 4311,
-      "reposts": 1036
+      "reposts": 1035
     },
     {
       "type": "reel",
@@ -137,13 +137,13 @@
       "video": "video/DYrBBkjN4EJ.mp4",
       "date": "2026-05-23",
       "album": false,
-      "likes": 46147,
+      "likes": 46136,
       "comments": 84,
-      "views": 613403,
+      "views": 613435,
       "reach": 381537,
       "shares": 5413,
-      "saves": 10873,
-      "reposts": 3088
+      "saves": 10872,
+      "reposts": 3086
     },
     {
       "type": "reel",
@@ -153,13 +153,13 @@
       "video": "video/DeY2KKDtBvw.mp4",
       "date": "2026-10-12",
       "album": false,
-      "likes": 17384,
-      "comments": 39,
-      "views": 201017,
-      "reach": 123586,
-      "shares": 1904,
-      "saves": 3901,
-      "reposts": 1937
+      "likes": 17758,
+      "comments": 42,
+      "views": 203693,
+      "reach": 125222,
+      "shares": 1940,
+      "saves": 3966,
+      "reposts": 1981
     },
     {
       "type": "reel",
@@ -169,13 +169,13 @@
       "video": "video/DdixwqvNI3C.mp4",
       "date": "2026-09-21",
       "album": false,
-      "likes": 11131,
+      "likes": 11141,
       "comments": 49,
-      "views": 100307,
-      "reach": 63787,
-      "shares": 2223,
-      "saves": 3411,
-      "reposts": 1184
+      "views": 100433,
+      "reach": 63796,
+      "shares": 2227,
+      "saves": 3413,
+      "reposts": 1183
     },
     {
       "type": "reel",
@@ -185,13 +185,13 @@
       "video": "video/DgPFhg0Npi5.mp4",
       "date": "2026-11-27",
       "album": false,
-      "likes": 7170,
+      "likes": 7223,
       "comments": 25,
-      "views": 132316,
-      "reach": 75664,
-      "shares": 914,
-      "saves": 2477,
-      "reposts": 417
+      "views": 132981,
+      "reach": 76291,
+      "shares": 915,
+      "saves": 2489,
+      "reposts": 420
     },
     {
       "type": "reel",
@@ -201,11 +201,11 @@
       "video": "video/DctenxONIpG.mp4",
       "date": "2026-08-31",
       "album": false,
-      "likes": 9212,
+      "likes": 9209,
       "comments": 32,
-      "views": 249604,
-      "reach": 150551,
-      "shares": 1588,
+      "views": 249690,
+      "reach": 150580,
+      "shares": 1589,
       "saves": 4050,
       "reposts": 423
     },
@@ -217,13 +217,13 @@
       "video": "video/DXH4vuEjUcC.mp4",
       "date": "2026-04-14",
       "album": false,
-      "likes": 56111,
+      "likes": 56105,
       "comments": 155,
-      "views": 478302,
-      "reach": 356074,
+      "views": 478406,
+      "reach": 356320,
       "shares": 5494,
       "saves": 5287,
-      "reposts": 5380
+      "reposts": 5379
     },
     {
       "type": "reel",
@@ -233,12 +233,12 @@
       "video": "video/DHjUcSIIGNG.mp4",
       "date": "2025-03-23",
       "album": false,
-      "likes": 59148,
+      "likes": 59146,
       "comments": 210,
-      "views": 815803,
+      "views": 815896,
       "reach": 557433,
       "shares": 5206,
-      "saves": 8511,
+      "saves": 8512,
       "reposts": 77
     },
     {
@@ -249,13 +249,13 @@
       "video": "video/DghXz7ct08s.mp4",
       "date": "2026-12-04",
       "album": false,
-      "likes": 154412,
-      "comments": 72,
-      "views": 1329039,
-      "reach": 912758,
-      "shares": 13444,
-      "saves": 20486,
-      "reposts": 15807
+      "likes": 157672,
+      "comments": 74,
+      "views": 1359875,
+      "reach": 939029,
+      "shares": 13783,
+      "saves": 20939,
+      "reposts": 16110
     },
     {
       "type": "reel",
@@ -265,13 +265,13 @@
       "video": "video/DghMtjQtPpb.mp4",
       "date": "2026-12-04",
       "album": false,
-      "likes": 65794,
+      "likes": 66329,
       "comments": 52,
-      "views": 656074,
-      "reach": 421471,
-      "shares": 4492,
-      "saves": 7916,
-      "reposts": 6260
+      "views": 661573,
+      "reach": 428007,
+      "shares": 4535,
+      "saves": 7970,
+      "reposts": 6306
     },
     {
       "type": "post",
@@ -281,13 +281,13 @@
       "video": null,
       "date": "2026-11-30",
       "album": true,
-      "likes": 73954,
-      "comments": 83,
-      "views": 1209543,
-      "reach": 1155292,
-      "shares": 6646,
-      "saves": 11278,
-      "reposts": 5001
+      "likes": 75838,
+      "comments": 84,
+      "views": 1219369,
+      "reach": 1188706,
+      "shares": 6864,
+      "saves": 11632,
+      "reposts": 5119
     },
     {
       "type": "post",
@@ -297,13 +297,13 @@
       "video": null,
       "date": "2026-10-14",
       "album": false,
-      "likes": 34975,
+      "likes": 34965,
       "comments": 21,
-      "views": 78987,
+      "views": 79032,
       "reach": 243214,
-      "shares": 7820,
-      "saves": 9017,
-      "reposts": 2641
+      "shares": 7824,
+      "saves": 9016,
+      "reposts": 2640
     },
     {
       "type": "post",
@@ -313,9 +313,9 @@
       "video": null,
       "date": "2026-10-12",
       "album": true,
-      "likes": 6295,
+      "likes": 6293,
       "comments": 8,
-      "views": 84590,
+      "views": 84596,
       "reach": 48544,
       "shares": 367,
       "saves": 873,
@@ -329,9 +329,9 @@
       "video": null,
       "date": "2026-10-07",
       "album": false,
-      "likes": 10956,
+      "likes": 10954,
       "comments": 11,
-      "views": 77555,
+      "views": 77565,
       "reach": 99138,
       "shares": 718,
       "saves": 911,
@@ -345,13 +345,13 @@
       "video": null,
       "date": "2026-09-27",
       "album": false,
-      "likes": 37125,
+      "likes": 37115,
       "comments": 26,
-      "views": 220425,
+      "views": 220439,
       "reach": 216118,
       "shares": 2901,
       "saves": 4784,
-      "reposts": 3654
+      "reposts": 3653
     },
     {
       "type": "post",
@@ -361,9 +361,9 @@
       "video": null,
       "date": "2026-09-11",
       "album": false,
-      "likes": 20700,
+      "likes": 20693,
       "comments": 23,
-      "views": 92865,
+      "views": 92870,
       "reach": 152947,
       "shares": 1810,
       "saves": 2146,
@@ -377,9 +377,9 @@
       "video": null,
       "date": "2026-05-31",
       "album": false,
-      "likes": 16604,
+      "likes": 16602,
       "comments": 23,
-      "views": 140924,
+      "views": 140929,
       "reach": 93083,
       "shares": 1052,
       "saves": 1476,
@@ -393,9 +393,9 @@
       "video": null,
       "date": "2026-02-26",
       "album": false,
-      "likes": 20986,
+      "likes": 20982,
       "comments": 18,
-      "views": 63213,
+      "views": 63218,
       "reach": 103655,
       "shares": 622,
       "saves": 841,
@@ -409,9 +409,9 @@
       "video": null,
       "date": "2026-01-18",
       "album": true,
-      "likes": 37995,
+      "likes": 37984,
       "comments": 24,
-      "views": 330111,
+      "views": 330116,
       "reach": 247555,
       "shares": 1811,
       "saves": 3058,
@@ -425,9 +425,9 @@
       "video": null,
       "date": "2026-10-27",
       "album": false,
-      "likes": 15536,
+      "likes": 15532,
       "comments": 10,
-      "views": 70055,
+      "views": 70081,
       "reach": 72687,
       "shares": 1621,
       "saves": 1224,
@@ -439,12 +439,12 @@
     "count": 73,
     "reels": 63,
     "posts": 10,
-    "reelViews": 91155,
-    "postViews": 168127,
-    "views": 101699,
-    "likes": 7445,
-    "interactions": 9698,
-    "er": 34
+    "reelViews": 92404,
+    "postViews": 169852,
+    "views": 103014,
+    "likes": 7573,
+    "interactions": 9870,
+    "er": 34.6
   },
   "ageGender": [
     [
@@ -487,15 +487,15 @@
     "age": [
       [
         "18-24",
-        51.4
+        51.6
       ],
       [
         "25-34",
-        23.2
+        23.1
       ],
       [
         "13-17",
-        17.6
+        17.7
       ],
       [
         "35-44",
@@ -517,39 +517,39 @@
     "gender": [
       [
         "F",
-        54.8
+        54.7
       ],
       [
         "U",
-        32.3
+        32.2
       ],
       [
         "M",
-        12.9
+        13.2
       ]
     ],
     "countries": [
       [
         "IN",
-        42.8
+        43.6
       ],
       [
         "BR",
-        5.5
+        5.3
       ],
       [
         "PH",
-        4.3
+        4.2
       ],
       [
-        "IR",
+        "ID",
         3.9
       ],
       [
-        "US",
+        "IR",
         3.8
       ]
     ]
   },
-  "generated": "2026-12-20T12:42:35.046Z"
+  "generated": "2026-12-21T05:11:09.086Z"
 }
