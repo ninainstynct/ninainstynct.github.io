@@ -167,7 +167,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden}html.intro-lock .hero{trans
 .fmt h3{font-size:clamp(24px,2.4vw,30px);font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
 .pk h3+.tagp{font-size:16px;font-weight:600;color:var(--ink);text-transform:none;letter-spacing:0;margin-bottom:10px;opacity:.85}
 .fmt p{color:var(--soft)}
-.brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:56px}@media(min-width:560px){.brands{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:960px){.brands{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:56px}@media(min-width:560px){.brands{grid-template-columns:repeat(4,minmax(0,1fr))}.brands>.brand{grid-column:span 2}.brands>.brand:nth-of-type(5){grid-column:2/span 2}}@media(min-width:760px){.brands>.brand:nth-of-type(5){grid-column:span 2}.brands{grid-template-columns:repeat(6,minmax(0,1fr))}.brands>.brand{grid-column:span 2}.brands>.brand:nth-of-type(4){grid-column:2/span 2}}
 .brand{padding:0;overflow:hidden;text-decoration:none;color:var(--ink)}
 .brand .ph{position:relative;background:radial-gradient(circle at 30% 20%,#2a2a2a,#141414);display:grid;place-items:center;overflow:hidden}
 .brand .ph::before{content:"";display:block;padding-top:125%}
@@ -519,7 +519,8 @@ const BRANDS=[
  {name:'Allgoal',logo:'allgoal2',handle:'allgoalbrand',img:['b-agw','b-agbox','b-agsnow'],note:''},
  {name:'Distinct',logo:'distinct',handle:'bydistinctdesigns',img:['b-distinct','b-ag2c','b-ag3c'],note:''},
  {name:'NextGen Racing',logo:'nextgen',handle:'nextgen.racing',img:['b-nextgen1h','b-ng1','b-nextgen4f'],note:''},
- {name:'La Moto Vita',logo:'lmv',handle:'la.moto.vita',img:['b-lmv1c','b-lmv2b','b-lmv3'],note:''}];
+ {name:'La Moto Vita',logo:'lmv',handle:'la.moto.vita',img:['b-lmv1c','b-lmv2b','b-lmv3'],note:''},
+ {name:'Amotopart',logo:'amotopart',url:'https://amotopart.com',lbl:'amotopart.com',img:['b-amo1','b-amo2','b-amo3'],note:''}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -547,7 +548,7 @@ function swipe(box){const sw=box.querySelector('.sw');if(!sw)return;const n=sw.c
  [['pv','‹',-1],['nx','›',1]].forEach(([c,t,dir])=>{const b=document.createElement('button');b.type='button';b.className='arr '+c;b.textContent=t;b.setAttribute('aria-label',dir<0?'Previous photo':'Next photo');b.onclick=e=>{e.preventDefault();e.stopPropagation();go((cur()+dir+n)%n)};box.appendChild(b)});
  const upd=()=>{const k=cur();box.classList.toggle('first',k===0);box.classList.toggle('last',k===n-1)};sw.addEventListener('scroll',upd,{passive:true});upd()}
 const st=['p-back','p-dumbbell','p-gloves','p-openback','p-pushup','p-dress-s','p-nextgen','p-muaythai'];
-$('brands').innerHTML='<div style="grid-column:1/-1"><h2 style="margin:0">Brand collaborations</h2><p class="atx" style="margin:14px 0 8px">Partners I\'ve already worked with:</p></div>'+BRANDS.map(b=>`<a class="card brand tilt" href="https://www.instagram.com/${b.handle}"><div class="ph">${b.img.length?``:''}${b.img.length?(b.img.length>1?'<div class="sw">'+b.img.map(s=>`<img src="img/${s}.jpg" alt="${b.name} collaboration">`).join('')+'</div>':`<img src="img/${b.img[0]}.jpg" alt="${b.name} collaboration">`):`<i>${b.name}</i>`}</div><div class="bt"><div class="btx"><b>${b.name}</b><div class="lbl">@${b.handle}</div></div>${b.logo?`<img class="blogo" src="img/logo/${b.logo}.png" alt="${b.name} logo" loading="lazy">`:''}${b.note?`<span class="code">${b.note}</span>`:''}</div></a>`).join('');
+$('brands').innerHTML='<div style="grid-column:1/-1"><h2 style="margin:0">Brand collaborations</h2><p class="atx" style="margin:14px 0 8px">Partners I\'ve already worked with:</p></div>'+BRANDS.map(b=>`<a class="card brand tilt" href="${b.url||'https://www.instagram.com/'+b.handle}"><div class="ph">${b.img.length?``:''}${b.img.length?(b.img.length>1?'<div class="sw">'+b.img.map(s=>`<img src="img/${s}.jpg" alt="${b.name} collaboration">`).join('')+'</div>':`<img src="img/${b.img[0]}.jpg" alt="${b.name} collaboration">`):`<i>${b.name}</i>`}</div><div class="bt"><div class="btx"><b>${b.name}</b><div class="lbl">${b.lbl||'@'+b.handle}</div></div>${b.logo?`<img class="blogo" src="img/logo/${b.logo}.png" alt="${b.name} logo" loading="lazy">`:''}${b.note?`<span class="code">${b.note}</span>`:''}</div></a>`).join('');
 document.querySelectorAll('.sport,.brand .ph').forEach(swipe);
 
 $('strip').innerHTML=[...st,...st].map(s=>`<img src="img/${s}.jpg" alt="">`).join('');
