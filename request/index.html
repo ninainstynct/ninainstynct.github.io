@@ -4,7 +4,7 @@
 <link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#121212;--panel:#1b1b1b;--line:#2b2b2b;--ink:#ece8e2;--soft:#9b968f;--dim:#5f5b56;--r:16px}
+:root{--bg:#121212;--panel:#1b1b1b;--line:#2b2b2b;--ink:#ece8e2;--soft:#9b968f;--dim:#918c85;--r:16px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:760px;margin:0 auto;padding:clamp(16px,4vw,40px) max(5vw,16px) 60px}
@@ -17,15 +17,16 @@ h1{font-size:clamp(34px,6vw,52px);line-height:1.02;letter-spacing:-.03em;margin:
 .intro{color:var(--soft);margin:0;max-width:60%;font-size:15px}
 form{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .f{display:flex;flex-direction:column;gap:6px}.f.full{grid-column:1/-1}
-label,.lab{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}label b,.req b{color:var(--ink)}.f>label,.f>.lab{color:var(--ink)}.f.opt>label,.f.opt>.lab{color:var(--soft);opacity:.7}.f label i,.f .lab i{font-style:normal;font-weight:500;letter-spacing:.04em;text-transform:none;opacity:.8;margin-left:4px}.req{grid-column:1/-1;margin:0;font-size:13px;color:var(--soft)}.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+label,.lab{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}label b,.req b{color:var(--ink)}.f>label,.f>.lab{color:var(--ink)}.f.opt>label,.f.opt>.lab{color:var(--soft)}.f label i,.f .lab i{font-style:normal;font-weight:500;letter-spacing:.04em;text-transform:none;margin-left:4px}.req{grid-column:1/-1;margin:0;font-size:13px;color:var(--soft)}.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 input,textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;width:100%;-webkit-appearance:none;appearance:none}
-input:focus,textarea:focus{border-color:#5a5650;box-shadow:0 0 0 3px rgba(236,232,226,.06)}
+input:focus,textarea:focus{border-color:#9b968f;box-shadow:0 0 0 3px rgba(236,232,226,.12)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 textarea{min-height:150px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{position:relative;text-transform:none;letter-spacing:0;font-size:inherit;font-weight:inherit;color:inherit}.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .chip span{display:inline-block;padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--soft);font-weight:500;font-size:15px;transition:.2s}
 .chip input:checked+span{background:var(--ink);color:#121212;border-color:var(--ink)}
-.chip input:focus-visible+span{box-shadow:0 0 0 3px rgba(236,232,226,.25)}
+.chip input:focus-visible+span{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 .cur{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 #curOther,.oth{max-width:180px;padding:9px 12px;display:none}
 .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
@@ -58,14 +59,14 @@ textarea{min-height:150px;resize:vertical}
  <div class="f"><label for="email">Your e-mail <b>*</b></label><input id="email" type="email" autocomplete="email" required></div>
  <div class="f opt"><label for="web">Website / socials <i>optional</i></label><input id="web" autocomplete="url" placeholder="e.g. brand.com or @brand"></div>
  <div class="f full opt"><label for="product">Product / topic <i>optional</i></label><input id="product"></div>
- <div class="f full" id="fTime"><span class="lab">Timeframe <b>*</b></span><div class="chips" id="time"><label class="chip"><input type="radio" name="t" value="ASAP"><span>ASAP</span></label><label class="chip"><input type="radio" name="t" value="1–3 months"><span>1–3 months</span></label><label class="chip"><input type="radio" name="t" value="Later"><span>Later</span></label><label class="chip"><input type="radio" name="t" value="Flexible"><span>Flexible</span></label><label class="chip"><input type="radio" name="t" value="other"><span>Other</span></label><input class="oth" id="timeOther" aria-label="Other"></div></div>
+ <div class="f full" id="fTime" role="radiogroup" aria-labelledby="fTimeL"><span class="lab" id="fTimeL">Timeframe <b>*</b></span><div class="chips" id="time"><label class="chip"><input type="radio" name="t" value="ASAP"><span>ASAP</span></label><label class="chip"><input type="radio" name="t" value="1–3 months"><span>1–3 months</span></label><label class="chip"><input type="radio" name="t" value="Later"><span>Later</span></label><label class="chip"><input type="radio" name="t" value="Flexible"><span>Flexible</span></label><label class="chip"><input type="radio" name="t" value="other"><span>Other</span></label><input class="oth" id="timeOther" aria-label="Other timeframe"></div></div>
  <div class="hp" aria-hidden="true"><input id="zq7k" name="zq7k" type="text" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other"></div>
- <div class="f full" id="fType"><span class="lab">Type of collaboration <b>*</b></span><div class="chips" id="type">
-  <label class="chip"><input type="checkbox" value="Ambassador"><span>Ambassador</span></label><label class="chip"><input type="checkbox" value="Instagram"><span>Instagram</span></label><label class="chip"><input type="checkbox" value="TikTok"><span>TikTok</span></label><label class="chip"><input type="checkbox" value="UGC"><span>UGC</span></label><label class="chip"><input type="checkbox" value="other"><span>Other</span></label><input class="oth" id="typeOther" aria-label="Other"></div></div>
- <div class="f full" id="fBudget"><span class="lab">Budget <b>*</b></span><div class="chips" id="budget"><label class="chip"><input type="checkbox" id="aff" value="Promo code / Affiliate"><span>Code / Affiliate</span></label>
-  <label class="chip"><input type="radio" name="b" value="Under 500"><span>Under 500</span></label><label class="chip"><input type="radio" name="b" value="500 – 1,000"><span>500 – 1,000</span></label><label class="chip"><input type="radio" name="b" value="1,000 – 2,500"><span>1,000 – 2,500</span></label><label class="chip"><input type="radio" name="b" value="2,500+"><span>2,500+</span></label><label class="chip"><input type="radio" name="b" value="other"><span>Other</span></label><input class="oth" id="budOther" aria-label="Other"></div></div>
- <div class="f full" id="fCur"><span class="lab">Currency <b>*</b></span><div class="cur" id="cur"><label class="chip"><input type="radio" name="c" value="CHF"><span>CHF</span></label><label class="chip"><input type="radio" name="c" value="EUR"><span>EUR</span></label><label class="chip"><input type="radio" name="c" value="USD"><span>USD</span></label><label class="chip"><input type="radio" name="c" value="other"><span>Other</span></label><input id="curOther" aria-label="Other currency"></div></div>
- <div class="f full" id="fMsg"><label for="message">Message <b>*</b></label><textarea id="message"></textarea></div>
+ <div class="f full" id="fType" role="group" aria-labelledby="fTypeL"><span class="lab" id="fTypeL">Type of collaboration <b>*</b></span><div class="chips" id="type">
+  <label class="chip"><input type="checkbox" value="Ambassador"><span>Ambassador</span></label><label class="chip"><input type="checkbox" value="Instagram"><span>Instagram</span></label><label class="chip"><input type="checkbox" value="TikTok"><span>TikTok</span></label><label class="chip"><input type="checkbox" value="UGC"><span>UGC</span></label><label class="chip"><input type="checkbox" value="other"><span>Other</span></label><input class="oth" id="typeOther" aria-label="Other type of collaboration"></div></div>
+ <div class="f full" id="fBudget" role="group" aria-labelledby="fBudgetL"><span class="lab" id="fBudgetL">Budget <b>*</b></span><div class="chips" id="budget"><label class="chip"><input type="checkbox" id="aff" value="Promo code / Affiliate"><span>Code / Affiliate</span></label>
+  <label class="chip"><input type="radio" name="b" value="Under 500"><span>Under 500</span></label><label class="chip"><input type="radio" name="b" value="500 – 1,000"><span>500 – 1,000</span></label><label class="chip"><input type="radio" name="b" value="1,000 – 2,500"><span>1,000 – 2,500</span></label><label class="chip"><input type="radio" name="b" value="2,500+"><span>2,500+</span></label><label class="chip"><input type="radio" name="b" value="other"><span>Other</span></label><input class="oth" id="budOther" aria-label="Other budget"></div></div>
+ <div class="f full" id="fCur" role="radiogroup" aria-labelledby="fCurL"><span class="lab" id="fCurL">Currency <b>*</b></span><div class="cur" id="cur"><label class="chip"><input type="radio" name="c" value="CHF"><span>CHF</span></label><label class="chip"><input type="radio" name="c" value="EUR"><span>EUR</span></label><label class="chip"><input type="radio" name="c" value="USD"><span>USD</span></label><label class="chip"><input type="radio" name="c" value="other"><span>Other</span></label><input id="curOther" aria-label="Other currency"></div></div>
+ <div class="f full" id="fMsg"><label for="message">Message <b>*</b></label><textarea id="message" required></textarea></div>
  <div class="acts"><button class="btn pri" type="submit">Send request</button></div>
  <p class="msg" id="msg" aria-live="polite"></p>
  <div class="paste" id="paste" hidden><b>Almost done ✓</b><span>Your request is copied. In the e-mail that opens, tap and hold the empty text field, choose <b>Paste</b> and send it.</span><button class="btn" type="button" id="again">Open e-mail again</button></div>
@@ -81,7 +82,7 @@ const pick=(g,o)=>[...document.querySelectorAll('#'+g+' input:checked:not(.oth)'
 const val=()=>{const t=pick('type','typeOther');const amt=[...document.querySelectorAll('#budget input[name=b]:checked')].map(i=>i.value==='other'?$('budOther').value.trim():i.value).filter(Boolean)[0]||'',aff=$('aff').checked;let c=document.querySelector('#cur input:checked')?.value||'';if(c==='other')c=$('curOther').value.trim();
  return {name:$('name').value.trim(),brand:$('brand').value.trim(),email:$('email').value.trim(),time:pick('time','timeOther'),web:$('web').value.trim(),product:$('product').value.trim(),type:t,budget:[amt?amt+(c?' '+c:''):'',aff?'Promo code / Affiliate':''].filter(Boolean).join(' + '),amt,message:$('message').value.trim()}};
 const text=v=>['Collaboration request','','Name: '+v.name,'Brand: '+v.brand,'E-mail: '+v.email,'Website / socials: '+(v.web||'-'),'Timeframe: '+(v.time||'-'),'Product / topic: '+(v.product||'-'),'Type of collaboration: '+(v.type||'-'),'Budget: '+(v.budget||'-'),'','Message:',v.message||'-'].join('\n');
-const check=v=>{let ok=true;['name','brand','email','message'].forEach(k=>{const el=$(k),bad=!el.value.trim()||(k==='email'&&!/^\S+@\S+\.\S+$/.test(el.value.trim()));el.classList.toggle('err',bad);if(bad)ok=false});
+const check=v=>{let ok=true;['name','brand','email','message'].forEach(k=>{const el=$(k),bad=!el.value.trim()||(k==='email'&&!/^\S+@\S+\.\S+$/.test(el.value.trim()));el.classList.toggle('err',bad);el.setAttribute('aria-invalid',bad);if(bad)ok=false});
  const cv=document.querySelector('#cur input:checked')?.value||'';[['fTime',!!v.time],['fType',!!v.type],['fBudget',!!v.budget],['fCur',!v.amt||(!!cv&&(cv!=='other'||!!$('curOther').value.trim()))]].forEach(([id,g])=>{$(id).classList.toggle('bad',!g);if(!g)ok=false});
  if(!ok)msg.textContent='Please fill in all fields marked *.';else msg.textContent='';return ok};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/\n/g,'<br>');
@@ -92,7 +93,7 @@ const html=v=>{const row=(l,x)=>`<tr><td style="padding:14px 0;border-top:1px so
 <tr><td style="padding-bottom:6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td valign="middle" style="font-size:34px;line-height:40px;font-weight:800;color:#ece8e2;letter-spacing:-1px;">Collaboration request</td><td valign="middle" align="right" style="white-space:nowrap;padding-left:12px;"><img src="https://nina.instynct.ch/img/avatar2.jpg" width="28" height="28" alt="" style="display:inline-block;width:28px;height:28px;border-radius:50%;vertical-align:middle;border:0;"><span style="font-size:14px;font-weight:700;color:#ece8e2;vertical-align:middle;padding-left:8px;">nina.instynct</span></td></tr></table></td></tr>
 <tr><td style="font-size:19px;line-height:28px;color:#9b968f;padding-bottom:18px;">from ${esc(v.brand)}</td></tr>
 ${row('Name',v.name)}${row('Brand',v.brand)}${row('E-mail',v.email)}${row('Website / socials',v.web)}${row('Timeframe',v.time)}${row('Product / topic',v.product)}${row('Type of collaboration',v.type)}${row('Budget',v.budget)}${row('Message',v.message)}
-<tr><td style="border-top:1px solid #2b2b2b;padding-top:16px;font-size:14px;line-height:22px;color:#5f5b56;text-align:right;">Sent via nina.instynct.ch/request</td></tr>
+<tr><td style="border-top:1px solid #2b2b2b;padding-top:16px;font-size:14px;line-height:22px;color:#918c85;text-align:right;">Sent via nina.instynct.ch/request</td></tr>
 </table></td></tr></table>`};
 /* EmailJS (Ninas Konto, öffentliche IDs). Leer = Fallback Kopieren + Mail-App */
 const EJ={service:'service_jirtja6',tplNina:'template_hrqzjvf',tplBrand:'template_z57kz8g',key:'kn_jxYIoIOSrcyjMV'};
@@ -108,7 +109,7 @@ const confirm=v=>{const row=(l,x)=>`<tr><td style="padding:10px 0;border-top:1px
 ${HEAD(false)}
 <tr><td style="padding:28px 30px 6px 30px;font-size:20px;line-height:32px;color:#ece8e2;">Hi ${esc(v.name)},<br><br>thank you for reaching out on behalf of ${esc(v.brand)}. Your request has arrived safely, and I'll review it personally. You can expect my reply within 2 to 5 business days.<br><br>Warm regards,<br>Nina :)</td></tr>
 <tr><td style="padding:22px 30px 0 30px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-<tr><td style="font-size:13px;line-height:18px;letter-spacing:2px;text-transform:uppercase;color:#5f5b56;font-weight:700;padding-bottom:6px;">Your request</td></tr>
+<tr><td style="font-size:13px;line-height:18px;letter-spacing:2px;text-transform:uppercase;color:#918c85;font-weight:700;padding-bottom:6px;">Your request</td></tr>
 ${row('Brand',v.brand)}${v.web?row('Website / socials',v.web):''}${row('Product / topic',v.product)}${row('Type of collaboration',v.type)}${row('Budget',v.budget)}${row('Timeframe',v.time)}${row('Message',v.message)}
 <tr><td style="border-top:1px solid #2b2b2b;padding-top:16px;font-size:16px;line-height:26px;">${SOC}</td></tr>
 ${SOCIALS?'<tr><td style="padding:0 0 28px 0;"></td></tr>':`<tr><td style="font-size:16px;line-height:24px;text-align:right;padding:6px 0 28px 0;"><a href="https://nina.instynct.ch" style="color:#9b968f;text-decoration:none;">nina.instynct.ch</a></td></tr>`}
@@ -119,7 +120,7 @@ const legacy=(v,h,t)=>{if(navigator.clipboard&&window.ClipboardItem){navigator.c
 let busy=false;if(EJ.service&&EJ.key&&EJ.tplNina)$('note').innerHTML='Your request is sent directly to me, and you will receive a confirmation by e-mail.<br>Your data is handled as described in my <a href="https://socials.instynct.ch/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.';
 const showDone=v=>{$('okName').textContent=v.name;$('dhead').innerHTML='<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;margin:0 auto;font-family:inherit;color:#ece8e2">'+HEAD(false)+'</table>';document.querySelector('.head').hidden=true;f.hidden=true;$('done').hidden=false;scrollTo({top:0,behavior:'smooth'})};
 f.addEventListener('change',()=>{if(f.querySelector('.bad,.err'))check(val())});f.addEventListener('input',()=>{if(f.querySelector('.err'))check(val())});
-f.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const v=val();if(!check(v))return;if(performance.now()-T0<2500){msg.textContent='One moment please, then tap Send again.';return}const SP=!!$('zq7k').value;const h=html(v),t=text(v);
+f.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const v=val();if(!check(v)){(f.querySelector('.err')||f.querySelector('.bad input'))?.focus();return}if(performance.now()-T0<2500){msg.textContent='One moment please, then tap Send again.';return}const SP=!!$('zq7k').value;const h=html(v),t=text(v);
  if(!EJ.service||!EJ.key||!EJ.tplNina)return legacy(v,h,t);
  busy=true;const sb=f.querySelector('button[type=submit]');sb.disabled=true;sb.textContent='Sending…';msg.textContent='';
  ejSend(EJ.tplNina,{subject:(SP?'[Spam?] ':'')+'Collaboration request: '+v.brand,reply_to:v.email,from_name:v.name+' ('+v.brand+')',html:h,text:t})
